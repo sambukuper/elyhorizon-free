@@ -133,6 +133,8 @@
   "Can use the prebuilt game if one exists for your ElyHorizon and it serves every enabled mod.": "Peut utiliser le jeu précompilé s’il en existe un pour votre version d’ElyHorizon et qu’il convient à tous les mods activés.",
   "Can't reach {host}. It may be off, or its SSH port closed.": "Impossible de joindre {host}. Il est peut-être éteint, ou son port SSH fermé.",
   "Can't read {name}'s sign-in: {why}": "Impossible de lire la connexion de {name} : {why}",
+  "Choose the Minecraft folder…": "Choisir le dossier Minecraft…",
+  "Sign in to download it": "Se connecter pour le télécharger",
   "Cancel": "Annuler",
   "Cannot read or write jar cache {path}: {error}. Check the file and its permissions before retrying.": "Impossible de lire ou d’écrire le cache JAR {path} : {error}. Vérifiez le fichier et ses permissions avant de réessayer.",
   "Categories": "Catégories",

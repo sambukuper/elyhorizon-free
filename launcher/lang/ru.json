@@ -133,6 +133,8 @@
   "Can use the prebuilt game if one exists for your ElyHorizon and it serves every enabled mod.": "Можно использовать готовую сборку игры, если она есть для вашей версии ElyHorizon и подходит для всех включённых модов.",
   "Can't reach {host}. It may be off, or its SSH port closed.": "Не удается подключиться к {host}. Возможно, он выключен или его порт SSH закрыт.",
   "Can't read {name}'s sign-in: {why}": "Не удаётся прочитать вход {name}: {why}",
+  "Choose the Minecraft folder…": "Выбрать папку Minecraft…",
+  "Sign in to download it": "Войти, чтобы скачать её",
   "Cancel": "Отмена",
   "Cannot read or write jar cache {path}: {error}. Check the file and its permissions before retrying.": "Не удалось прочитать или записать кеш JAR {path}: {error}. Перед повторной попыткой проверьте файл и права доступа.",
   "Categories": "Категории",
