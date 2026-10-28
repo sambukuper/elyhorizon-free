@@ -122,8 +122,9 @@ enum ServersCmd {
 enum AccountCmd {
     /// The signed-in accounts and which one plays
     List,
-    /// Sign in with a Microsoft account in your browser (device code). Play needs one that owns
-    /// Minecraft: Java Edition
+    /// Sign in with a Microsoft account in your browser (device code). Online play, and
+    /// Horizon's own download of Minecraft, need one that owns Minecraft: Java Edition; offline
+    /// play needs no account
     SignIn {
         /// Sign this account (name or UUID) in again: another Microsoft account is refused and
         /// who plays stays the same
@@ -742,7 +743,8 @@ enum Cmd {
         #[arg(long)]
         version: Option<String>,
     },
-    /// Start the client (needs a signed-in Microsoft account that owns Minecraft: Java Edition)
+    /// Start the client: offline with no account, or online with a signed-in Microsoft account
+    /// that owns Minecraft: Java Edition
     Play {
         /// Allow missing original Java asset/data jars to be downloaded from Modrinth
         #[arg(long)]
@@ -2002,8 +2004,9 @@ fn account_command(action: AccountCmd, as_json: bool) -> Result<(), String> {
                 }));
             } else if accounts.accounts.is_empty() {
                 println!(
-                    "No Microsoft account signed in. Play needs one that owns Minecraft: Java \
-                     Edition: horizon-launcher account sign-in"
+                    "No Microsoft account signed in: the game plays offline, as the name it made \
+                     up. Online servers need one that owns Minecraft: Java Edition \
+                     (horizon-launcher account sign-in)"
                 );
             } else {
                 for a in &accounts.accounts {

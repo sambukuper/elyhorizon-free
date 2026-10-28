@@ -1,15 +1,16 @@
 # Microsoft account sign-in and online-mode play
 
 Horizon signs players in with their Microsoft account in the launcher and joins online-mode
-(authenticated) servers like vanilla 26.3 does. The launcher plays only with an account that owns
-Minecraft: Java Edition ([the owner gate](#the-owner-gate)), as that account, on LAN and
-offline-mode servers too. There are no offline names. This note is the design, the status of each
-part and what Ludovic has to register.
+(authenticated) servers like vanilla 26.3 does. Playing offline needs no account at all: with no
+owning account the game starts as it is, under the name it makes up, with no session. A Microsoft
+account adds online play, the player's own name and skin, and the launcher's own download of the
+game from Mojang ([what needs an account](#the-owner-gate)). This note is the design, the status
+of each part and what Ludovic has to register.
 
 ## What Ludovic registers (needs his accounts)
 
 Nothing below can be done by an agent: the app registrations belong to Ludovic. A build without
-the client ID can't sign in, so its launcher can't start the game ("This build of the launcher has
+the client ID can't sign in, so its launcher plays offline only ("This build of the launcher has
 no Microsoft sign-in"); release builds have it.
 
 1. **Azure app registration** (https://portal.azure.com → Microsoft Entra ID → App registrations →
@@ -80,22 +81,28 @@ Decided 2026-10-27 (Ludovic, after a modder's suggestion): like other launchers,
 launcher starts the game only while an account in it owns Java Edition. Offline play stays
 possible; the launcher just doesn't offer it on its own.
 
-- **Play needs an owner.** Every Play (Home, instances and packs, `horizon-launcher play`,
-  `modpack play`, the MCP's `play`) asks `account::launch` first. It asks the Minecraft services
-  again for each account, the selected one first, until one owns the game: the token renewal
-  (below) if due, then entitlements and profile. Without an owner the game doesn't start and Play
-  says "Sign in with a Microsoft account that owns Minecraft: Java Edition to play", with Sign in.
-- **The window says it once.** A player without an owner (one who played offline until now) sees
-  the gate's screen once when the launcher opens: why Horizon needs the account ("like other
-  launchers"), and Sign in, which shows
-  the device code on the same screen. It comes back whenever Play is refused; Not now closes it,
-  and Home keeps a Sign in row (`launcher/src/owner_page.rs`).
+ElyHorizon changes the gate's consequence, not the check: `account::session_for_game` never
+refuses. An account is needed for online play and for the launcher's own download of the game,
+and for nothing else.
+
+- **Offline play needs nothing.** With no owning account the game starts as it is, under the
+  name it makes up, with no session file and no request: `session_for_game` turns the gate's
+  refusal into an offline start and says why. (Upstream's offline names stay removed, per the
+  2026-11-09 decision below: there is no name to pick.)
+- **Online play needs an owner.** Every Play (Home, instances and packs, `horizon-launcher
+  play`, `modpack play`, the MCP's `play`) asks `account::launch` for a session first. It asks
+  the Minecraft services again for each account, the selected one first, until one owns the
+  game: the token renewal (below) if due, then entitlements and profile.
+- **The window asks when the player wants it.** Sign in is on Home (a row while no account here
+  owns the game) and in Settings; the account screen and its device code open only from there.
+  Nothing covers the window on its own (`launcher/src/owner_page.rs`).
 - **The answer lives with the tokens.** Each account's keychain item keeps the last answer
   (`owns`), so accounts.json can't say yes. Where there is no keychain the answer sits in the
   secrets file with the tokens; a player can edit that file, as they can write keychain items with
   `secret-tool` or Keychain Access. With no network (or a sign-in that can't be renewed) the
   last answer stands: being offline never blocks a player who passed before, and the game starts
-  without a session, offline. An answer of "doesn't own" (or no profile) blocks at once.
+  without a session, offline. An answer of "doesn't own" (or no profile) starts the game offline
+  too, with the reason shown.
 - **The account that plays owns the game.** The game plays as the selected account (else the
   first), which must own the game itself: another account's ownership doesn't let it play
   (`account::launch_for_game`). The project decided on 2026-11-09 that Horizon plays only with a
@@ -120,8 +127,8 @@ download can be cancelled and goes on where it stopped. CI, agents, harnesses an
 download or keep Mojang's files.
 
 Refresh: the Minecraft token is renewed from the Microsoft refresh token (steps 2-5 with
-`grant_type=refresh_token`) when it has less than an hour left, before every launch; steps 6-7 run
-at every launch (the owner gate). A refused
+`grant_type=refresh_token`) when it has less than an hour left, before every launch that plays
+online; steps 6-7 run at every launch of an account. A refused
 refresh token (`invalid_grant`) asks the player to sign in again. Several accounts can be signed in;
 one is selected. "Sign out" deletes the account's secrets from the keychain.
 

@@ -26,7 +26,9 @@ impl Launcher {
                 }
             };
             if let Some(account::GameSession { file, offline, env }) = pass {
-                self.owner = Some(true);
+                if file.is_some() {
+                    self.owner = Some(true);
+                }
                 if let Some(file) = file {
                     cmd.arg("--session-file").arg(file);
                 }

@@ -608,7 +608,7 @@ fn a_renewed_sign_in_the_keychain_refuses_still_plays_and_says_so() {
 }
 
 #[test]
-fn a_no_from_the_services_blocks_at_once() {
+fn a_no_from_the_services_leaves_no_owner() {
     let (_, ep) = mock(|m| m.owns_game = false);
     let store = MemoryStore::default();
     let mut accounts = signed_in(&store, &secrets("mc-token", true));
@@ -625,11 +625,11 @@ fn a_no_from_the_services_blocks_at_once() {
     );
     assert_eq!(
         NoOwner::default().to_string(),
-        "Sign in with a Microsoft account that owns Minecraft: Java Edition to play."
+        "Online play needs a Microsoft account that owns Minecraft: Java Edition."
     );
     assert_eq!(
         NoOwner::default().in_window(),
-        "Sign in with a Microsoft account that owns Minecraft: Java Edition to play. Open Settings and sign in under Account."
+        "Online play needs a Microsoft account that owns Minecraft: Java Edition. Open Settings and sign in under Account."
     );
 }
 

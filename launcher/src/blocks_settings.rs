@@ -788,7 +788,7 @@ impl Launcher {
             }
             Some(SignInState::Done(Err(e))) => div().text_color(t.danger).child(e.clone()),
             None if self.accounts.accounts.is_empty() => div().child(tr(
-                "Horizon needs a Microsoft account that owns Minecraft: Java Edition, like other launchers. It also plays online servers with your name and skin.",
+                "Horizon plays offline with no account at all. A Microsoft account adds online servers, your own name and skin, and Horizon's own download of Minecraft.",
             )),
             None => div().child(tr("Add another account.")),
         };

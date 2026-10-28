@@ -136,7 +136,7 @@ impl Launcher {
                 &[("version", &version)],
             ),
             Some(false) => trf(
-                "Not prepared. Sign in with the Microsoft account that owns Minecraft {version} first.",
+                "Not prepared. Preparing uses your own Minecraft {version} install; Horizon's download of it from Mojang needs an account that owns it.",
                 &[("version", &version)],
             ),
             None => backend::resources_summary(prepared, !silent, &version),
@@ -269,8 +269,8 @@ impl Launcher {
                 &t,
             )),
         };
-        // The top bar shows who plays; a row only when there is something to do about it: no
-        // account that owns the game (Play needs one), or offline. The glass look's top bar has
+        // The top bar shows who plays; a row only when there is something to do about it:
+        // offline play with no account that owns the game, or offline beside one. The glass look's top bar has
         // Sign in with Microsoft and says Offline itself.
         if !t.glass {
             if self.owner == Some(false) {
@@ -279,7 +279,10 @@ impl Launcher {
                     tr("Microsoft account"),
                     Some(
                         div()
-                            .child(format!("{}.", tr(account::NEEDS_OWNER)))
+                            .child(tr(
+                                "Playing offline. Online servers, and Horizon's own download of \
+                                 Minecraft, need an account that owns it.",
+                            ))
                             .into_any_element(),
                     ),
                     Some(

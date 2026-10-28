@@ -91,7 +91,7 @@ MCP: `prepare`.
 
 ## `horizon-launcher play`
 
-Start the client (needs a signed-in Microsoft account that owns Minecraft: Java Edition).
+Start the client: offline with no account, or online with a signed-in Microsoft account that owns Minecraft: Java Edition.
 
     horizon-launcher play
 
@@ -190,7 +190,7 @@ MCP: `account_list`.
 
 ## `horizon-launcher account sign-in`
 
-Sign in with a Microsoft account in your browser (device code). Play needs one that owns Minecraft: Java Edition.
+Sign in with a Microsoft account in your browser (device code). Online play, and Horizon's own download of Minecraft, need one that owns Minecraft: Java Edition; offline play needs no account.
 
     horizon-launcher account sign-in
 

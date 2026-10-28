@@ -6,9 +6,12 @@
 //! reads once (`--session-file`), never on its command line. Tokens never reach logs, errors or
 //! output.
 //!
-//! The owner gate ([`launch`]): the launcher starts the game only while an account in it owns
-//! Minecraft: Java Edition, as other launchers do, and the game plays as the selected account.
-//! The game binary itself, its harnesses and the servers don't go through the launcher's gate.
+//! Offline play needs no account: with no owning account the game starts as it is, under the
+//! name it makes up (`session_for_game` never refuses). A Microsoft account adds online play
+//! (online-mode servers, the player's own name and skin) and the launcher's own download of the
+//! game, which is what the owner check ([`launch`]) answers: an account that owns Minecraft:
+//! Java Edition. It never stops the game from starting. The game binary itself, its harnesses
+//! and the servers go through no check at all.
 //!
 //! The Azure app (client ID) is Horizon's own and is configuration: `HORIZON_MSA_CLIENT_ID` at
 //! build time, or at run time to override it. Without one, sign-in says it is not configured.
@@ -24,10 +27,13 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 /// The keychain service name every secret is stored under.
 pub const SERVICE: &str = "dev.playhorizon.launcher";
 const SCOPE: &str = "XboxLive.signin offline_access";
-pub const NOT_CONFIGURED: &str = "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID), so it can't start the game.";
-/// What every Play says while no account in the launcher owns the game.
+pub const NOT_CONFIGURED: &str = "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID), so it can't sign in: the game plays offline.";
+/// What online play, and the launcher's own download of Minecraft, need: an account that owns
+/// Minecraft: Java Edition. Offline play needs no account.
 pub const NEEDS_OWNER: &str =
-    "Sign in with a Microsoft account that owns Minecraft: Java Edition to play";
+    "Online play needs a Microsoft account that owns Minecraft: Java Edition";
+/// Why a game starts without a session: no account here owns the game, so the run is offline.
+const NO_OWNER_PLAYS_OFFLINE: &str = "No signed-in account owns Minecraft: Java Edition";
 const DOES_NOT_OWN: &str = "This account doesn't own Minecraft: Java Edition.";
 const NO_PROFILE: &str =
     "This account has no Minecraft profile yet. Create one at minecraft.net, then sign in again.";
@@ -1865,7 +1871,8 @@ impl Accounts {
         Ok(())
     }
     /// Whether an account here owned the game at its last check (the keychain's answer, no
-    /// request): what Play needs.
+    /// request): what online play and the launcher's own download of Minecraft need. Offline
+    /// play needs nothing.
     pub fn has_owner(&self, store: &dyn SecretStore) -> bool {
         // The selected account first: it owning the game ends the search after one account's
         // item — every account's item read can ask for the keychain (macOS, #4912).
@@ -1903,7 +1910,8 @@ impl Accounts {
     }
 }
 
-/// No account in the launcher owns Minecraft: Java Edition: the game must not start.
+/// No account in the launcher owns Minecraft: Java Edition: nothing to download the game
+/// for, and no online play. The game still starts, offline.
 #[derive(Debug, Default, PartialEq)]
 pub struct NoOwner {
     /// Why a sign-in couldn't be read, when the keyring didn't give it (#12179), or why the
@@ -1935,7 +1943,7 @@ impl NoOwner {
     }
 }
 
-/// The owner gate's pass for one launch.
+/// The owner check's pass for one launch.
 #[derive(Debug, Default)]
 pub struct Launch {
     /// The selected account and its renewed session; none when its sign-in couldn't be renewed
@@ -1959,11 +1967,12 @@ pub fn take_unsaved() -> Option<String> {
     UNSAVED.lock().ok()?.take()
 }
 
-/// The owner gate: the game starts only while an account in the launcher owns Minecraft: Java
-/// Edition. The accounts are asked again, the selected one first, until one owns it; each keeps
-/// the answer in the keychain. An account that gets no answer (no network) keeps its last one, so
-/// being offline never blocks a player who passed before, while "doesn't own" blocks at once.
-/// The caller saves `accounts` (renewed names and skins).
+/// The owner check: whether an account in the launcher owns Minecraft: Java Edition, which
+/// online play and the launcher's own download need. The accounts are asked again, the selected
+/// one first, until one owns it; each keeps the answer in the keychain. An account that gets no
+/// answer (no network) keeps its last one, so being offline never loses an owner who passed
+/// before. The caller saves `accounts` (renewed names and skins). This never decides whether
+/// the game starts: [`session_for_game`] starts it offline when nothing here owns the game.
 pub fn launch(
     ep: &Endpoints,
     client_id: Option<&str>,
@@ -2315,16 +2324,29 @@ pub struct GameSession {
     pub env: Vec<(&'static str, String)>,
 }
 
-/// The owner gate for the game about to start, then the selected account's session in a file
-/// for it, and the other accounts' for its splitscreen players.
+/// What the game about to start gets: the selected account's session in a file for it, and the
+/// other accounts' for its splitscreen players. It never refuses: when no account here owns the
+/// game, the game starts offline, with no session file, and `offline` says why.
 pub fn session_for_game(game_home: &Path) -> Result<GameSession, NoOwner> {
     let mut accounts = Accounts::load();
-    let pass = launch_for_game(
+    let pass = match launch_for_game(
         &Endpoints::live(),
         client_id().as_deref(),
         store(),
         &mut accounts,
-    )?;
+    ) {
+        Ok(pass) => pass,
+        Err(NoOwner { keyring }) => {
+            if let Err(e) = accounts.save_renewed() {
+                eprintln!("Horizon: the accounts are not saved: {e}");
+            }
+            return Ok(GameSession {
+                file: None,
+                offline: Some(keyring.unwrap_or_else(|| NO_OWNER_PLAYS_OFFLINE.to_string())),
+                env: Vec::new(),
+            });
+        }
+    };
     let env = split_sessions(
         game_home,
         &mut accounts,

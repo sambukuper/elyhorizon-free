@@ -2173,7 +2173,8 @@ fn preparer_binary(dir: &Path) -> Option<PathBuf> {
 
 /// Downloads the pinned version from Mojang into `dir` when an account in the launcher owns
 /// Minecraft (asked again now), else says what signing in would do, as the last line of the
-/// not-found error.
+/// not-found error. This is the only thing an account is needed for: the game itself plays
+/// offline, and a preparation from the player's own install needs no account either.
 fn download_for_owner(
     pins: &sources::Pins,
     dir: &Path,
@@ -2305,7 +2306,7 @@ pub fn java_game(
     )
 }
 
-/// What [`download_for_owner`] does with the owner gate's answer: Mojang's files only for its
+/// What [`download_for_owner`] does with the owner check's answer: Mojang's files only for its
 /// `owner`, an account the services said owns the game just now.
 fn download_for(
     pins: &sources::Pins,
@@ -2338,7 +2339,8 @@ fn download_for(
         Ok(pass) => Err(format!(
             "\n  • Downloading {v} from Mojang needs your Microsoft account, which could not be \
              checked: {}",
-            pass.offline.unwrap_or_default()
+            pass.offline
+                .unwrap_or_else(|| "sign in with the account that owns Minecraft".into())
         )),
         Err(_) if signed_in => Err(
             "\n  • No signed-in account owns Minecraft: Java Edition, so Horizon can't download it."
