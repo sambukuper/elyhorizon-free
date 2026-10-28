@@ -215,7 +215,7 @@ fn a_profile_naming_a_folder_that_is_no_game_folder_is_left_out() {
     let _ = fs::remove_dir_all(&base);
 }
 
-/// A game folder that holds the new instance's folder (a profile naming the folder Horizon keeps
+/// A game folder that holds the new instance's folder (a profile naming the folder ElyHorizon keeps
 /// its instances in) copies everything but that: copying it would never end.
 #[test]
 fn copying_leaves_out_the_folder_it_copies_into() {

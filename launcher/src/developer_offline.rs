@@ -34,7 +34,7 @@ fn eligible(base: &str, directory: &std::path::Path, native_revision: Option<&st
 }
 
 pub const REBUILD: &str = "This game cannot enforce offline developer single-player. Rebuild and reinstall the developer game and its native mods.";
-const START_FAILED: &str = "The game failed to start while checking support for offline developer play. Repeat your horizon-launcher developer-install command, rebuild this build’s native mods with native-build, then try Play again. If it still fails, report this message on the Horizon Discord (linked in the launcher).\nDetails: {reason}";
+const START_FAILED: &str = "The game failed to start while checking support for offline developer play. Repeat your elyhorizon-launcher developer-install command, rebuild this build’s native mods with native-build, then try Play again. If it still fails, report this message on the ElyHorizon Discord (linked in the launcher).\nDetails: {reason}";
 pub fn require_capability(tag: &str) -> Result<(), String> {
     let program = crate::backend::client_program(tag);
     let output = Command::new(&program)

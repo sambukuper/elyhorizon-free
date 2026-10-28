@@ -10,7 +10,7 @@ use gpui::{img, ImageFormat};
 use horizon_theme::glass::{fill, ink, radius};
 use std::sync::{Arc, LazyLock};
 
-/// The mockup's pictures for each game mode (`COVERS`): Horizon screenshots from `docs/media`.
+/// The mockup's pictures for each game mode (`COVERS`): ElyHorizon screenshots from `docs/media`.
 static COVERS: LazyLock<[Arc<gpui::Image>; 3]> = LazyLock::new(|| {
     let webp = |bytes: &[u8]| Arc::new(gpui::Image::from_bytes(ImageFormat::Webp, bytes.to_vec()));
     [
@@ -515,7 +515,7 @@ impl Launcher {
             );
         }
 
-        // Account checks (not in the mockup's words: Horizon players sign in with Microsoft now).
+        // Account checks (not in the mockup's words: ElyHorizon players sign in with Microsoft now).
         let accounts = div()
             .flex()
             .items_start()
@@ -948,7 +948,7 @@ mod foot_layout {
     #[gpui::test]
     async fn a_long_message_wraps_in_two_lines_on_its_own_foot_row(cx: &mut TestAppContext) {
         // The reporter's message: a nightly's tag alone is a word longer than the foot's room.
-        let message: SharedString = "Horizon nightly-2026-11-13-9f42064 isn't prepared yet: press Prepare on the Play page (it uses your own Minecraft 26.3)".into();
+        let message: SharedString = "ElyHorizon nightly-2026-11-13-9f42064 isn't prepared yet: press Prepare on the Play page (it uses your own Minecraft 26.3)".into();
         let (view, cx) = cx.add_window_view(|_, _| Foot { message });
         cx.run_until_parked();
         let status = cx.debug_bounds("create-foot-status").unwrap();

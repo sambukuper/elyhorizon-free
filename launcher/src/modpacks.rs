@@ -1,5 +1,5 @@
 //! Modpacks: import a Java modpack (a Modrinth `.mrpack`, a CurseForge zip, an instance folder),
-//! show what Horizon runs of it, port that on this computer from the player's own downloads, and
+//! show what ElyHorizon runs of it, port that on this computer from the player's own downloads, and
 //! play it as a profile of its own (docs/modpacks.md).
 //!
 //! Each pack lives in `ports/<slug>/` in the game's home: the work folder `horizon-port-pack`
@@ -117,7 +117,7 @@ impl Imported {
         if s.ready + s.blocked + s.later > 0 {
             lines.push(trf(
                 "Not yet: {ready} are content mods Port can carry over, {blocked} need mod support \
-                 Horizon does not have yet (machines, menus, behaviour, mobs, dimensions, client \
+                 ElyHorizon does not have yet (machines, menus, behaviour, mobs, dimensions, client \
                  features), {later} are not sorted yet (not identified, or waiting on other mods or \
                  other work).",
                 &[
@@ -171,9 +171,9 @@ impl Imported {
 pub fn row_plain(row: &Row) -> String {
     use crate::i18n::{tr, trf};
     let plain = match row.plain.as_str() {
-        "Its blocks and items came over and passed Horizon's checks; the mod's own code is not run." => {
+        "Its blocks and items came over and passed ElyHorizon's checks; the mod's own code is not run." => {
             tr(
-                "Its blocks and items came over and passed Horizon's checks; the mod's own code is not run.",
+                "Its blocks and items came over and passed ElyHorizon's checks; the mod's own code is not run.",
             )
         }
         "Part of it came over, but something is left out, differs from the original or has not been checked yet; the technical detail says what." => {
@@ -182,12 +182,12 @@ pub fn row_plain(row: &Row) -> String {
             )
         }
         "It does not come over yet." => tr("It does not come over yet."),
-        "Nothing to port: Horizon has it built in or does not need it." => {
-            tr("Nothing to port: Horizon has it built in or does not need it.")
+        "Nothing to port: ElyHorizon has it built in or does not need it." => {
+            tr("Nothing to port: ElyHorizon has it built in or does not need it.")
         }
-        "Horizon cannot tell yet what this mod does (it needs its jar or a reviewed entry), so it cannot say whether it will come over." => {
+        "ElyHorizon cannot tell yet what this mod does (it needs its jar or a reviewed entry), so it cannot say whether it will come over." => {
             tr(
-                "Horizon cannot tell yet what this mod does (it needs its jar or a reviewed entry), so it cannot say whether it will come over.",
+                "ElyHorizon cannot tell yet what this mod does (it needs its jar or a reviewed entry), so it cannot say whether it will come over.",
             )
         }
         "It joins other mods together, so it waits until those are ported." => {
@@ -201,19 +201,19 @@ pub fn row_plain(row: &Row) -> String {
         "Content only (blocks, items, structures). It can come over once its jar is here." => {
             tr("Content only (blocks, items, structures). It can come over once its jar is here.")
         }
-        "Needs what blocks and items do when used, placed, broken or ticked, which Horizon's mod API cannot run from a mod yet, so it does not come over." => {
+        "Needs what blocks and items do when used, placed, broken or ticked, which ElyHorizon's mod API cannot run from a mod yet, so it does not come over." => {
             tr(
-                "Needs what blocks and items do when used, placed, broken or ticked, which Horizon's mod API cannot run from a mod yet, so it does not come over.",
+                "Needs what blocks and items do when used, placed, broken or ticked, which ElyHorizon's mod API cannot run from a mod yet, so it does not come over.",
             )
         }
-        "Needs machine-style features (block entities, menus, item, fluid and energy handling, networking) that Horizon's mod API does not have yet, so it does not come over." => {
+        "Needs machine-style features (block entities, menus, item, fluid and energy handling, networking) that ElyHorizon's mod API does not have yet, so it does not come over." => {
             tr(
-                "Needs machine-style features (block entities, menus, item, fluid and energy handling, networking) that Horizon's mod API does not have yet, so it does not come over.",
+                "Needs machine-style features (block entities, menus, item, fluid and energy handling, networking) that ElyHorizon's mod API does not have yet, so it does not come over.",
             )
         }
-        "Needs mobs, custom rendering and models, dimensions or new game hooks that Horizon's mod API does not have yet, so it does not come over." => {
+        "Needs mobs, custom rendering and models, dimensions or new game hooks that ElyHorizon's mod API does not have yet, so it does not come over." => {
             tr(
-                "Needs mobs, custom rendering and models, dimensions or new game hooks that Horizon's mod API does not have yet, so it does not come over.",
+                "Needs mobs, custom rendering and models, dimensions or new game hooks that ElyHorizon's mod API does not have yet, so it does not come over.",
             )
         }
         "Needs the game's client interfaces (keys, targeting, inventory reading, interface, rendering), so it does not come over yet." => {
@@ -221,40 +221,40 @@ pub fn row_plain(row: &Row) -> String {
                 "Needs the game's client interfaces (keys, targeting, inventory reading, interface, rendering), so it does not come over yet.",
             )
         }
-        "Horizon has not worked out what this mod needs yet." => {
-            tr("Horizon has not worked out what this mod needs yet.")
+        "ElyHorizon has not worked out what this mod needs yet." => {
+            tr("ElyHorizon has not worked out what this mod needs yet.")
         }
-        "A library other mods build on. Horizon's mod API and SDK take its place, so there is nothing to port." => {
+        "A library other mods build on. ElyHorizon's mod API and SDK take its place, so there is nothing to port." => {
             tr(
-                "A library other mods build on. Horizon's mod API and SDK take its place, so there is nothing to port.",
+                "A library other mods build on. ElyHorizon's mod API and SDK take its place, so there is nothing to port.",
             )
         }
-        "It makes the game faster. Horizon's own engine does that, so there is nothing to port." => {
+        "It makes the game faster. ElyHorizon's own engine does that, so there is nothing to port." => {
             tr(
-                "It makes the game faster. Horizon's own engine does that, so there is nothing to port.",
+                "It makes the game faster. ElyHorizon's own engine does that, so there is nothing to port.",
             )
         }
-        "Pack tooling or a game feature that Horizon already has, so there is nothing to port." => {
+        "Pack tooling or a game feature that ElyHorizon already has, so there is nothing to port." => {
             tr(
-                "Pack tooling or a game feature that Horizon already has, so there is nothing to port.",
+                "Pack tooling or a game feature that ElyHorizon already has, so there is nothing to port.",
             )
         }
-        "Built into Horizon already, so there is nothing to port." => {
-            tr("Built into Horizon already, so there is nothing to port.")
+        "Built into ElyHorizon already, so there is nothing to port." => {
+            tr("Built into ElyHorizon already, so there is nothing to port.")
         }
         "Nothing to port." => tr("Nothing to port."),
-        "Made for Minecraft 1.20 or older: Horizon ports mods made for 1.21 and later." => {
-            tr("Made for Minecraft 1.20 or older: Horizon ports mods made for 1.21 and later.")
+        "Made for Minecraft 1.20 or older: ElyHorizon ports mods made for 1.21 and later." => {
+            tr("Made for Minecraft 1.20 or older: ElyHorizon ports mods made for 1.21 and later.")
         }
         "Shader packs are not converted yet." => tr("Shader packs are not converted yet."),
-        "Copied as a resource pack; Horizon has not checked how it renders. Turn it on in the game's Resource Packs screen." => {
+        "Copied as a resource pack; ElyHorizon has not checked how it renders. Turn it on in the game's Resource Packs screen." => {
             tr(
-                "Copied as a resource pack; Horizon has not checked how it renders. Turn it on in the game's Resource Packs screen.",
+                "Copied as a resource pack; ElyHorizon has not checked how it renders. Turn it on in the game's Resource Packs screen.",
             )
         }
         "Not downloaded yet; Port gets it." => tr("Not downloaded yet; Port gets it."),
-        "Horizon could not use this resource pack yet; the technical detail says why." => {
-            tr("Horizon could not use this resource pack yet; the technical detail says why.")
+        "ElyHorizon could not use this resource pack yet; the technical detail says why." => {
+            tr("ElyHorizon could not use this resource pack yet; the technical detail says why.")
         }
         other => other,
     };
@@ -529,7 +529,7 @@ pub fn profile_home(work: &Path) -> PathBuf {
 
 /// Turns the game's command into this pack's profile: its own home (the player's options.txt
 /// copied in the first time, so keys and video settings carry over) and its carried-over mods.
-/// A modpack from Horizon's registry (`horizon-packs/<id>/`) plays its own profile the same way.
+/// A modpack from ElyHorizon's registry (`horizon-packs/<id>/`) plays its own profile the same way.
 pub fn apply_profile(cmd: &mut Command, work: &Path) -> Result<(), String> {
     let parent = work.parent();
     if parent == Some(ports_dir().as_path()) {
@@ -694,7 +694,8 @@ pub(crate) mod tests {
     #[test]
     fn jars_only_curseforge_serves_are_left_off_as_coming_soon() {
         use horizon_port_pack::fetch::Outcome;
-        let work = std::env::temp_dir().join(format!("horizon-launcher-cf-{}", std::process::id()));
+        let work =
+            std::env::temp_dir().join(format!("elyhorizon-launcher-cf-{}", std::process::id()));
         let _ = fs::remove_dir_all(&work);
         fs::create_dir_all(&work).unwrap();
         pipeline::write_json(&work.join("pack.json"), &Pack::default()).unwrap();
@@ -722,7 +723,7 @@ pub(crate) mod tests {
     #[test]
     fn a_profile_has_its_own_home_and_mods() {
         let root =
-            std::env::temp_dir().join(format!("horizon-launcher-pack-{}", std::process::id()));
+            std::env::temp_dir().join(format!("elyhorizon-launcher-pack-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
         let work = root.join("ports/small");
         let mut cmd = Command::new("true");
@@ -762,7 +763,7 @@ pub(crate) mod tests {
     #[test]
     fn resource_only_profile_can_play_without_enabling_or_overwriting_packs() {
         let root = std::env::temp_dir().join(format!(
-            "horizon-launcher-resource-profile-{}",
+            "elyhorizon-launcher-resource-profile-{}",
             std::process::id()
         ));
         let work = root.join("ports/looks");
@@ -806,7 +807,7 @@ pub(crate) mod tests {
     #[test]
     fn a_profile_with_only_data_packs_plays_and_its_game_folder_holds_them() {
         let root = std::env::temp_dir().join(format!(
-            "horizon-launcher-datapack-profile-{}",
+            "elyhorizon-launcher-datapack-profile-{}",
             std::process::id()
         ));
         let _ = fs::remove_dir_all(&root);
@@ -834,7 +835,7 @@ pub(crate) mod tests {
     #[test]
     fn resource_downloads_enable_port_even_when_no_mods_are_portable() {
         let root = std::env::temp_dir().join(format!(
-            "horizon-launcher-resource-index-{}",
+            "elyhorizon-launcher-resource-index-{}",
             std::process::id()
         ));
         fs::create_dir_all(&root).unwrap();
@@ -859,7 +860,7 @@ pub(crate) mod tests {
     #[test]
     fn mods_made_for_1_20_are_not_portable() {
         let root = std::env::temp_dir().join(format!(
-            "horizon-launcher-old-layout-{}",
+            "elyhorizon-launcher-old-layout-{}",
             std::process::id()
         ));
         fs::create_dir_all(&root).unwrap();

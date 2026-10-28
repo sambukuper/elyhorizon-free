@@ -1,6 +1,6 @@
 # Microsoft account sign-in and online-mode play
 
-Horizon signs players in with their Microsoft account in the launcher and joins online-mode
+ElyHorizon signs players in with their Microsoft account in the launcher and joins online-mode
 (authenticated) servers like vanilla 26.3 does. Playing offline needs no account at all: with no
 owning account the game starts as it is, under the name it makes up, with no session. A Microsoft
 account adds online play, the player's own name and skin, and the launcher's own download of the
@@ -15,13 +15,13 @@ no Microsoft sign-in"); release builds have it.
 
 1. **Azure app registration** (https://portal.azure.com → Microsoft Entra ID → App registrations →
    New registration):
-   - Name: `Horizon` (shown to players on the Microsoft consent page).
+   - Name: `ElyHorizon` (shown to players on the Microsoft consent page).
    - Supported account types: **Personal Microsoft accounts only** (Minecraft accounts are
      consumer accounts; the launcher uses the `consumers` tenant).
    - Redirect URI: none needed for the device-code flow. If the form insists, add a
      "Mobile and desktop applications" redirect `https://login.microsoftonline.com/common/oauth2/nativeclient`.
    - After creating it: Authentication → Advanced settings → **Allow public client flows: Yes**
-     (this enables the device-code flow; there is no client secret, Horizon is a public client).
+     (this enables the device-code flow; there is no client secret, ElyHorizon is a public client).
    - API permissions: none to add. The launcher requests the scopes `XboxLive.signin offline_access`
      at sign-in time; `offline_access` gives the refresh token.
    - Copy the **Application (client) ID** (a GUID).
@@ -40,7 +40,7 @@ no Microsoft sign-in"); release builds have it.
      value (empty or unset = not configured).
 
 Never use another application's client ID (the official launcher's or another launcher's). The same
-holds the other way: forks and derived launchers may not use Horizon's (docs/forking.md#microsoft-sign-in-in-a-fork).
+holds the other way: forks and derived launchers may not use ElyHorizon's (docs/forking.md#microsoft-sign-in-in-a-fork).
 
 ## Flow (launcher)
 
@@ -77,7 +77,7 @@ All requests use HTTPS and JSON except the two OAuth calls (form-encoded):
 
 ## The owner gate
 
-Decided 2026-10-27 (Ludovic, after a modder's suggestion): like other launchers, Horizon's
+Decided 2026-10-27 (Ludovic, after a modder's suggestion): like other launchers, ElyHorizon's
 launcher starts the game only while an account in it owns Java Edition. Offline play stays
 possible; the launcher just doesn't offer it on its own.
 
@@ -89,7 +89,7 @@ and for nothing else.
   name it makes up, with no session file and no request: `session_for_game` turns the gate's
   refusal into an offline start and says why. (Upstream's offline names stay removed, per the
   2026-11-09 decision below: there is no name to pick.)
-- **Online play needs an owner.** Every Play (Home, instances and packs, `horizon-launcher
+- **Online play needs an owner.** Every Play (Home, instances and packs, `elyhorizon-launcher
   play`, `modpack play`, the MCP's `play`) asks `account::launch` for a session first. It asks
   the Minecraft services again for each account, the selected one first, until one owns the
   game: the token renewal (below) if due, then entitlements and profile.
@@ -105,7 +105,7 @@ and for nothing else.
   too, with the reason shown.
 - **The account that plays owns the game.** The game plays as the selected account (else the
   first), which must own the game itself: another account's ownership doesn't let it play
-  (`account::launch_for_game`). The project decided on 2026-11-09 that Horizon plays only with a
+  (`account::launch_for_game`). The project decided on 2026-11-09 that ElyHorizon plays only with a
   Microsoft account that owns Minecraft: Java Edition: the offline names, their skins and capes,
   and 0.2.58's hidden developer option are gone. Files from older launchers still load; the next
   save drops them (`offline`, `offline_selected`, `looks` and `skins/` in accounts.json's folder,
@@ -117,9 +117,9 @@ and for nothing else.
 
 ## Downloading the game for an owner
 
-Decided 2026-10-27. This is the only exception to "Horizon never downloads the game", and it
+Decided 2026-10-27. This is the only exception to "ElyHorizon never downloads the game", and it
 applies only on the player's machine, for an account the owner gate just asked about. The
-launcher's "Download and prepare" (`horizon-launcher prepare --download`) fetches the pinned
+launcher's "Download and prepare" (`elyhorizon-launcher prepare --download`) fetches the pinned
 version straight from Mojang (`launcher/src/mojang.rs`): the version file, the client jar,
 libraries, the asset index and the assets, each checked against the size and sha1 Mojang lists.
 They go to `minecraft/` in the launcher's data folder, and the preparation runs as usual. The
@@ -137,7 +137,7 @@ one is selected. "Sign out" deletes the account's secrets from the keychain.
 - Secrets (the Microsoft refresh token, the Minecraft access token and its expiry, the last
   ownership answer) go to the OS
   keychain, one item per account: Keychain on macOS, Credential Manager on Windows, the Secret
-  Service (GNOME Keyring, KWallet) on Linux. Service name `dev.playhorizon.launcher`, account = the
+  Service (GNOME Keyring, KWallet) on Linux. Service name `dev.elyhorizon.launcher`, account = the
   Minecraft UUID. Credential Manager takes at most 2560 bytes per item, which the secrets of a sign-in
   exceed: on Windows a longer secret is split over the items `<uuid>`, `<uuid>.1`, `<uuid>.2`... The
   Keychain has no such limit, and every item is a consent prompt for a launcher signature it doesn't
@@ -188,7 +188,7 @@ one is selected. "Sign out" deletes the account's secrets from the keychain.
 - No keychain on macOS or Windows, or `HORIZON_NO_KEYCHAIN` (the launcher's own tests): secrets
   stay in memory for the run, and the launcher says "No keychain available: you are signed in until
   the launcher closes".
-- Tokens never appear in logs, errors, `horizon-launcher` CLI output, MCP results or crash reports.
+- Tokens never appear in logs, errors, `elyhorizon-launcher` CLI output, MCP results or crash reports.
   Requests are logged by endpoint name only.
 
 ## Account status and renewal
@@ -207,7 +207,7 @@ claiming it requires a full login. Unreadable keychain data is never overwritten
 If Microsoft rotates its refresh credential before Xbox/Minecraft fails, the rotated credential
 is still saved so another attempt can recover.
 
-`horizon-launcher account refresh NAME_OR_UUID` exposes the same operation (MCP:
+`elyhorizon-launcher account refresh NAME_OR_UUID` exposes the same operation (MCP:
 `account_refresh`). `account list --json` includes public authentication status and token
 expiry, never tokens. `account refresh --json` returns a status object, including when renewal
 needs attention; callers inspect `state` rather than treating transport success as an online
@@ -247,7 +247,7 @@ currently selected for Play. Adding a new account remains a separate action.
 ## Handing the session to the game
 
 Vanilla's launcher passes `--accessToken <token>` on the command line, where every user of the
-machine can read it in the process list. Horizon keeps it out of argv:
+machine can read it in the process list. ElyHorizon keeps it out of argv:
 
 - The launcher writes `session-<random>.json` (mode 0600 on Unix, created new, in the game home's
   `sessions/` folder) with `{"name", "uuid", "access_token", "user_type": "msa", "xuid"}` and starts
@@ -287,9 +287,9 @@ Vanilla's `ClientHandshakePacketListenerImpl.handleHello`, `Crypt` and authlib's
    game and the launcher)", `InsufficientPrivilegesException` → "Multiplayer is disabled…",
    `multiplayer.access.banned` / `FORCED_USERNAME_CHANGE` → "You are banned from playing online",
    5xx or no network → "The authentication servers are currently not reachable…". Without a session
-   the game says "This server is in online mode. Sign in with your Microsoft account in the Horizon
+   the game says "This server is in online mode. Sign in with your Microsoft account in the ElyHorizon
    launcher to join it." (Vanilla goes on after a failed join on LAN-discovered servers, which then
-   refuse the player anyway; Horizon stops at once.)
+   refuse the player anyway; ElyHorizon stops at once.)
 5. Send `ServerboundKeyPacket` (the secret and the challenge, each RSA PKCS#1 v1.5 encrypted with
    the server key), then AES/CFB8 (key = IV = the secret) both ways.
 
@@ -297,14 +297,14 @@ The connecting screen follows vanilla's states: "Connecting to the server..." un
 request, "Logging in..." while joining the session service, "Encrypting...", then "Joining world...".
 Code: `horizon-protocol` (`rsa.rs`, `crypto::server_hash`), `horizon-client` (`auth.rs`, `net.rs`).
 
-Horizon's dedicated server verifies players when `online-mode=true`. A LAN or Play with Friends world
+ElyHorizon's dedicated server verifies players when `online-mode=true`. A LAN or Play with Friends world
 verifies its guests when the host is signed in, as vanilla's `IntegratedServer` does
 (`OnlineMode::lan`); started without a session (the services couldn't be reached at Play) it
 stays offline-mode. The host's own player joins through
 memory and is never asked to authenticate.
 
 `HORIZON_API_DISCOVERY` overrides the discovery URL, the counterpart of authlib's
-`-Dminecraft.api.discovery.host`; it is how the harness points both the vanilla server and Horizon at
+`-Dminecraft.api.discovery.host`; it is how the harness points both the vanilla server and ElyHorizon at
 a local mock.
 
 ## Skins and capes (part b)
@@ -361,7 +361,7 @@ validators; the script above doesn't send another player's chat.
 services (discovery document, `join`, `hasJoined`/`verify`, no public keys) and a vanilla 26.3
 dedicated server in online mode started with `-Dminecraft.api.discovery.host=<mock>` (authlib
 10.0.77's only override: it replaces the whole discovery URL; the old `minecraft.api.session.host`
-style properties are gone). Horizon's
+style properties are gone). ElyHorizon's
 headless client (`HORIZON_NET_REPORT`) joins with a session file holding a mock token: the server
 verifies the join through the mock with the hash it computed itself (so the RSA wrapping, the hash
 and AES/CFB8 are all checked against vanilla's code), the player spawns, chats and runs `/list`.

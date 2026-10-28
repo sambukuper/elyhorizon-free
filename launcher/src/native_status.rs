@@ -85,7 +85,7 @@ pub fn unbuilt(enabled: &[Mod], built: Option<&[Mod]>) -> Vec<String> {
 pub struct Build {
     /// The release or Nightly it was built on (`native_mods::About::base`).
     pub base: String,
-    /// The Horizon commit it compiled.
+    /// The ElyHorizon commit it compiled.
     pub horizon: String,
     /// The mods whose pin made it compile `horizon` rather than `base`'s own commit.
     pub pinned_by: Vec<String>,
@@ -104,7 +104,7 @@ impl Build {
 
     /// What build record `about` says.
     fn of(about: native_mods::About) -> Build {
-        // The fork's manifest pins the exact Horizon commit, so a build is never on a commit
+        // The fork's manifest pins the exact ElyHorizon commit, so a build is never on a commit
         // its mods did not name: nothing is unknown and no pin list is recorded.
         Build {
             pinned_unknown: false,
@@ -115,7 +115,7 @@ impl Build {
         }
     }
 
-    /// The Horizon it was built on, as a player reads it (`horizon_label`).
+    /// The ElyHorizon it was built on, as a player reads it (`horizon_label`).
     pub fn horizon(&self) -> String {
         horizon_label(&self.base)
     }
@@ -129,7 +129,7 @@ impl Build {
     }
 }
 
-/// A release or Nightly as a player reads it beside "Horizon": `v0.2.93` as it is,
+/// A release or Nightly as a player reads it beside "ElyHorizon": `v0.2.93` as it is,
 /// `nightly-2026-10-29-4baa571` as `Nightly 2026-10-29`.
 pub fn horizon_label(version: &str) -> String {
     match crate::nightly::date_of(version) {
@@ -166,7 +166,7 @@ pub fn enabled(home: &Path) -> Vec<Mod> {
     out
 }
 
-/// The native mods turned on in game folder `home` that pin Horizon commit `revision`.
+/// The native mods turned on in game folder `home` that pin ElyHorizon commit `revision`.
 pub fn pinning(home: &Path, revision: &str) -> Vec<String> {
     bundles_on(home)
         .into_iter()
@@ -672,7 +672,7 @@ mod tests {
         .unwrap();
         installed::Installed {
             entries: vec![installed::Entry {
-                source: SourceId::Horizon,
+                source: SourceId::ElyHorizon,
                 project: "registry".into(),
                 slug: "registry".into(),
                 title: "Registry mod".into(),

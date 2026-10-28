@@ -1,4 +1,4 @@
-//! Horizon modpacks from the registry (`.hpack`, docs/modding/src/reference/registry-index.md), each played as its own
+//! ElyHorizon modpacks from the registry (`.hpack`, docs/modding/src/reference/registry-index.md), each played as its own
 //! profile: `horizon-packs/<id>/` in the game's home holds the pack's file, `pack.json` (what
 //! was installed) and `home/`, the profile's game folder: its saves, its options, and the pack's
 //! mods in `home/horizon-mods/`, each downloaded and checked against the index like any
@@ -89,7 +89,7 @@ fn install_in(
 ) -> Result<Installed, String> {
     let p = index
         .project(id)
-        .ok_or_else(|| format!("{id} isn't in Horizon's registry."))?;
+        .ok_or_else(|| format!("{id} isn't in ElyHorizon's registry."))?;
     if p.kind != idx::Kind::Modpack {
         return Err(format!("{} is a {}, not a modpack.", p.name, p.kind.name()));
     }
@@ -261,7 +261,7 @@ mod tests {
 
     fn scratch(name: &str) -> PathBuf {
         let dir = std::env::temp_dir().join(format!(
-            "horizon-launcher-hpack-{name}-{}",
+            "elyhorizon-launcher-hpack-{name}-{}",
             std::process::id()
         ));
         let _ = fs::remove_dir_all(&dir);
@@ -378,7 +378,7 @@ mod tests {
         let e = crate::game_shader_api::tests::with_game(&["0.2"], install).unwrap_err();
         assert_eq!(
             e,
-            "Coordinates HUD needs shader API 0.1; this Horizon serves 0.2."
+            "Coordinates HUD needs shader API 0.1; this ElyHorizon serves 0.2."
         );
         assert!(
             fetched

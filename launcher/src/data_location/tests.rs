@@ -748,7 +748,7 @@ fn server_runtime_current_elsewhere_is_refused() {
     fs::create_dir_all(&root).unwrap();
     dir_link(&outside.0, &root.join("current"));
     let error = migrate(&f.source, &f.target(), &f.bootstrap, |_| {}).unwrap_err();
-    assert!(error.contains("a link Horizon did not make"), "{error}");
+    assert!(error.contains("a link ElyHorizon did not make"), "{error}");
     assert_eq!(fs::read(&f.bootstrap).unwrap(), f.pointer);
     assert_eq!(fs::read(outside.0.join("sentinel")).unwrap(), b"untouched");
     #[cfg(unix)]
@@ -765,7 +765,7 @@ fn a_linked_server_runtime_is_refused() {
     fs::create_dir_all(&elsewhere).unwrap();
     dir_link(&elsewhere, &f.source.launcher.join("server-runtime"));
     let error = migrate(&f.source, &f.target(), &f.bootstrap, |_| {}).unwrap_err();
-    assert!(error.contains("a link Horizon did not make"), "{error}");
+    assert!(error.contains("a link ElyHorizon did not make"), "{error}");
     assert_eq!(fs::read(&f.bootstrap).unwrap(), f.pointer);
 }
 
@@ -783,7 +783,7 @@ fn server_game_files_through_a_linked_folder_are_refused() {
         &root.join("releases/v1/.local/horizon-client"),
     );
     let error = migrate(&f.source, &f.target(), &f.bootstrap, |_| {}).unwrap_err();
-    assert!(error.contains("a link Horizon did not make"), "{error}");
+    assert!(error.contains("a link ElyHorizon did not make"), "{error}");
     assert_eq!(fs::read(&f.bootstrap).unwrap(), f.pointer);
 }
 
@@ -1112,7 +1112,7 @@ fn a_config_folder_behind_a_link_still_opens() {
     fs::create_dir_all(&real).unwrap();
     let config = temp.0.join("config");
     std::os::unix::fs::symlink(&real, &config).unwrap();
-    let bootstrap = config.join("horizon-launcher-location/location.json");
+    let bootstrap = config.join("elyhorizon-launcher-location/location.json");
 
     assert_eq!(resolve_at(&bootstrap), Ok(None));
     assert_eq!(startup_error_at(&bootstrap), None);
@@ -1136,7 +1136,7 @@ fn a_config_folder_behind_a_link_still_opens() {
 
     // The lock behind the link is the one a worker takes through the real path.
     let reader = acquire_lock_at(&bootstrap).unwrap();
-    assert!(lock_at(&real.join("horizon-launcher-location/location.json"), true).is_err());
+    assert!(lock_at(&real.join("elyhorizon-launcher-location/location.json"), true).is_err());
     drop(reader);
 }
 
@@ -1194,9 +1194,9 @@ fn unit_tests_never_resolve_the_real_profile() {
 fn windows_moves_unicode_and_spaced_data_with_a_physical_ascii_build_folder() {
     for build in ["build", "launcher", "launcher/native-build"] {
         let f = Fixture::new(build);
-        let missing = f.temp.0.join("My Games").join("Horizon");
-        let existing = f.temp.0.join("Users/Ирина/AppData/Local/Horizon");
-        let ordinary = f.temp.0.join("Horizon_Data-2");
+        let missing = f.temp.0.join("My Games").join("ElyHorizon");
+        let existing = f.temp.0.join("Users/Ирина/AppData/Local/ElyHorizon");
+        let ordinary = f.temp.0.join("ElyHorizon_Data-2");
         fs::create_dir_all(&existing).unwrap();
         let mut source = f.source.clone();
         for target in [&missing, &existing, &ordinary] {

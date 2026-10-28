@@ -1,5 +1,5 @@
-//! `horizon-launcher mcp`: the Model Context Protocol over stdin and stdout (JSON-RPC 2.0, one
-//! message per line), so AI agents can install, prepare and run Horizon. Every tool goes through
+//! `elyhorizon-launcher mcp`: the Model Context Protocol over stdin and stdout (JSON-RPC 2.0, one
+//! message per line), so AI agents can install, prepare and run ElyHorizon. Every tool goes through
 //! `backend`. A server started here lives as long as the session. The running game's own tools
 //! come from its `horizon-ctl` as `game_*` (game_tools.rs).
 use crate::cli_tools;
@@ -13,12 +13,12 @@ use std::path::PathBuf;
 use std::time::Duration;
 
 /// What an agent reads before its first call.
-const INSTRUCTIONS: &str = concat!("Manage Horizon, a Rust reimplementation of Minecraft Java Edition: install versions, prepare them from the player's own Minecraft, start the client or a dedicated server. Every tool is a horizon-launcher CLI command of the same name (mods_search is horizon-launcher mods search). Once play started the game, or the player turned on Agent Control in a game they started, the game_* tools play it: game_state, game_ui (every widget of the open screen), game_click, game_goto, game_screenshot... ", horizon_mcp::untrusted_rule!());
+const INSTRUCTIONS: &str = concat!("Manage ElyHorizon, a Rust reimplementation of Minecraft Java Edition: install versions, prepare them from the player's own Minecraft, start the client or a dedicated server. Every tool is a elyhorizon-launcher CLI command of the same name (mods_search is elyhorizon-launcher mods search). Once play started the game, or the player turned on Agent Control in a game they started, the game_* tools play it: game_state, game_ui (every widget of the open screen), game_click, game_goto, game_screenshot... ", horizon_mcp::untrusted_rule!());
 
 /// The revisions this server advertises: `horizon_mcp` serves them (`2026-07-28` stateless,
 /// `2025-06-18` for the clients that still open with `initialize`).
 fn server() -> horizon_mcp::Server<'static> {
-    horizon_mcp::Server::new("horizon-launcher", backend::VERSION, INSTRUCTIONS)
+    horizon_mcp::Server::new("elyhorizon-launcher", backend::VERSION, INSTRUCTIONS)
 }
 
 struct Session {
@@ -36,7 +36,7 @@ fn session_tools() -> Value {
     let none = json!({ "type": "object", "properties": {} });
     let jar_downloads = json!({ "type": "boolean", "description": "Explicit consent to download missing original Java asset/data jars from Modrinth for this launch. Default: false; verified cached jars work offline." });
     json!([
-        { "name": "play", "description": "Start the Horizon client (a game window on the player's screen) under agent control: the game_* tools then play it. Returns once it has started; game_wait_ready waits for the world. CLI: horizon-launcher play",
+        { "name": "play", "description": "Start the ElyHorizon client (a game window on the player's screen) under agent control: the game_* tools then play it. Returns once it has started; game_wait_ready waits for the world. CLI: elyhorizon-launcher play",
           "inputSchema": { "type": "object", "properties": { "version": version,
             "allow_jar_downloads": jar_downloads,
             "instance": { "type": "string", "description": "The instance to play, by name or id (instance_list). Default: the selected one." },
@@ -46,15 +46,15 @@ fn session_tools() -> Value {
             "server": { "type": "string", "description": "Join this server at once: an address, or a server of the instance's list (multiplayer_list) by name or position. Only when the player asks." },
             "offscreen": { "type": "boolean", "description": "Render without showing a window (game_screenshot still works)." },
             "arg": { "type": "array", "items": { "type": "string" }, "description": "Extra game arguments, passed through as-is (for example \"--server-thread\")." } } } },
-        { "name": "server", "description": "Start a Horizon dedicated server. It runs until server_stop or the end of this MCP session. Requires agreeing to the Minecraft EULA. CLI: horizon-launcher server",
+        { "name": "server", "description": "Start a ElyHorizon dedicated server. It runs until server_stop or the end of this MCP session. Requires agreeing to the Minecraft EULA. CLI: elyhorizon-launcher server",
           "inputSchema": { "type": "object", "properties": { "version": version, "allow_jar_downloads": jar_downloads, "dir": { "type": "string", "description": "The server's folder. Default: the launcher's server folder." }, "accept_eula": { "type": "boolean", "description": "Agree to the Minecraft EULA (https://aka.ms/MinecraftEULA) on the player's behalf. Only with their consent." } } } },
         { "name": "server_command", "description": "Send a console command to the server started with server (for example \"list\" or \"say hello\"), and return the lines it printed in reply.",
           "inputSchema": { "type": "object", "properties": { "command": { "type": "string" } }, "required": ["command"] } },
         { "name": "server_log", "description": "The most recent lines of the server's console.",
           "inputSchema": { "type": "object", "properties": { "lines": { "type": "integer", "minimum": 1, "maximum": 2000, "description": "How many lines (default 50)." } } } },
         { "name": "server_stop", "description": "Stop the server started with server cleanly (it saves the world), killing it if it does not stop within 30 seconds.", "inputSchema": none },
-        { "name": "account_list", "description": "The Microsoft accounts signed in to the launcher (names and UUIDs, never tokens), which one the game plays as (none = the first), and how a sign-in started with account_sign_in is going. CLI: horizon-launcher account list", "inputSchema": none },
-        { "name": "account_sign_in", "description": "Start signing in a Microsoft account: returns a link and a code the player enters in their browser. The sign-in finishes in the background; check it with account_list. Only when the player asks to sign in. CLI: horizon-launcher account sign-in", "inputSchema": none },
+        { "name": "account_list", "description": "The Microsoft accounts signed in to the launcher (names and UUIDs, never tokens), which one the game plays as (none = the first), and how a sign-in started with account_sign_in is going. CLI: elyhorizon-launcher account list", "inputSchema": none },
+        { "name": "account_sign_in", "description": "Start signing in a Microsoft account: returns a link and a code the player enters in their browser. The sign-in finishes in the background; check it with account_list. Only when the player asks to sign in. CLI: elyhorizon-launcher account sign-in", "inputSchema": none },
     ])
 }
 
@@ -406,7 +406,7 @@ mod tests {
         );
         assert_eq!(
             reply["result"]["_meta"][horizon_mcp::SERVER_INFO_KEY]["name"],
-            "horizon-launcher"
+            "elyhorizon-launcher"
         );
     }
 }

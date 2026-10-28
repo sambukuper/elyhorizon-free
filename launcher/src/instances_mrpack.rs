@@ -27,7 +27,7 @@ pub fn game_of(index: &Value) -> Result<(String, Option<Loader>), String> {
             "neoforge" => Kind::NeoForge,
             other => {
                 return Err(format!(
-                    "The pack needs {other}, which Horizon can't install."
+                    "The pack needs {other}, which ElyHorizon can't install."
                 ))
             }
         };
@@ -39,7 +39,7 @@ pub fn game_of(index: &Value) -> Result<(String, Option<Loader>), String> {
             .ok_or_else(|| format!("The pack's {key} has no version."))?;
         if !plausible_version(version) {
             return Err(format!(
-                "The pack's {key} version isn't one Horizon can use."
+                "The pack's {key} version isn't one ElyHorizon can use."
             ));
         }
         loader = Some(Loader {

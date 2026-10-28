@@ -13,7 +13,7 @@
 //! Java Edition. It never stops the game from starting. The game binary itself, its harnesses
 //! and the servers go through no check at all.
 //!
-//! The Azure app (client ID) is Horizon's own and is configuration: `HORIZON_MSA_CLIENT_ID` at
+//! The Azure app (client ID) is ElyHorizon's own and is configuration: `HORIZON_MSA_CLIENT_ID` at
 //! build time, or at run time to override it. Without one, sign-in says it is not configured.
 pub mod session;
 
@@ -25,7 +25,7 @@ use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 /// The keychain service name every secret is stored under.
-pub const SERVICE: &str = "dev.playhorizon.launcher";
+pub const SERVICE: &str = "dev.elyhorizon.launcher";
 const SCOPE: &str = "XboxLive.signin offline_access";
 pub const NOT_CONFIGURED: &str = "This build of the launcher has no Microsoft sign-in (HORIZON_MSA_CLIENT_ID), so it can't sign in: the game plays offline.";
 /// What online play, and the launcher's own download of Minecraft, need: an account that owns
@@ -125,7 +125,7 @@ fn builder() -> ureq::AgentBuilder {
         .timeout(Duration::from_secs(20))
         .timeout_connect(Duration::from_secs(10))
         .resolver(Interleaved(System))
-        .user_agent(&format!("horizon-launcher/{}", crate::backend::VERSION))
+        .user_agent(&format!("elyhorizon-launcher/{}", crate::backend::VERSION))
 }
 
 /// A request to `url`: the launcher's user agent, a 20 s timeout, and the player's proxy when one
@@ -1083,7 +1083,7 @@ fn machine_id() -> Option<Vec<u8>> {
 fn file_key(install_secret: &[u8; 32]) -> chacha20poly1305::Key {
     use sha2::Digest;
     let mut hash = sha2::Sha256::new();
-    hash.update(b"horizon-launcher account-secrets v2");
+    hash.update(b"elyhorizon-launcher account-secrets v2");
     let id = machine_id().unwrap_or_default();
     hash.update((id.len() as u64).to_le_bytes());
     hash.update(&id);
@@ -1096,7 +1096,7 @@ fn file_key(install_secret: &[u8; 32]) -> chacha20poly1305::Key {
 fn file_key_v1() -> chacha20poly1305::Key {
     use sha2::Digest;
     let mut hash = sha2::Sha256::new();
-    hash.update(b"horizon-launcher account-secrets v1");
+    hash.update(b"elyhorizon-launcher account-secrets v1");
     if let Some(id) = machine_id() {
         hash.update(id);
     }
@@ -1186,7 +1186,7 @@ impl SecretStore for SystemStore {
             let attributes = vec![("service", SERVICE), ("account", key)];
             keyring
                 .create_item(
-                    "Horizon launcher: Minecraft account",
+                    "ElyHorizon launcher: Minecraft account",
                     &attributes,
                     secret.as_bytes(),
                     true,
@@ -1386,7 +1386,7 @@ fn set_item(items: &dyn Items, key: &str, secret: &str) -> Result<(), String> {
 /// the player's credential store is full (an undocumented limit of its total size). The Xbox app
 /// and the Minecraft Launcher are known to leave hundreds of items there (#4313, #4366).
 #[cfg(any(target_os = "windows", test))]
-pub const CREDENTIAL_MANAGER_FULL: &str = "Windows Credential Manager is full, so Horizon can't \
+pub const CREDENTIAL_MANAGER_FULL: &str = "Windows Credential Manager is full, so ElyHorizon can't \
      keep your sign-in (Windows error 8; it isn't your computer's memory). Open Credential Manager \
      from the Start menu, go to Windows Credentials and remove entries you no longer use, then sign \
      in again. The Xbox app and the Minecraft Launcher often leave many XblGrts and Xbl| entries \

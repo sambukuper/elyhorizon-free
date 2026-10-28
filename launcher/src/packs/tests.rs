@@ -3,7 +3,7 @@ use std::io::Write;
 
 fn scratch(name: &str) -> PathBuf {
     let root = std::env::temp_dir().join(format!(
-        "horizon-launcher-packs-{name}-{}",
+        "elyhorizon-launcher-packs-{name}-{}",
         std::process::id()
     ));
     let _ = fs::remove_dir_all(&root);
@@ -233,7 +233,7 @@ fn native_shader_choice_follows_the_manifest_after_rename() {
     assert_eq!(
         listed
             .iter()
-            .filter(|p| p.description == "Horizon shader pack")
+            .filter(|p| p.description == "ElyHorizon shader pack")
             .count(),
         1
     );

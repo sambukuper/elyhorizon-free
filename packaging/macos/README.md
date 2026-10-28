@@ -1,17 +1,17 @@
-# The macOS launcher: Horizon.app in a .dmg
+# The macOS launcher: ElyHorizon.app in a .dmg
 
 `package.sh BINARY VERSION OUTDIR` (run by `.github/workflows/launcher.yml` on macOS) makes:
 
-- `Horizon.app`: `Contents/MacOS/horizon-launcher`, `Contents/Info.plist` (this folder's, bundle
+- `ElyHorizon.app`: `Contents/MacOS/elyhorizon-launcher`, `Contents/Info.plist` (this folder's, bundle
   id `dev.horizon.launcher`, macOS 11 or later), `Contents/Resources/horizon.icns`
   (`packaging/icons`, from `cargo run -p xtask -- icons`).
-- `horizon-launcher-macos-arm64.dmg`: the installer. Opening it shows the app and a link to
+- `elyhorizon-launcher-macos-arm64.dmg`: the installer. Opening it shows the app and a link to
   Applications over `background.png` / `background@2x.png` (drawn from `background.html`); the
   player drags one onto the other. Built by [dmgbuild](https://github.com/dmgbuild/dmgbuild),
   which writes the Finder layout without a GUI session.
-- `horizon-launcher-macos-arm64.zip`: the same app, zipped with `ditto`. The launcher updates
-  itself from this: inside Horizon.app it replaces the whole bundle (copied beside it, then
-  swapped in by renaming, then restarted); a bare `horizon-launcher` binary, as launchers before
+- `elyhorizon-launcher-macos-arm64.zip`: the same app, zipped with `ditto`. The launcher updates
+  itself from this: inside ElyHorizon.app it replaces the whole bundle (copied beside it, then
+  swapped in by renaming, then restarted); a bare `elyhorizon-launcher` binary, as launchers before
   the app shipped, finds the binary inside the zip and replaces only itself.
 
 ## Signing and notarization
@@ -20,7 +20,7 @@ Releases are signed with Ludovic's **Developer ID** ("Developer ID Application: 
 (YYJU63HSD4)"), with the hardened runtime and a secure timestamp, then **notarized** by Apple and
 **stapled**, so Gatekeeper opens them on any Mac without a warning, offline too:
 
-- the launcher (`package.sh`): Horizon.app is signed, notarized and stapled first, so the zip the
+- the launcher (`package.sh`): ElyHorizon.app is signed, notarized and stapled first, so the zip the
   launcher updates itself from and the .dmg both hold it stapled; then the .dmg is signed,
   notarized and stapled. The script ends with what Gatekeeper says of each, which must read
   `accepted` and `source=Notarized Developer ID`.
@@ -30,7 +30,7 @@ Releases are signed with Ludovic's **Developer ID** ("Developer ID Application: 
   ticket: Gatekeeper asks Apple online the first time each one runs.
 
 No entitlements are needed. The launcher checks an update's signature before swapping the new
-Horizon.app in, and again where it lands; when it doesn't hold, the old app is put back.
+ElyHorizon.app in, and again where it lands; when it doesn't hold, the old app is put back.
 
 The switch is the repository variable `MACOS_SIGN_IDENTITY`: set to the identity's name, the
 builds sign and notarize; empty (as in forks), they are signed **ad hoc** as before.
@@ -41,8 +41,8 @@ The release runner (`ludovics-mac-mini-release`, label `horizon-release`, `MAC_R
 LaunchAgent whose jobs run in their own security session, where the login keychain is locked.
 So signing uses a keychain of its own, `~/Library/Keychains/horizon-signing.keychain-db`,
 holding only the Developer ID identity, Apple's "Developer ID Certification Authority" and the
-notarytool profile `horizon-notary` (an App Store Connect API key of Horizon's own Apple team,
-YYJU63HSD4, the team of the Developer ID above; never a key of another team). Its password is the item "Horizon signing keychain" in the Agents vault.
+notarytool profile `horizon-notary` (an App Store Connect API key of ElyHorizon's own Apple team,
+YYJU63HSD4, the team of the Developer ID above; never a key of another team). Its password is the item "ElyHorizon signing keychain" in the Agents vault.
 `keychain.sh unlock` (each job's first macOS step) reads it with the fleet's 1Password service
 account, unlocks the keychain, checks the identity and the profile are there and hands both to
 the later steps; `keychain.sh lock` ends the job. Nothing secret is in the repository or on
@@ -60,7 +60,7 @@ Setting it up again (a new Mac, a renewed certificate):
 3. `packaging/macos/keychain.sh notary`: the notarytool profile, from team YYJU63HSD4's App Store
    Connect API key in the Agents vault (written to a private temporary file and deleted). Name its
    1Password item with `MACOS_NOTARY_ITEM`: the script's default still points at another team's key,
-   which Horizon must never use.
+   which ElyHorizon must never use.
 4. The repository variable `MACOS_SIGN_IDENTITY`.
 
 The certificate and its intermediate expire on 1 February 2027: renew the certificate in the
@@ -72,7 +72,7 @@ Signing by hand, as the workflow does:
 export MACOS_SIGN_IDENTITY="Developer ID Application: Ludovic Marie (YYJU63HSD4)"
 export MACOS_SIGN_KEYCHAIN=~/Library/Keychains/horizon-signing.keychain-db MACOS_NOTARY_PROFILE=horizon-notary
 packaging/macos/keychain.sh unlock
-packaging/macos/package.sh target/release/horizon-launcher 0.0.0 out
+packaging/macos/package.sh target/release/elyhorizon-launcher 0.0.0 out
 packaging/macos/keychain.sh lock
 ```
 
@@ -82,10 +82,10 @@ An ad hoc build (a fork's, or `package.sh` without `MACOS_SIGN_IDENTITY`) is con
 on Apple Silicon, but Gatekeeper doesn't know the developer. The first time it is opened after
 downloading:
 
-- macOS 14 and earlier: right-click (or Control-click) Horizon in Applications, choose **Open**,
+- macOS 14 and earlier: right-click (or Control-click) ElyHorizon in Applications, choose **Open**,
   then **Open** in the dialog.
 - macOS 15 and later: open it once (it is refused), then **System Settings › Privacy & Security**,
-  **Open Anyway** next to "Horizon was blocked", and confirm.
+  **Open Anyway** next to "ElyHorizon was blocked", and confirm.
 
 After that it opens normally, and its own updates don't ask again (they aren't downloaded by a
 browser, so they carry no quarantine flag).

@@ -100,7 +100,7 @@ impl Launcher {
         })
     }
 
-    /// The names of the Horizon instances that play `tag`.
+    /// The names of the ElyHorizon instances that play `tag`.
     pub(crate) fn instances_using(&self, tag: &str) -> Vec<&str> {
         self.instances
             .list
@@ -132,7 +132,7 @@ impl Launcher {
         let page_title = ui::page_head(
             tr("Versions"),
             tr(
-                "Horizon's Nightly builds, newest first. Your worlds live in the game \
+                "ElyHorizon's Nightly builds, newest first. Your worlds live in the game \
                 folder, so removing a version never touches them.",
             ),
         )
@@ -202,7 +202,7 @@ impl Launcher {
                                 .child(tr("Support the work below")),
                         )
                         .child(ui::text(14., FontWeight::NORMAL, ink::BODY).child(tr(
-                            "Horizon is built in the open. Sponsors fund the next release.",
+                            "ElyHorizon is built in the open. Sponsors fund the next release.",
                         ))),
                 )
                 .child(
@@ -240,7 +240,7 @@ impl Launcher {
                 "Imported builds",
                 &build_import::is_imported,
                 Some(tr(
-                    "Unsigned: you picked these programs yourself, and Horizon can't \
+                    "Unsigned: you picked these programs yourself, and ElyHorizon can't \
                     check where they came from. Updates never replace them.",
                 )),
                 on_disk,
@@ -261,7 +261,7 @@ impl Launcher {
                         && !listed.contains(&tag)
                 },
                 Some(tr(
-                    "Not in Horizon's version list right now. You can still play or remove them.",
+                    "Not in ElyHorizon's version list right now. You can still play or remove them.",
                 )),
                 on_disk,
                 cx,
@@ -293,13 +293,13 @@ impl Launcher {
                 // A lost connection in plain words; anything else after what failed.
                 let said = match e.starts_with("No connection") {
                     true => download_error(e),
-                    false => trf("Couldn't load Horizon's versions. {error}", &[("error", e)]),
+                    false => trf("Couldn't load ElyHorizon's versions. {error}", &[("error", e)]),
                 };
                 return page.child(state_card(said, true, cx));
             }
             Load::Ready(r) if r.is_empty() => {
                 return page.child(state_card(
-                    tr("Horizon's version list came back empty.").into(),
+                    tr("ElyHorizon's version list came back empty.").into(),
                     true,
                     cx,
                 ));

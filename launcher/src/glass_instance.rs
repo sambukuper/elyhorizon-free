@@ -266,7 +266,7 @@ impl Launcher {
         self.instances.dialog.as_ref()?.java.minecraft(versions)
     }
 
-    /// The Horizon version an instance plays: the one it keeps, else the one it follows.
+    /// The ElyHorizon version an instance plays: the one it keeps, else the one it follows.
     pub(super) fn draft_horizon(&self) -> Option<String> {
         let d = self.instances.dialog.as_ref()?;
         d.pin.clone().or_else(|| self.followed_version(d.channel))
@@ -333,7 +333,7 @@ impl Launcher {
         }
     }
 
-    /// The Horizon versions the dialog offers (the mockup's `data.nightlies`): see
+    /// The ElyHorizon versions the dialog offers (the mockup's `data.nightlies`): see
     /// [`horizon_choices`].
     pub(super) fn horizon_choices(&self) -> Vec<String> {
         let releases = match &self.releases {
@@ -343,7 +343,7 @@ impl Launcher {
         horizon_choices(releases, &self.installed)
     }
 
-    /// The release to download for the Horizon version `tag`, when it isn't installed.
+    /// The release to download for the ElyHorizon version `tag`, when it isn't installed.
     pub(super) fn release_to_install(&self, tag: &str) -> Option<Release> {
         let Load::Ready(releases) = &self.releases else {
             return None;
@@ -354,11 +354,11 @@ impl Launcher {
             .cloned()
     }
 
-    /// The mark an instance shows when nothing is chosen: Horizon's, the grass block, its
+    /// The mark an instance shows when nothing is chosen: ElyHorizon's, the grass block, its
     /// loader's logo.
     fn auto_mark(&mut self, kind: NewKind, loader: Loader, size: f32) -> AnyElement {
         let mark = match kind {
-            NewKind::Horizon => return self.horizon_mark(size),
+            NewKind::ElyHorizon => return self.horizon_mark(size),
             NewKind::Vanilla => self.grass_mark(size),
             NewKind::Modded => self.loader_logo(loader.id(), size),
         };
@@ -453,9 +453,9 @@ impl Launcher {
             )],
         );
         let mut summary = match kind {
-            NewKind::Horizon => match self.draft_horizon() {
-                Some(tag) => format!("Horizon · {}", self.version_label(&tag)),
-                None => "Horizon".into(),
+            NewKind::ElyHorizon => match self.draft_horizon() {
+                Some(tag) => format!("ElyHorizon · {}", self.version_label(&tag)),
+                None => "ElyHorizon".into(),
             },
             NewKind::Vanilla => format!("{} · {minecraft}", tr("Vanilla")),
             NewKind::Modded => format!("{} · {minecraft}", loader.name()),
@@ -466,7 +466,7 @@ impl Launcher {
         }
         let icon = self.draft_icon(editing, kind, &name, 88.);
         let note = match kind {
-            NewKind::Horizon => {
+            NewKind::ElyHorizon => {
                 tr("Its own worlds and packs. Your options and player name come along.")
             }
             _ => tr("Play downloads the game from Mojang the first time, with the Java it needs."),
@@ -474,7 +474,7 @@ impl Launcher {
         // One made in the launcher can switch what it plays; the game's home and modpacks
         // play what they were made with.
         let switches = editing.is_none_or(|i| i.kind == instances::Kind::Own);
-        let kinds = [NewKind::Horizon, NewKind::Vanilla, NewKind::Modded];
+        let kinds = [NewKind::ElyHorizon, NewKind::Vanilla, NewKind::Modded];
         let names: Vec<&str> = loaders().iter().map(|l| l.name()).collect();
         let modded = match names.split_last() {
             Some((last, [])) => last.to_string(),
@@ -487,10 +487,10 @@ impl Launcher {
         let mut cards = Vec::new();
         for k in kinds {
             let (id, title, note) = match k {
-                NewKind::Horizon => (
+                NewKind::ElyHorizon => (
                     "horizon",
-                    tr("Horizon"),
-                    tr("Minecraft rebuilt in Rust, with Horizon mods").to_string(),
+                    tr("ElyHorizon"),
+                    tr("Minecraft rebuilt in Rust, with ElyHorizon mods").to_string(),
                 ),
                 NewKind::Vanilla => (
                     "vanilla",
@@ -725,7 +725,7 @@ impl Launcher {
                     "entry-pack",
                     "package-01",
                     "Install a modpack",
-                    "Browse Modrinth and Horizon packs",
+                    "Browse Modrinth and ElyHorizon packs",
                     false,
                 )
                 .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
@@ -809,7 +809,7 @@ impl Launcher {
         let (busy, copy, error) = (d.busy, d.copy, d.error.clone());
         let title = match (editing, kind) {
             (Some(i), _) => trf("Edit {name}", &[("name", &i.name)]),
-            (None, NewKind::Horizon) => tr("A new Horizon instance").into(),
+            (None, NewKind::ElyHorizon) => tr("A new ElyHorizon instance").into(),
             (None, NewKind::Vanilla) => tr("A new vanilla instance").into(),
             (None, NewKind::Modded) => tr("A new modded instance").into(),
         };
@@ -896,7 +896,7 @@ impl Launcher {
             None,
             div().flex().gap(px(10.)).child(name).child(group),
         ));
-        if kind == NewKind::Horizon {
+        if kind == NewKind::ElyHorizon {
             body = body.child(self.horizon_versions(cx));
             if editing.is_none() {
                 body = body.child(self.start_from(copy, cx));
@@ -1030,7 +1030,7 @@ impl Launcher {
             .child(buttons.flex_none())
     }
 
-    /// Horizon's version: the channel (Stable or Nightly), then a dropdown of its builds, newest
+    /// ElyHorizon's version: the channel (Stable or Nightly), then a dropdown of its builds, newest
     /// first, under "Latest" (which follows each new one). Any other pick is kept, and installed
     /// on Create when it isn't yet.
     pub(super) fn horizon_versions(&mut self, cx: &mut Context<Self>) -> Div {
@@ -1214,7 +1214,7 @@ impl Launcher {
         let selected = self.selected_instance().cloned();
         let from = selected
             .as_ref()
-            .map_or_else(|| "Horizon".into(), |i| i.name.clone());
+            .map_or_else(|| "ElyHorizon".into(), |i| i.name.clone());
         let icon = match &selected {
             Some(i) => self.glass_instance_icon(i, 36.),
             None => self.horizon_mark(36.),

@@ -8,7 +8,7 @@ use std::process::Command;
 /// horizon-mod-package).
 const LEASES_REFUSED: i32 = 78;
 
-/// Whether `command` runs Horizon's own game with nothing in front of it. Only then is its exit
+/// Whether `command` runs ElyHorizon's own game with nothing in front of it. Only then is its exit
 /// code the game's: a Java instance, a wrapper or a Unix pre-launch script can end with 78 too.
 /// The launch plan's record of the game's command before wrappers (`run_leases::snapshot`)
 /// decides, not the program's name: a wrapper may be called like the client.
@@ -62,7 +62,7 @@ pub fn exit_error(direct: bool, status: std::process::ExitStatus) -> ExitError {
 fn exit_text(direct: bool, code: Option<i32>, status: &str) -> ExitError {
     let leases_refused = direct && code == Some(LEASES_REFUSED);
     let text = match leases_refused {
-        true => tr("Horizon stopped before starting because its folders weren't marked as in use. Press Play again.").into(),
+        true => tr("ElyHorizon stopped before starting because its folders weren't marked as in use. Press Play again.").into(),
         false => format!("Exited with {status}"),
     };
     ExitError {
@@ -119,18 +119,18 @@ pub(crate) fn unsupported_filesystem(folder: Option<&Path>, data: &Path) -> Stri
 fn unsupported_text(folder: Option<&Path>, data: &Path, environment: bool) -> String {
     match folder {
         Some(folder) if folder == data && environment => trf(
-            "Horizon can't use {folder}: its file system isn't supported. Set HORIZON_LAUNCHER_HOME to a folder on a local drive.",
+            "ElyHorizon can't use {folder}: its file system isn't supported. Set HORIZON_LAUNCHER_HOME to a folder on a local drive.",
             &[("folder", &shown(folder))],
         ),
         Some(folder) if folder == data => trf(
-            "Horizon can't use {folder}: its file system isn't supported. Move the launcher's data to a local drive in Settings > About > Data folder.",
+            "ElyHorizon can't use {folder}: its file system isn't supported. Move the launcher's data to a local drive in Settings > About > Data folder.",
             &[("folder", &shown(folder))],
         ),
         Some(folder) => trf(
-            "Horizon can't use {folder}: its file system isn't supported. It must be on a local drive.",
+            "ElyHorizon can't use {folder}: its file system isn't supported. It must be on a local drive.",
             &[("folder", &shown(folder))],
         ),
-        None => tr("A folder Horizon uses is on a file system it doesn't support. Keep the launcher's data and game folders on a local drive.").into(),
+        None => tr("A folder ElyHorizon uses is on a file system it doesn't support. Keep the launcher's data and game folders on a local drive.").into(),
     }
 }
 
@@ -339,7 +339,7 @@ mod tests {
         assert_eq!(
             exit_text(true, Some(78), "exit code: 78"),
             ExitError {
-                text: "Horizon stopped before starting because its folders weren't marked as in use. Press Play again.".into(),
+                text: "ElyHorizon stopped before starting because its folders weren't marked as in use. Press Play again.".into(),
                 leases_refused: true,
             }
         );
@@ -371,36 +371,36 @@ mod tests {
 
     #[test]
     fn storage_refusals_name_the_folder() {
-        let data = Path::new("/home/player/.local/share/horizon-launcher");
+        let data = Path::new("/home/player/.local/share/elyhorizon-launcher");
         let game = Path::new("/mnt/nfs/survival");
         assert_eq!(
             unsupported_text(Some(data), data, false),
-            "Horizon can't use /home/player/.local/share/horizon-launcher: its file system isn't supported. Move the launcher's data to a local drive in Settings > About > Data folder."
+            "ElyHorizon can't use /home/player/.local/share/elyhorizon-launcher: its file system isn't supported. Move the launcher's data to a local drive in Settings > About > Data folder."
         );
         assert_eq!(
             unsupported_text(Some(data), data, true),
-            "Horizon can't use /home/player/.local/share/horizon-launcher: its file system isn't supported. Set HORIZON_LAUNCHER_HOME to a folder on a local drive."
+            "ElyHorizon can't use /home/player/.local/share/elyhorizon-launcher: its file system isn't supported. Set HORIZON_LAUNCHER_HOME to a folder on a local drive."
         );
         // An instance on NFS, with the data folder local: the instance is named, not the data.
         assert_eq!(
             unsupported_text(Some(game), data, false),
-            "Horizon can't use /mnt/nfs/survival: its file system isn't supported. It must be on a local drive."
+            "ElyHorizon can't use /mnt/nfs/survival: its file system isn't supported. It must be on a local drive."
         );
         assert_eq!(
             unsupported_text(None, data, false),
-            "A folder Horizon uses is on a file system it doesn't support. Keep the launcher's data and game folders on a local drive."
+            "A folder ElyHorizon uses is on a file system it doesn't support. Keep the launcher's data and game folders on a local drive."
         );
 
         // Without an environment override, point the player to the in-place Settings action.
         assert_eq!(
             unexpected_text(data, data, true, false),
-            "/home/player/.local/share/horizon-launcher is a link. In Settings > About > Data folder, choose Use real folder. Your files stay in place."
+            "/home/player/.local/share/elyhorizon-launcher is a link. In Settings > About > Data folder, choose Use real folder. Your files stay in place."
         );
         assert_eq!(
             unexpected_text(data, data, true, true),
-            "/home/player/.local/share/horizon-launcher is a link. Set HORIZON_LAUNCHER_HOME to the real folder."
+            "/home/player/.local/share/elyhorizon-launcher is a link. Set HORIZON_LAUNCHER_HOME to the real folder."
         );
-        let generic = "Refusing native cache cleanup at an unexpected file or link: /home/player/.local/share/horizon-launcher";
+        let generic = "Refusing native cache cleanup at an unexpected file or link: /home/player/.local/share/elyhorizon-launcher";
         assert_eq!(unexpected_text(data, data, false, false), generic);
         let inner = data.join("native");
         assert!(unexpected_text(&inner, data, true, false).starts_with("Refusing native cache"));
@@ -408,18 +408,18 @@ mod tests {
         let game = Path::new("/home/player/games/survival");
         assert_eq!(
             unwritable("Permission denied", Some(game), data),
-            "Permission denied. Make sure your account can write to /home/player/games/survival and /home/player/.local/share/horizon-launcher, then try again."
+            "Permission denied. Make sure your account can write to /home/player/games/survival and /home/player/.local/share/elyhorizon-launcher, then try again."
         );
         assert_eq!(
             unwritable("Permission denied", None, data),
-            "Permission denied. Make sure your account can write to /home/player/.local/share/horizon-launcher, then try again."
+            "Permission denied. Make sure your account can write to /home/player/.local/share/elyhorizon-launcher, then try again."
         );
     }
 
     #[test]
     fn a_file_at_the_data_path_is_not_called_a_link() {
         let root = tempfile::tempdir().unwrap();
-        let data = root.path().join("horizon-launcher");
+        let data = root.path().join("elyhorizon-launcher");
         std::fs::write(&data, b"").unwrap();
         assert!(
             unexpected_entry(&data, &data).starts_with("Refusing native cache cleanup"),

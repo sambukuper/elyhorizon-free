@@ -1,7 +1,7 @@
-# Horizon APIs
+# ElyHorizon APIs
 
-Horizon has eight surfaces that other programs and people build on. Each one has an **API** (the contract: what you
-may call, read or write, and what Horizon promises about it) and an **SDK** (the tools that help you use it). This
+ElyHorizon has eight surfaces that other programs and people build on. Each one has an **API** (the contract: what you
+may call, read or write, and what ElyHorizon promises about it) and an **SDK** (the tools that help you use it). This
 section has one page per surface, plus the rules every surface follows:
 [stability and versioning](stability.md).
 
@@ -11,17 +11,17 @@ section has one page per surface, plus the rules every surface follows:
 | [Shaders](shaders.md) | shader authors | API 0.2 (sky, vertex, material, weather, post and tonemap stages in linear light, coloured block light, options, hot reload) | preview (final) | [shaders-reference-0.2.md](shaders-reference-0.2.md) |
 | [Agent control](agent-control.md) | agents, scripts, tests | `horizon-ctl`, its MCP server, the game's control socket | preview | [horizon-ctl-commands.md](../horizon-ctl-commands.md) (generated) |
 | [Servers](server.md) | hosts, panels, bots | `horizon-server` commands, `server.toml`, control API `/api/v1` | stable | [server-reference.md](server-reference.md) (generated) |
-| [Launcher](launcher.md) | players' agents, pack makers | `horizon-launcher` commands and its MCP server | preview | [launcher-commands.md](../launcher-commands.md) (generated) |
+| [Launcher](launcher.md) | players' agents, pack makers | `elyhorizon-launcher` commands and its MCP server | preview | [launcher-commands.md](../launcher-commands.md) (generated) |
 | [Launch](launch.md) | other launchers | `horizon-client`'s launch options, the session JSON, exit codes; `horizon-prepare`'s output, `--check` and `--progress json` | experimental | [launch-reference.md](launch-reference.md) (generated) |
-| [Data formats](data-formats.md) | tools that read Horizon's files | benchmark reports, settings files, signed checksums | stable or preview, per format | on that page |
+| [Data formats](data-formats.md) | tools that read ElyHorizon's files | benchmark reports, settings files, signed checksums | stable or preview, per format | on that page |
 
 ## How these APIs are designed
 
 - **From the people who use them.** Each API starts from what a mod author, a pack author, a server host or an agent
-  needs to do, written down as tasks ("a host backs up the world from a script"), and from how Horizon is built:
+  needs to do, written down as tasks ("a host backs up the world from a script"), and from how ElyHorizon is built:
   Rust, wgpu and a server thread that runs every world. A function exists because a task
   needs it.
-- **Our own design.** Horizon's APIs are not modelled on any other project's. Contributors may know other mod
+- **Our own design.** ElyHorizon's APIs are not modelled on any other project's. Contributors may know other mod
   loaders, renderers and server platforms exist, but their source and API references are never read, copied or
   paraphrased here, and our names, shapes and docs are not taken from theirs. Vanilla Minecraft 26.3 is the reference for game
   concepts: ids, commands, `server.properties`, data packs and resource packs.

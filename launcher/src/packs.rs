@@ -4,7 +4,7 @@
 //!   `pack.mcmeta`. The ones turned on are `options.txt`'s `resourcePacks` list (vanilla's
 //!   format, `"file/<name>"`, the bottom first), so the game's Resource Packs screen shows the
 //!   same choice. A pack turned on here goes on top, as the screen puts a newly picked one.
-//! - Shader packs: `shaderpacks/`, Horizon's own (a folder with `horizon-shaders.toml`, or a
+//! - Shader packs: `shaderpacks/`, ElyHorizon's own (a folder with `horizon-shaders.toml`, or a
 //!   `.hshader`) and those in the `shaders/` format (a `.zip`, or a folder with `shaders/`), as
 //!   the game's Shader Packs page lists them (`shader_pack_list`). One at most is on:
 //!   `pickedShaderPack` in `horizon-graphics.txt`.
@@ -40,14 +40,14 @@ pub struct Pack {
     /// Its file or folder name in the pack folder: the id commands take.
     pub file: String,
     pub path: PathBuf,
-    /// A Horizon shader pack's own name, else the file's.
+    /// An ElyHorizon shader pack's own name, else the file's.
     pub title: String,
     /// `pack.mcmeta`'s description as plain text; a shader pack's format.
     pub description: String,
     /// `pack.png`, a resource pack's picture, as PNG made small ([`crate::pictures::list_picture`]).
     pub icon: Option<Vec<u8>>,
     pub enabled: bool,
-    /// Why the game can't run it: a Horizon shader pack made for another shader API.
+    /// Why the game can't run it: a ElyHorizon shader pack made for another shader API.
     pub unsupported: Option<String>,
 }
 
@@ -221,7 +221,7 @@ fn read(path: &Path, kind: Kind, on: &[String], picture: bool) -> Option<Pack> {
                 .map(crate::browser::horizon::made_for_other_shader_api);
             (
                 name.unwrap_or_else(|| file.clone()),
-                "Horizon shader pack".into(),
+                "ElyHorizon shader pack".into(),
                 None,
             )
         }
@@ -396,7 +396,7 @@ pub fn find(home: &Path, kind: Kind, query: &str) -> Result<Pack, String> {
         .ok_or_else(|| format!("No pack {query} in {}", home.join(kind.folder()).display()))
 }
 
-/// What a dropped or picked file is: a resource pack (a zip with `pack.mcmeta`), a Horizon
+/// What a dropped or picked file is: a resource pack (a zip with `pack.mcmeta`), an ElyHorizon
 /// shader pack (`.hshader`), or a shader pack in the `shaders/` format (a zip with `shaders/`).
 pub fn kind_of(file: &Path) -> Result<Kind, String> {
     let name = file

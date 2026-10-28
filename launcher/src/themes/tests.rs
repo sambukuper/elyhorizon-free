@@ -208,7 +208,7 @@ fn each_theme_brings_back_its_own_accent() {
     kept.insert(HORIZON.to_string(), Accent::PINK);
     assert_eq!(starting_accent(Some("sunrise"), &kept), Accent::TEAL);
     assert_eq!(starting_accent(None, &kept), Accent::PINK);
-    // A theme this launcher doesn't know is Horizon's own.
+    // A theme this launcher doesn't know is ElyHorizon's own.
     assert_eq!(accent_key(Some("from_the_future")), HORIZON);
     assert_eq!(
         starting_accent(Some("from_the_future"), &kept),

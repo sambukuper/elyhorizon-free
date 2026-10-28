@@ -21,8 +21,8 @@ fn write(path: &Path, value: &toml::Table) -> Result<(), String> {
 }
 
 pub(super) const PACKAGE: &str = "horizon-native-game";
-/// The official game's package and executable (docs/layers.md, "How a Horizon crate plugs in"):
-/// horizon-client's game with Horizon's own parts, the one the release ships as `horizon-client`.
+/// The official game's package and executable (docs/layers.md, "How a ElyHorizon crate plugs in"):
+/// horizon-client's game with ElyHorizon's own parts, the one the release ships as `horizon-client`.
 pub(super) const OFFICIAL: &str = "horizon-official";
 
 /// Whether the staged revision has the official game. One from before it ships horizon-client's
@@ -45,7 +45,7 @@ pub(super) fn template(path: &Path) -> Result<String, String> {
     fs::read_to_string(path).ok()
         .filter(|template| ["/* MOD_ENTRIES */", "/* MOD_SLOTS */", "/* BUILT_MODS */"].iter()
             .all(|marker| template.matches(marker).count() == 1))
-        .ok_or_else(|| crate::i18n::tr("This game source has no native inventory entry template. Update Horizon and rebuild the mods against this game.").to_string())
+        .ok_or_else(|| crate::i18n::tr("This game source has no native inventory entry template. Update ElyHorizon and rebuild the mods against this game.").to_string())
 }
 
 pub(super) fn main_rs(template: &str, mods: &[&horizon_platform::mod_package::Manifest]) -> String {
@@ -738,7 +738,7 @@ mod tests {
                 &internals::Catalog::default(),
             )
             .unwrap_err();
-            assert!(error.contains("Update Horizon and rebuild"), "{error}");
+            assert!(error.contains("Update ElyHorizon and rebuild"), "{error}");
             assert!(!stage_dir.join(GAME).exists());
             assert!(!stage_dir.join("native-api").exists());
         }

@@ -513,10 +513,10 @@ fn nothing_found_lists_every_folder_and_what_it_lacks() {
     let mojang = Mojang::new(MANIFEST);
     let error = resolve_with(&chosen, &known, &s.0.join("linked"), &mojang).unwrap_err();
     let expected = format!(
-        "Minecraft 26.3 was not found. Horizon looked in:\n  \
+        "Minecraft 26.3 was not found. ElyHorizon looked in:\n  \
          {} (the folder doesn't exist)\n  \
          {} (Prism Launcher: libraries/com/mojang/minecraft/26.3/minecraft-26.3-client.jar is \
-         not the 26.3 release Horizon was made for)\n  \
+         not the 26.3 release ElyHorizon was made for)\n  \
          {} (Modrinth App: no Minecraft 26.3 client jar)\nTo fix it:\n",
         chosen.display(),
         wrong.display(),
@@ -543,7 +543,7 @@ fn a_version_file_without_its_game_says_to_play_it_once() {
     let mojang = Mojang::new(MANIFEST);
     let error = resolve_with(&chosen, &known, &s.0.join("linked"), &mojang).unwrap_err();
     let expected = format!(
-        "Minecraft 26.3 was not found. Horizon looked in:\n  \
+        "Minecraft 26.3 was not found. ElyHorizon looked in:\n  \
          {} (versions/26.3/26.3.json is here but not the game itself: play 26.3 once in that \
          launcher to download it)\n  \
          {} (Modrinth App: meta/versions/26.3/26.3.json is here but not the game itself: play \
@@ -562,7 +562,7 @@ fn a_version_file_that_is_not_the_pinned_one_is_refused() {
     let dir = s.launcher("PrismLauncher", "", jar);
     let linked = s.0.join("linked");
     let error = resolve_with(&dir, &[], &linked, &Mojang::new(b"{}")).unwrap_err();
-    assert!(error.contains("not the one Horizon pins"), "{error}");
+    assert!(error.contains("not the one ElyHorizon pins"), "{error}");
     assert!(!linked.join("versions/26.3/26.3.json").exists());
 }
 
@@ -663,7 +663,7 @@ fn a_folder_missing_a_library_is_passed_over() {
         .unwrap()
     };
 
-    let known = [("Horizon's own download", whole.clone())];
+    let known = [("ElyHorizon's own download", whole.clone())];
     assert_eq!(pick(&known, true), Resolved::Folder(whole));
     match pick(&[], true) {
         Resolved::NotFound(checked, missing) => {

@@ -5,7 +5,7 @@ use std::time::Duration;
 
 fn scratch(name: &str) -> PathBuf {
     let root = std::env::temp_dir().join(format!(
-        "horizon-launcher-import-{name}-{}",
+        "elyhorizon-launcher-import-{name}-{}",
         std::process::id()
     ));
     let _ = fs::remove_dir_all(&root);
@@ -59,7 +59,7 @@ fn maker(root: &Path) -> impl Fn(&str) -> Result<Instance, String> + '_ {
 const NONE: &dyn Fn(&str, f32) = &|_, _| {};
 
 /// Bytes `build_import::is_game` accepts as a game build: this platform's
-/// executable magic followed by the mod API mark every Horizon program
+/// executable magic followed by the mod API mark every ElyHorizon program
 /// carries. Not a real program -- `what` only has to recognise one.
 fn fake_program() -> Vec<u8> {
     let magic: &[u8] = if cfg!(windows) {

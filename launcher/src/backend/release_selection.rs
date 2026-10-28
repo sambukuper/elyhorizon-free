@@ -4,7 +4,7 @@ use horizon_release_sign::Channel;
 
 /// The snapshot tagged `tag` (`snapshot-<date>-<commit>`, docs/release-flow.md "Snapshot"), looked
 /// up by its tag alone, or nothing for any other tag. No list or update ever offers a snapshot, so a
-/// developer names it (`horizon-launcher install <tag>`); it installs as its tag, which its title
+/// developer names it (`elyhorizon-launcher install <tag>`); it installs as its tag, which its title
 /// must name and its SHA256SUMS.v2.sig must be signed for (`backend::install`).
 pub(super) fn snapshot(tag: &str) -> Result<Vec<Release>, String> {
     if Channel::of(tag) != Some(Channel::Snapshot) {
@@ -20,7 +20,7 @@ pub(super) fn snapshot(tag: &str) -> Result<Vec<Release>, String> {
         crate::github::API,
         super::REPO
     ))?
-    .ok_or_else(|| format!("No Horizon snapshot is tagged {tag}."))?;
+    .ok_or_else(|| format!("No ElyHorizon snapshot is tagged {tag}."))?;
     let settings = super::Settings::load();
     let assets = super::game_assets_for(
         std::env::consts::OS,

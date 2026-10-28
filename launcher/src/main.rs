@@ -1,4 +1,4 @@
-//! Horizon launcher: installs Horizon builds, prepares them from the player's own Minecraft,
+//! ElyHorizon launcher: installs ElyHorizon builds, prepares them from the player's own Minecraft,
 //! and starts the client or a dedicated server.
 
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
@@ -301,10 +301,10 @@ struct Launcher {
     /// The restart for links.json's `min_launcher` was tried this start, or this launcher is
     /// what one started: it isn't tried (again) before the next start.
     min_restart_tried: bool,
-    /// The Horizon version being installed as an update: whether it becomes the selected one is
+    /// The ElyHorizon version being installed as an update: whether it becomes the selected one is
     /// judged when it finishes.
     update_install: Option<String>,
-    /// The Horizon version being installed because an instance was made or saved to play it: it
+    /// The ElyHorizon version being installed because an instance was made or saved to play it: it
     /// becomes the launcher's version only when the launcher has none.
     instance_install: Option<String>,
     /// The displayed instance when a manual install started.
@@ -474,7 +474,7 @@ struct Launcher {
     client_started: Option<std::time::SystemTime>,
     /// The folder the running game keeps its settings in: the game home, or a modpack's.
     client_home: Option<std::path::PathBuf>,
-    /// The Horizon version the last game was started as, for the record of a graphics API
+    /// The ElyHorizon version the last game was started as, for the record of a graphics API
     /// switched after its start crash (`backend::api_fallback`).
     client_build: Option<String>,
     /// A game folder's graphics API notice, read once (`Self::api_notice`); emptied when a game
@@ -550,7 +550,7 @@ struct Launcher {
     collection: collection::Collection,
     /// Settings' "Connect an AI agent" (`agents_page`).
     agents: agents_page::AgentsUi,
-    /// How many play Horizon now, while the server answers ("N playing now" on the Play page).
+    /// How many play ElyHorizon now, while the server answers ("N playing now" on the Play page).
     playing: Option<u64>,
     /// How many play on the official server now, while it answers ("M on the official SMP").
     official_players: Option<u64>,
@@ -592,12 +592,12 @@ struct Launcher {
     play_pressed: Option<Instant>,
     /// The step the start in progress said last (`play_step`).
     play_step: play_step::PlayStep,
-    /// `horizon-launcher benchmark` started this window to measure it.
+    /// `elyhorizon-launcher benchmark` started this window to measure it.
     bench: Option<perf::Bench>,
     /// The Modpacks page: the imported packs (read when the page first opens), the one shown,
     /// the report's filter, and the pipeline step running now with its log.
     packs: Vec<horizon_launcher::modpacks::Imported>,
-    /// Modpacks installed from Horizon's registry, each its own profile.
+    /// Modpacks installed from ElyHorizon's registry, each its own profile.
     registry_packs: Vec<horizon_launcher::browser::horizon::pack::Installed>,
     packs_loaded: Option<Instant>,
     /// The imported packs' read on a thread, and whether it may still apply (`load_packs`).
@@ -700,8 +700,8 @@ fn page_after_startup(page: Page, data_folder_failed: bool) -> Page {
 fn menus() -> Vec<Menu> {
     vec![
         Menu {
-            name: "Horizon Launcher".into(),
-            items: vec![MenuItem::action(tr("Quit Horizon Launcher"), Quit)],
+            name: "ElyHorizon Launcher".into(),
+            items: vec![MenuItem::action(tr("Quit ElyHorizon Launcher"), Quit)],
             disabled: false,
         },
         Menu {
@@ -808,7 +808,7 @@ mod tests {
             &installed,
             None,
             &[],
-            &["Horizon"],
+            &["ElyHorizon"],
             "v0.2.97"
         ));
         assert!(super::removable(&installed, None, &[], &[], "v0.2.97"));
@@ -818,21 +818,21 @@ mod tests {
     fn a_press_on_a_sidebar_row_opens_its_menu_or_closes_it() {
         let open = |id: &str| Some((id.to_string(), false));
         assert_eq!(
-            super::row_menu_after_press(None, "Horizon"),
-            open("Horizon")
+            super::row_menu_after_press(None, "ElyHorizon"),
+            open("ElyHorizon")
         );
         assert_eq!(
-            super::row_menu_after_press(open("Other"), "Horizon"),
-            open("Horizon")
+            super::row_menu_after_press(open("Other"), "ElyHorizon"),
+            open("ElyHorizon")
         );
         assert_eq!(
-            super::row_menu_after_press(open("Horizon"), "Horizon"),
+            super::row_menu_after_press(open("ElyHorizon"), "ElyHorizon"),
             None
         );
         // A Delete… already pressed on another row does not carry over.
         assert_eq!(
-            super::row_menu_after_press(Some(("Other".into(), true)), "Horizon"),
-            open("Horizon")
+            super::row_menu_after_press(Some(("Other".into(), true)), "ElyHorizon"),
+            open("ElyHorizon")
         );
     }
 
@@ -939,10 +939,10 @@ mod tests {
     #[test]
     fn the_app_menu_has_quit() {
         let menus = super::menus();
-        assert_eq!(menus[0].name, "Horizon Launcher");
+        assert_eq!(menus[0].name, "ElyHorizon Launcher");
         assert!(matches!(
             &menus[0].items[0],
-            gpui::MenuItem::Action { name, .. } if name == "Quit Horizon Launcher"
+            gpui::MenuItem::Action { name, .. } if name == "Quit ElyHorizon Launcher"
         ));
     }
 

@@ -13,7 +13,7 @@ impl Home {
         path
     }
     fn run(&self, args: &[&str]) -> std::process::Output {
-        let mut command = Command::new(env!("CARGO_BIN_EXE_horizon-launcher"));
+        let mut command = Command::new(env!("CARGO_BIN_EXE_elyhorizon-launcher"));
         command.args(args);
         command
             .current_dir(self.0.path())
@@ -418,7 +418,7 @@ fn explicit_version_removal_refuses_before_changing_install_metadata() {
     let home = Home::new();
     let marker = home.file("launcher/versions/spare/.installed", b"installed");
     let game = home.file("launcher/versions/spare/game", b"game binary");
-    // Horizon's own instance plays the newest Nightly since #19944; without one it would play
+    // ElyHorizon's own instance plays the newest Nightly since #19944; without one it would play
     // `spare` and refuse the removal for that reason first.
     home.file(
         "launcher/versions/nightly-2026-11-22-bbbbbbb/.installed",

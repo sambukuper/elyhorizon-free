@@ -469,7 +469,7 @@ impl Launcher {
         (reveal, held.as_secs_f32())
     }
 
-    /// `horizon-launcher benchmark`: scroll the page a little on every frame, back to the top at
+    /// `elyhorizon-launcher benchmark`: scroll the page a little on every frame, back to the top at
     /// the bottom, so the frame times measure scrolling.
     pub(crate) fn bench_scroll(&mut self, window: &mut Window) {
         let handle = &self.content_scroll.handle;

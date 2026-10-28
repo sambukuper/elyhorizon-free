@@ -251,7 +251,7 @@ fn say(line: impl std::fmt::Display) {
     let _ = writeln!(std::io::stderr(), "{line}");
 }
 
-/// `horizon-launcher --relocate-data <target> [--restart]`, which the launcher's Move runs after
+/// `elyhorizon-launcher --relocate-data <target> [--restart]`, which the launcher's Move runs after
 /// its window has closed.
 pub struct Worker {
     target: Option<PathBuf>,

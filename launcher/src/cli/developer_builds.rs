@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 /// Select this base explicitly with settings selected-version.
 #[derive(clap::Args)]
 pub(super) struct DeveloperInstall {
-    #[arg(help = tr("The trusted clean Horizon checkout to package"))]
+    #[arg(help = tr("The trusted clean ElyHorizon checkout to package"))]
     checkout: PathBuf,
     #[arg(long, help = tr("The real horizon-client executable built from that committed checkout"))]
     program: PathBuf,
@@ -37,7 +37,7 @@ pub(super) fn import(
     as_json: bool,
 ) -> Result<(), String> {
     if !trust_unsigned {
-        return Err(tr("An imported build is unsigned: Horizon can't check where it came from. If you trust it, pass --trust-unsigned.").into());
+        return Err(tr("An imported build is unsigned: ElyHorizon can't check where it came from. If you trust it, pass --trust-unsigned.").into());
     }
     let tag = build_import::import(path, version)?;
     let prepared = backend::check_prepared(&tag);
@@ -48,7 +48,7 @@ pub(super) fn import(
     } else if prepared {
         println!("{}", trf("Imported {version} and selected it. It is prepared already, from another installed version.", &[("version", &tag)]));
     } else {
-        println!("{}", trf("Imported {version} and selected it. Prepare it next: horizon-launcher prepare --version {version}", &[("version", &tag)]));
+        println!("{}", trf("Imported {version} and selected it. Prepare it next: elyhorizon-launcher prepare --version {version}", &[("version", &tag)]));
     }
     Ok(())
 }

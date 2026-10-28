@@ -181,7 +181,7 @@ struct FilterSections {
 impl FilterSections {
     fn for_browse(source: SourceId, kind: PackKind, java: bool, everything: bool) -> Self {
         match (source, kind) {
-            (SourceId::Horizon, _) => Self {
+            (SourceId::ElyHorizon, _) => Self {
                 tags: true,
                 ..Self::default()
             },
@@ -388,7 +388,7 @@ impl Launcher {
 
     /// The orders the current source can sort by, "Best match" first.
     pub(super) fn mods_sorts(&self) -> Vec<(Option<Sort>, &'static str)> {
-        let own = self.mods.source() == SourceId::Horizon;
+        let own = self.mods.source() == SourceId::ElyHorizon;
         let all: &[Sort] = if own {
             &browser::horizon::SORTS
         } else {
@@ -499,9 +499,9 @@ impl Launcher {
         wrap
     }
 
-    /// The Blocks filter bar. Horizon's registry has its own sort control.
+    /// The Blocks filter bar. ElyHorizon's registry has its own sort control.
     pub(super) fn mods_filters(&mut self, cx: &mut Context<Self>) -> Div {
-        let sort = (self.mods.source() != SourceId::Horizon).then(|| {
+        let sort = (self.mods.source() != SourceId::ElyHorizon).then(|| {
             self.mods_sort_dropdown(&self.mods_sorts(), self.mods.browse.filters.sort, cx)
         });
         div()
@@ -869,7 +869,7 @@ impl Launcher {
         if let Some(Ok(d)) = &details {
             // A registry project has no followers: its source repository's stars stand beside its
             // rating instead, as a star and a number (`mods_page::stars`).
-            if p.source != SourceId::Horizon {
+            if p.source != SourceId::ElyHorizon {
                 meta.push(trf(
                     "{count} followers",
                     &[("count", &thousands(d.followers))],
@@ -979,7 +979,7 @@ impl Launcher {
             .child(head);
         // Registry projects are rated on the site, signed in with GitHub (one rating per account),
         // and starred on their source repository, which the player does there themselves.
-        if p.source == SourceId::Horizon {
+        if p.source == SourceId::ElyHorizon {
             let url = browser::horizon::rate_url(&p.id);
             let repo = match &details {
                 Some(Ok(d)) => d.github.as_ref().map(|g| g.url.clone()),
@@ -1307,7 +1307,7 @@ mod tests {
                 (PackKind::DataPack, &data_packs, &FilterSections::default()),
             ] {
                 for (source, horizon, java_instance) in [
-                    (SourceId::Horizon, &registry, &registry),
+                    (SourceId::ElyHorizon, &registry, &registry),
                     (SourceId::Modrinth, modrinth, java_instance),
                     (SourceId::CurseForge, &external, java_instance),
                 ] {

@@ -375,7 +375,7 @@ fn data_directory_leaf_never_leases_ancestors_outside_data() {
 
 #[test]
 fn a_java_editions_command_is_not_read_as_horizons() {
-    // Minecraft: Java Edition's command, as `backend::java_game` gives it (#17950): Horizon's
+    // Minecraft: Java Edition's command, as `backend::java_game` gives it (#17950): ElyHorizon's
     // option grammar pairs it up and finds `release` with no value.
     let root = tempfile::tempdir().unwrap();
     let mut java = Command::new("java");
@@ -397,7 +397,7 @@ fn a_java_editions_command_is_not_read_as_horizons() {
         .map_err(crate::native_mods::cache_error)
         .unwrap();
     assert!(override_value(&java, GAME).is_none());
-    // Horizon's own game keeps the command its leases are read from.
+    // ElyHorizon's own game keeps the command its leases are read from.
     let mut game = Command::new(root.path().join("horizon-client"));
     game.current_dir(root.path());
     mark(&mut game, root.path());
@@ -454,19 +454,19 @@ fn a_java_edition_launch_starts_when_its_folders_cannot_be_marked() {
         .to_string();
     let warning = guard.warning.as_deref().unwrap();
     assert!(warning.contains(&shown), "{warning}");
-    // Horizon's own game still stops on it, and the message names the folder.
+    // ElyHorizon's own game still stops on it, and the message names the folder.
     let source = root.path().join("game");
     fs::create_dir_all(&source).unwrap();
     let mut game = Command::new(source.join("horizon-client"));
     game.current_dir(&home).env("HORIZON_HOME", &logs);
     mark(&mut game, &source);
     let Err(error) = shared(&game).map_err(crate::native_mods::cache_error) else {
-        panic!("Horizon's game started with its folder unmarked");
+        panic!("ElyHorizon's game started with its folder unmarked");
     };
     assert!(error.contains(&shown), "{error}");
 }
 
-/// Horizon's game command as the launcher builds it: `--resources` and the session file last.
+/// ElyHorizon's game command as the launcher builds it: `--resources` and the session file last.
 fn horizon_game(root: &Path) -> Command {
     let mut game = Command::new(root.join("game"));
     game.arg("--resources")
@@ -568,7 +568,7 @@ fn a_java_instances_recorded_command_is_not_read_as_horizons() {
     java.env(super::GAME, serde_json::to_string(&words).unwrap());
     assert!(argument_paths(&java).unwrap().is_empty());
     shared(&java).unwrap();
-    // Horizon's own game's words still name its folders as before.
+    // ElyHorizon's own game's words still name its folders as before.
     let mut game = horizon_game(root.path());
     snapshot(&mut game);
     let paths = argument_paths(&game).unwrap();

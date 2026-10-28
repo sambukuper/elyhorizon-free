@@ -81,7 +81,7 @@ pub fn what(file: &Path) -> Result<Dropped, String> {
         // A game build: the program itself, or a release archive around it.
         // Taken on the extension alone, unread, so that `build_import` is the
         // one to say why a file with this name is not a game -- a better answer
-        // than this function's "nothing in it that Horizon reads".
+        // than this function's "nothing in it that ElyHorizon reads".
         Some("exe" | "gz" | "tgz") => return Ok(Dropped::Build),
         Some("mrpack") => {
             let index = read_index(&mut open(file)?)?;
@@ -102,12 +102,12 @@ pub fn what(file: &Path) -> Result<Dropped, String> {
         // After the build check, which still takes a game build whatever its name.
         Some("hnmod") => {
             return Err(crate::i18n::trf(
-                "{name} is a native mod in the old .hnmod format, which this Horizon no longer loads. Install its current version from the Mods page, or ask its author to republish it as .hmod.",
+                "{name} is a native mod in the old .hnmod format, which this ElyHorizon no longer loads. Install its current version from the Mods page, or ask its author to republish it as .hmod.",
                 &[("name", &name)],
             ));
         }
         _ => {
-            let kinds = "a .mrpack, a .zip, a .hshader or a Horizon game build";
+            let kinds = "a .mrpack, a .zip, a .hshader or a ElyHorizon game build";
             return Err(format!("{name} can't be imported: drop {kinds}."));
         }
     }
@@ -145,7 +145,7 @@ pub fn what(file: &Path) -> Result<Dropped, String> {
         return Ok(Dropped::Build);
     }
     Err(format!(
-        "{name} is neither a pack, a shared instance nor a game build: nothing in it that Horizon reads."
+        "{name} is neither a pack, a shared instance nor a game build: nothing in it that ElyHorizon reads."
     ))
 }
 

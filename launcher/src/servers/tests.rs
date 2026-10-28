@@ -75,7 +75,7 @@ fn programs_are_laid_out_as_install_sh_does() {
     assert!(marker.is_file());
     assert_eq!(fs::metadata(&marker).unwrap().len(), 0);
     // The game's macOS bundle is the launcher's, not the server's.
-    assert!(!rt.join("releases/v1/Horizon.app").exists());
+    assert!(!rt.join("releases/v1/ElyHorizon.app").exists());
     // The release finds the game files where horizon-server looks: .local beside it.
     assert!(rt
         .join("current/.local/horizon-client/26.3/horizon-resources.json")
@@ -251,7 +251,7 @@ fn problems_say_what_to_do() {
     assert!(port.message.contains("already used"), "{}", port.message);
     assert!(matches!(port.fix, Some(Fix::UsePort(p)) if p > 25565));
     let files = Problem::explain_with(
-        "horizon-server: no prepared game files. Horizon reads them from",
+        "horizon-server: no prepared game files. ElyHorizon reads them from",
         "",
         &dir,
     );
@@ -447,7 +447,7 @@ fn only_horizon_server_tasks_are_background_servers() {
         "horizon-server-survival",
         "OneDrive Update",
         "horizon-serverless",
-        "Horizon-Server-x",
+        "ElyHorizon-Server-x",
     ];
     assert_eq!(
         horizon_tasks(tasks.map(String::from).to_vec()),

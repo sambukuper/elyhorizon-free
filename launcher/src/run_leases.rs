@@ -9,7 +9,7 @@ pub(crate) fn mark(command: &mut Command, source: &Path) {
     command.env(SOURCE, source);
 }
 
-/// Whether `command` is Horizon's own game, [`mark`]ed with the folder it runs from.
+/// Whether `command` is ElyHorizon's own game, [`mark`]ed with the folder it runs from.
 pub(crate) fn is_horizon(command: &Command) -> bool {
     override_value(command, SOURCE).flatten().is_some()
 }
@@ -210,7 +210,7 @@ fn argument_paths(command: &Command) -> std::io::Result<Vec<std::path::PathBuf>>
             .map(|pair| cwd.join(pair[1]))
             .collect()
     };
-    // Only Horizon's own game ([`mark`]ed) has the engine's argument grammar. A Java instance's
+    // Only ElyHorizon's own game ([`mark`]ed) has the engine's argument grammar. A Java instance's
     // command (`java … --versionType release`) doesn't pair up, and its instance already knows
     // its game folder (#19719); prepare_command also runs non-game commands (including hooks and
     // tools), whose arguments are not the game's either.
@@ -273,8 +273,8 @@ pub(crate) const GAME: &str = "HORIZON_LAUNCHER_GAME_COMMAND";
 
 /// Preserve the engine-owned argument grammar before wrappers obscure it.
 pub(crate) fn snapshot(command: &mut Command) {
-    // Only Horizon's game ([`mark`]ed) has that grammar: Minecraft: Java Edition's arguments
-    // read as Horizon's fail to pair up (#17950).
+    // Only ElyHorizon's game ([`mark`]ed) has that grammar: Minecraft: Java Edition's arguments
+    // read as ElyHorizon's fail to pair up (#17950).
     if !is_horizon(command) {
         return;
     }

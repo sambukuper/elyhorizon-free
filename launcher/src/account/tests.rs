@@ -394,7 +394,7 @@ fn signed_in(store: &MemoryStore, secrets: &Secrets) -> Accounts {
 fn nowhere() -> PathBuf {
     std::env::temp_dir()
         .join(format!(
-            "horizon-launcher-no-accounts-{}",
+            "elyhorizon-launcher-no-accounts-{}",
             std::process::id()
         ))
         .join("accounts.json")
@@ -1108,7 +1108,10 @@ fn only_the_typed_macos_removed_executable_failure_gets_the_restart_message() {
 
 #[test]
 fn session_files_are_private_and_complete() {
-    let dir = std::env::temp_dir().join(format!("horizon-launcher-session-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!(
+        "elyhorizon-launcher-session-{}",
+        std::process::id()
+    ));
     let account = Account {
         uuid: UUID.into(),
         name: "Notch".into(),
@@ -2017,7 +2020,7 @@ fn a_refresh_saves_a_renewed_profile_and_leaves_an_unchanged_one() {
     let store = MemoryStore::default();
     let accounts = signed_in(&store, &secrets("original-minecraft", true));
     let (_, ep) = mock(|_| {});
-    let dir = std::env::temp_dir().join(format!("horizon-launcher-refresh-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("elyhorizon-launcher-refresh-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let file = dir.join("accounts.json");
     accounts.save_to(&file).unwrap();
@@ -2042,7 +2045,7 @@ fn a_running_game_gets_a_renewed_session_only_when_ready() {
     let store = MemoryStore::default();
     signed_in(&store, &secrets("old-minecraft", true));
     let (_, ep) = mock(|_| {});
-    let dir = std::env::temp_dir().join(format!("horizon-launcher-renew-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("elyhorizon-launcher-renew-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let file =
         session::renew_for_game_with(&ep, Some("test-client"), &store, &notch(), &nowhere(), &dir)
@@ -2546,7 +2549,7 @@ fn joining_a_service_id_tells_mojangs_session_server() {
 #[test]
 fn a_launch_saving_late_keeps_sign_ins_and_outs_made_meanwhile() {
     let store = MemoryStore::default();
-    let dir = std::env::temp_dir().join(format!("horizon-launcher-late-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("elyhorizon-launcher-late-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let file = dir.join("accounts.json");
     let other = |uuid: &str, name: &str| Account {

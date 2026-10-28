@@ -110,7 +110,7 @@ fn each_system_gets_its_plan() {
     assert_eq!(
         plan(
             &both,
-            os(&[r"C:\Horizon\horizon-client.exe", "--world", "My World"]),
+            os(&[r"C:\ElyHorizon\horizon-client.exe", "--world", "My World"]),
             true,
             &Found::default()
         ),
@@ -120,7 +120,7 @@ fn each_system_gets_its_plan() {
                 "nice",
                 "-n",
                 "5",
-                r"C:\Horizon\horizon-client.exe",
+                r"C:\ElyHorizon\horizon-client.exe",
                 "--world",
                 "My World"
             ])
@@ -139,7 +139,7 @@ fn windows_game_words_never_reach_cmd() {
     };
     for special in ["&", "|", "^", "%", "\"", "<", ">", "(", ")", "!"] {
         let game = os(&[
-            &format!(r"C:\Horizon {special} Co\horizon-client.exe"),
+            &format!(r"C:\ElyHorizon {special} Co\horizon-client.exe"),
             "--world",
             &format!("a{special}b"),
             "--server",
@@ -676,7 +676,7 @@ fn the_post_exit_command_runs_with_the_instance_variables() {
         .success());
     let written = std::fs::read_to_string(dir.join("after.txt")).unwrap();
     assert_eq!(written.trim(), "My Pack my-pack java 1");
-    // A Horizon instance has no Java.
+    // A ElyHorizon instance has no Java.
     assert!(!instance_vars("H", "horizon", &dir, None)
         .iter()
         .any(|(k, _)| *k == "INST_JAVA"));

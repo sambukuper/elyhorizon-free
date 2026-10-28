@@ -1,4 +1,4 @@
-//! Nightly (docs/release-flow.md): the only build Horizon ships since 2026-10-28, main plus the pull
+//! Nightly (docs/release-flow.md): the only build ElyHorizon ships since 2026-10-28, main plus the pull
 //! requests the trusted reviewers picked, published as the `nightly` pre-release a few times a day.
 //! Every launcher installs it as its update (`backend::horizon_update`), as its own version
 //! `nightly-<date>-<commit>`, beside the player's worlds, which it never touches. Its checksums must
@@ -215,7 +215,7 @@ pub struct StableBuild {
     pub week: Option<String>,
 }
 
-/// The last game release before Horizon shipped only Nightlies (docs/release-flow.md, "Nightly
+/// The last game release before ElyHorizon shipped only Nightlies (docs/release-flow.md, "Nightly
 /// channel"). It and every older tag stay full releases on GitHub, so `releases/latest` keeps
 /// pointing at a game build for servers, but they are too old to be Stable.
 const LAST_BEFORE_NIGHTLIES: &str = "v0.2.97";
@@ -352,7 +352,7 @@ pub(crate) fn legacy_stable_latest(installed: &[String], selected: Option<&str>)
         .or_else(|| newest(installed, |tag| date_of(tag).is_some()))
 }
 
-/// The installed build a Horizon instance on Latest plays for its channel.
+/// The installed build a ElyHorizon instance on Latest plays for its channel.
 pub fn latest_for(
     channel: Channel,
     installed: &[String],

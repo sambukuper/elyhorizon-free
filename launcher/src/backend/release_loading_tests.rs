@@ -187,19 +187,19 @@ fn each_platform_download_is_bound_to_the_fork_not_the_provider_url() {
             "linux",
             "x86_64",
             "horizon-linux-x86_64.tar.gz",
-            "horizon-launcher-linux-x86_64.tar.gz",
+            "elyhorizon-launcher-linux-x86_64.tar.gz",
         ),
         (
             "windows",
             "x86_64",
             "horizon-windows-x64.zip",
-            "horizon-launcher-windows-x64.zip",
+            "elyhorizon-launcher-windows-x64.zip",
         ),
         (
             "macos",
             "aarch64",
             "horizon-macos-arm64.zip",
-            "horizon-launcher-macos-arm64.zip",
+            "elyhorizon-launcher-macos-arm64.zip",
         ),
     ];
     let assets: Vec<_> = platforms.iter().flat_map(|(_, _, game, launcher)| [game, launcher])

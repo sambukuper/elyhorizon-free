@@ -638,7 +638,7 @@ fn find_mods(cx: &mut Context<Launcher>) -> Listener<ClickEvent> {
     }))
 }
 
-/// What a Horizon mod is (Native, WebAssembly, Content), as the old look's badge says it: a
+/// What a ElyHorizon mod is (Native, WebAssembly, Content), as the old look's badge says it: a
 /// native one is real code, never hidden.
 fn kind_pill(kind: ModKind) -> Div {
     div()

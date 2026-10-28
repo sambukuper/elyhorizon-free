@@ -39,7 +39,7 @@ pub fn bootstrap_path() -> Result<PathBuf> {
         return Ok(test_home().join("location.json"));
     }
     dirs::config_dir()
-        .map(|p| p.join("horizon-launcher-location").join("location.json"))
+        .map(|p| p.join("elyhorizon-launcher-location").join("location.json"))
         .ok_or_else(|| "Cannot locate the platform configuration folder for location.json".into())
 }
 
@@ -53,7 +53,7 @@ pub fn bootstrap_path() -> Result<PathBuf> {
 /// compares under one spelling.
 pub fn test_home() -> PathBuf {
     let temp = std::env::temp_dir();
-    crate::backend::plain(temp.canonicalize().unwrap_or(temp)).join("horizon-launcher-lib-tests")
+    crate::backend::plain(temp.canonicalize().unwrap_or(temp)).join("elyhorizon-launcher-lib-tests")
 }
 
 fn overridden(name: &str) -> bool {
@@ -97,7 +97,7 @@ pub fn configured_roots() -> Result<Option<Roots>> {
     // of its own, its roots are this test process's, under the temporary folder.
     if cfg!(test) && !overridden("HORIZON_LAUNCHER_LOCATION_FILE") {
         let home =
-            std::env::temp_dir().join(format!("horizon-launcher-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("elyhorizon-launcher-test-{}", std::process::id()));
         return Ok(Some(Roots {
             launcher: home.join("launcher"),
             game: home.join("game"),
@@ -702,7 +702,7 @@ pub fn kept_note(dir: &Path, ours: Option<&Path>) -> Option<String> {
             .collect::<Vec<_>>()
             .join(", ");
         crate::i18n::trf(
-            "Horizon left these folders in {target} as they were: {folders}",
+            "ElyHorizon left these folders in {target} as they were: {folders}",
             &[
                 ("target", &dir.display().to_string()),
                 ("folders", &folders),
@@ -969,7 +969,7 @@ fn tool_safe(path: &Path) -> Result<()> {
             .is_some_and(|s| s.is_ascii() && !s.bytes().any(|b| b.is_ascii_whitespace()))
     {
         return Err(crate::i18n::trf(
-            "Windows build tools cannot use the build folder \"{path}\" because its full path contains spaces, other whitespace, or non-ASCII characters. Choose an empty destination whose full path uses English letters, numbers, underscores or hyphens, for example D:\\Horizon_Data. Check every parent folder too.",
+            "Windows build tools cannot use the build folder \"{path}\" because its full path contains spaces, other whitespace, or non-ASCII characters. Choose an empty destination whose full path uses English letters, numbers, underscores or hyphens, for example D:\\ElyHorizon_Data. Check every parent folder too.",
             &[("path", &path.display().to_string())],
         ));
     }

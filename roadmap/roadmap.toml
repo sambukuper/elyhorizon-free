@@ -1,4 +1,4 @@
-# Horizon's roadmap: the one source of truth for ROADMAP.md, playhorizon.dev/roadmap and Kira's answers.
+# ElyHorizon's roadmap: the one source of truth for ROADMAP.md, playhorizon.dev/roadmap and Kira's answers.
 # Edit this file, then run `python3 tools/roadmap.py build`. How to keep it current: roadmap/README.md.
 #
 # No dates, ever: an item is Now, Next or Later. Each item says the same thing twice: `plain` for players
@@ -9,8 +9,8 @@
 # after its linked pull requests merge: `sync` never ships it, so link its new pull requests as they open.
 
 [overview]
-today_plain = """Horizon is Minecraft: Java Edition 26.3 rewritten from scratch in Rust, so it runs faster on the \
-same computer. Single player, LAN, servers, resource packs and Horizon's own mods work today, on your own copy of \
+today_plain = """ElyHorizon is Minecraft: Java Edition 26.3 rewritten from scratch in Rust, so it runs faster on the \
+same computer. Single player, LAN, servers, resource packs and ElyHorizon's own mods work today, on your own copy of \
 the game."""
 today_dev = """A native Rust and wgpu reimplementation of Java 26.3: the same saves, rules and terrain, checked \
 against the real game by more than 300 differential harnesses (a Java oracle and a Rust probe on the same inputs). \
@@ -55,7 +55,7 @@ name = "Platforms"
 
 [[area]]
 id = "extras"
-name = "Horizon extras"
+name = "ElyHorizon extras"
 
 [[area]]
 id = "ai"
@@ -79,7 +79,7 @@ area = "performance"
 focus = true
 owner = "ludovic111"
 issue = "#3909"
-plain = """Making Horizon faster than vanilla on every computer, with smooth camera movement even at 32 chunks, \
+plain = """Making ElyHorizon faster than vanilla on every computer, with smooth camera movement even at 32 chunks, \
 by spreading the work better over the processor's cores."""
 dev = """Frame pacing at render distance 32 (#678): long frames come from work competing with the render thread. \
 In review: no main-thread tick stutter at high render distances (#3827), each proto chunk's light view built once \
@@ -99,7 +99,7 @@ issue = "#3913"
 announce = true
 focus = true
 plain = """Making the world-generation mods of popular modpacks (new structures, YUNG's dungeons and mineshafts, \
-packs built on Lithostitched) generate their worlds in Horizon, natively and fast."""
+packs built on Lithostitched) generate their worlds in ElyHorizon, natively and fast."""
 dev = """`horizon-port-pack` carries a pack's data-driven content over, and 26.2 data packs are upgraded to 26.3's \
 format (#3369). In review: worlds taller than 32 sections and each level's shape from its dimension type (#3480, \
 #3488), data-pack biomes in local and remote worlds (#3491), block state providers (#3802), surface rules by biome \
@@ -132,7 +132,7 @@ area = "launcher"
 ongoing = true
 owner = "ludovic111"
 issue = "#3915"
-plain = """Play the real Java game from the Horizon launcher too: vanilla and modded instances, any version, mods from Modrinth filtered to what fits, and your instances imported from other launchers."""
+plain = """Play the real Java game from the ElyHorizon launcher too: vanilla and modded instances, any version, mods from Modrinth filtered to what fits, and your instances imported from other launchers."""
 dev = """For an account that owns the game: any version downloaded with the Java it needs (#3406), Java instances, the version list and the CLI (#3395), the start command read from the version JSON (#3419). Next: Play for a Java instance, Fabric and Quilt, then NeoForge and Forge; Modrinth with compatibility filtering and dependencies; imports from Prism, MultiMC, the CurseForge app, the Modrinth App, ATLauncher and the official launcher, each from its documented on-disk format."""
 links = ["#3395", "#3406", "#3419", "#3506"]
 
@@ -144,7 +144,7 @@ ongoing = true
 area = "project"
 owner = "ludovic111"
 issue = "#3916"
-plain = """Cleaning up Horizon's code: removing what nothing uses and making it quicker to build, so fixes and new \
+plain = """Cleaning up ElyHorizon's code: removing what nothing uses and making it quicker to build, so fixes and new \
 features land faster."""
 dev = """A review of the whole tree: dead code and stubs removed (#1432, #1658), one probe binary per crate (#1453, \
 #1454), shared harness helpers (#1448), clippy clean on the whole tree (#1707). docs/architecture.md maps each \
@@ -160,7 +160,7 @@ focus = true
 ongoing = true
 owner = "kacpherek"
 issue = "#3912"
-plain = """Every method of the Java game is tracked with where Horizon does it, and the differences players can see \
+plain = """Every method of the Java game is tracked with where ElyHorizon does it, and the differences players can see \
 are being closed, list by list: mobs, blocks, items, screens, rendering, servers."""
 dev = """The port ledger (tools/port_ledger.py, tools/port_map/, #3139) gives every 26.3 method a verdict and links \
 the harnesses that cover it (#3526). The player-visible gaps are ten lists, one per area (#3512 to #3521); a fix \
@@ -177,7 +177,7 @@ focus = true
 ongoing = true
 owner = "levzzz5154"
 issue = "#3911"
-plain = """Mods for Horizon, as one line of work led by the modding team: native mods the launcher builds into your \
+plain = """Mods for ElyHorizon, as one line of work led by the modding team: native mods the launcher builds into your \
 game, mods on servers, mod screens and settings, tools for mod makers, the registry and machines."""
 dev = """One item for all modding work (#3911), led by levzzz5154; the order between the \
 parts is theirs. Native mods on stable hook points (game/native_hooks.rs, #3345, #3346, #3434, #3435) built by the \
@@ -195,9 +195,9 @@ area = "performance"
 ongoing = true
 owner = "ludovic111"
 issue = "#3910"
-plain = """Servers that keep 20 ticks per second with 50 to 100 players. Today Horizon holds it up to 50 bots and drops \
+plain = """Servers that keep 20 ticks per second with 50 to 100 players. Today ElyHorizon holds it up to 50 bots and drops \
 to about 10 at 100."""
-dev = """Measured against vanilla on equal work (docs/server.md, Scale): Horizon is ahead with few players and when \
+dev = """Measured against vanilla on equal work (docs/server.md, Scale): ElyHorizon is ahead with few players and when \
 exploring, but vanilla's tick is shorter with 25 to 50 players near spawn. Ideas on the list: send entity \
 changes instead of rebuilding every entity each tick (about 15 percent), fewer memory reads in random ticks \
 and collision scans, cheaper item collision checks, mob AI and natural spawning. The bot benchmark \
@@ -314,11 +314,11 @@ links = ["#1805"]
 
 [[item]]
 id = "native-shaders"
-title = "Horizon's own shader format and kit"
+title = "ElyHorizon's own shader format and kit"
 status = "shipped"
 shipped_in = "v0.2.70"
 area = "rendering"
-plain = """Horizon's own way to make shader packs, with tools to write and test them. Every pack is checked before it \
+plain = """ElyHorizon's own way to make shader packs, with tools to write and test them. Every pack is checked before it \
 runs, and the registry will list them."""
 dev = """`horizon-shader-api` (API 0.2, experimental): WGSL stages with typed inputs inside the renderer's passes, \
 options as WGSL override constants, and the `horizon-shader new|check|pack` tool with templates and the \
@@ -337,7 +337,7 @@ status = "shipped"
 shipped_in = "v0.2.58"
 area = "extras"
 announce = true
-plain = """Your Discord profile can show that you are playing Horizon, with a switch to turn it off."""
+plain = """Your Discord profile can show that you are playing ElyHorizon, with a switch to turn it off."""
 dev = """A Discord IPC client on its own thread (#1787) and the presence with its setting (#1788). Merged: it ships \
 with the next release."""
 links = ["#1787", "#1788"]
@@ -348,7 +348,7 @@ title = "Server dialogs and login screens"
 status = "shipped"
 shipped_in = "v0.2.67"
 area = "servers"
-plain = """Servers that show dialogs, such as the register and login screens of AuthMe, will work in Horizon."""
+plain = """Servers that show dialogs, such as the register and login screens of AuthMe, will work in ElyHorizon."""
 dev = """26.3's dialog packets and model (#1720), the dialog screen with its buttons and actions (#1734), then text \
 and boolean inputs (#1735)."""
 links = ["#1720", "#1734", "#1735"]
@@ -369,7 +369,7 @@ id = "benchmarks"
 title = "Fresh benchmarks against vanilla"
 status = "next"
 area = "performance"
-plain = """New public numbers comparing Horizon with vanilla on many kinds of computers, measured the same way every \
+plain = """New public numbers comparing ElyHorizon with vanilla on many kinds of computers, measured the same way every \
 time, with a history that shows what each release changed."""
 dev = """Redo the comparison after the current performance work (#1073); reliability, coverage and presentation \
 (#1346); a scene must count as loaded only once its first chunk arrives (#1749). Next: a performance history \
@@ -377,7 +377,7 @@ across releases (an automatic comparison of each release with the last, on a tim
 (server TPS and MSPT, power, battery drain, temperature, throttling) and more hardware (a MacBook on \
 battery, low-end laptops, community reports). Server scale is published in #12930 and \
 docs/performance/server-vs-vanilla.md. Players' reports come in through `--benchmark` and \
-`horizon-launcher data benchmark` (docs/benchmark.md)."""
+`elyhorizon-launcher data benchmark` (docs/benchmark.md)."""
 links = ["#1073", "#1346", "#1749", "#12930", "docs/benchmark.md", "docs/performance/server-vs-vanilla.md"]
 
 [[item]]
@@ -399,7 +399,7 @@ id = "low-end-mode"
 title = "Low-end computers: Steam Deck, old Macs, 8 GB"
 status = "next"
 area = "performance"
-plain = """Horizon should run well on small machines: integrated graphics, the Steam Deck, older Macs and 8 GB of \
+plain = """ElyHorizon should run well on small machines: integrated graphics, the Steam Deck, older Macs and 8 GB of \
 memory, with a battery mode that saves power on laptops."""
 dev = """Partly done: an opt-in 60 FPS cap with fewer workers on battery, Far Detail Reduced for integrated GPUs and \
 animated textures on the GPU (both shipped). Left: measured targets and fixes per class of machine (memory \
@@ -439,10 +439,10 @@ title = "Server panel extras and vanilla's management protocol"
 status = "later"
 area = "servers"
 plain = """More of a server managed from its web panel (bans, worlds, logs and crash reports, modpacks), and vanilla's \
-own server-management tools working with a Horizon server."""
+own server-management tools working with a ElyHorizon server."""
 dev = """The panel's later features (bans, worlds, server.properties import, logs and crash reports, modpacks) and \
 vanilla's management protocol (the JSON-RPC over WebSocket that the `management-server-*` keys configure), so \
-vanilla's tools can manage a Horizon server. Split from server-admin. docs/server.md, docs/api/server.md."""
+vanilla's tools can manage a ElyHorizon server. Split from server-admin. docs/server.md, docs/api/server.md."""
 links = ["docs/server.md", "docs/api/server.md"]
 
 [[item]]
@@ -526,7 +526,7 @@ status = "next"
 area = "launcher"
 owner = "ludovic111"
 plain = """A redesigned launcher: every button where you expect it, the fewest clicks to play, add an instance or add mods, smooth animations, and instant startup."""
-dev = """Based on the site concept by the Team (Bricolage Grotesque, a night sky and an animated pixel sunset). Screens and flows are designed first, then small PRs; tokens in crates/horizon-theme and rules in docs/design-system.md, the game's vanilla look unchanged. Measured before and after: startup, frame time and idle CPU/GPU, reduced motion honoured. Mods screens separate Horizon native mods from Java mods; a running instance can be stopped from the launcher."""
+dev = """Based on the site concept by the Team (Bricolage Grotesque, a night sky and an animated pixel sunset). Screens and flows are designed first, then small PRs; tokens in crates/horizon-theme and rules in docs/design-system.md, the game's vanilla look unchanged. Measured before and after: startup, frame time and idle CPU/GPU, reduced motion honoured. Mods screens separate ElyHorizon native mods from Java mods; a running instance can be stopped from the launcher."""
 links = ["#3635", "#3636", "#3637", "docs/design-system.md", "crates/horizon-theme"]
 
 [[item]]
@@ -564,8 +564,8 @@ id = "new-versions"
 title = "Every Minecraft version, prepared automatically"
 status = "later"
 area = "gameplay"
-plain = """Every past and future Minecraft version prepared for Horizon automatically. When Mojang releases one, \
-Horizon follows it, and every system is checked against it again."""
+plain = """Every past and future Minecraft version prepared for ElyHorizon automatically. When Mojang releases one, \
+ElyHorizon follows it, and every system is checked against it again."""
 dev = """The port pipeline (docs/version-ports.md, `tools/version_port.py`) detects a release, prepares it, diffs its \
 classes against the pinned 26.3, regenerates the data-driven tables, runs every parity harness on it and \
 writes a port report that becomes issues. The goal is as little human work as possible for any version, past \
@@ -610,7 +610,7 @@ id = "whole-modpacks"
 title = "Whole modpacks, such as ATM10, rewritten"
 status = "later"
 area = "modpacks"
-plain = """Rewriting a complete big modpack for Horizon so it runs far better than the original. Not a priority now: \
+plain = """Rewriting a complete big modpack for ElyHorizon so it runs far better than the original. Not a priority now: \
 the work above comes first."""
 dev = """The project's first goal for modpacks: support them ten times better than vanilla and port any of them. It \
 was set aside in favour of compatibility through the browser. What exists: ATM10's world generates and 42 of \
@@ -623,7 +623,7 @@ id = "java-mod-bridge"
 title = "Running Java mods that aren't rewritten"
 status = "later"
 area = "modpacks"
-plain = """Run Java mods that nobody has rewritten for Horizon yet, through a bridge or a converter. Hard and not \
+plain = """Run Java mods that nobody has rewritten for ElyHorizon yet, through a bridge or a converter. Hard and not \
 started: the Convert button and native rewrites come first."""
 dev = """Earlier research (#527, closed) found that Java mods can't simply run, because they call Minecraft's own \
 classes. Option to look at again: a bridge for simple Fabric mods."""
@@ -634,8 +634,8 @@ id = "older-servers"
 title = "Join servers on older versions"
 status = "later"
 area = "servers"
-plain = """Join servers that run older Minecraft versions, such as 1.21 or 1.8 PvP servers, from Horizon."""
-dev = """Asked often in the suggestion queue. Horizon speaks 26.3's protocol; the path is a native protocol adapter in Rust that translates older versions' packets, not a downloaded Java proxy. Java instances in the launcher already play any version with the real game."""
+plain = """Join servers that run older Minecraft versions, such as 1.21 or 1.8 PvP servers, from ElyHorizon."""
+dev = """Asked often in the suggestion queue. ElyHorizon speaks 26.3's protocol; the path is a native protocol adapter in Rust that translates older versions' packets, not a downloaded Java proxy. Java instances in the launcher already play any version with the real game."""
 links = ["#3023"]
 
 [[item]]
@@ -656,7 +656,7 @@ id = "orbital-laser"
 title = "Orbital Laser on the normal game"
 status = "later"
 area = "mods"
-plain = """The community mod Orbital Laser, made for a fork of Horizon, running on the normal game as a native mod and \
+plain = """The community mod Orbital Laser, made for a fork of ElyHorizon, running on the normal game as a native mod and \
 listed in the registry."""
 dev = """A native port (a horizon-mixins bundle, docs/modding/src/how-to/native-mods.md) of https://github.com/Stink-O/orbital-laser \
 (MIT), which today runs through its author's fork. Tested in the game, and listed in the registry."""
@@ -676,9 +676,9 @@ id = "create-physics"
 title = "Create-style physics as a native mod"
 status = "later"
 area = "mods"
-plain = """Contraptions and physics like the Create and Aeronautics mods, as a mod for Horizon rather than part of the \
+plain = """Contraptions and physics like the Create and Aeronautics mods, as a mod for ElyHorizon rather than part of the \
 base game."""
-dev = """Issue #805 (porting QOL mods) closed with this answer: it would come as a native Horizon mod."""
+dev = """Issue #805 (porting QOL mods) closed with this answer: it would come as a native ElyHorizon mod."""
 links = ["#805", "#6302", "#5313", "#5556"]
 
 [[item]]
@@ -686,7 +686,7 @@ id = "proximity-voice"
 title = "Proximity voice chat as a native mod"
 status = "later"
 area = "mods"
-plain = """Hear nearby players talk, as with the voice chat mods of other Minecraft versions, as a Horizon mod."""
+plain = """Hear nearby players talk, as with the voice chat mods of other Minecraft versions, as a ElyHorizon mod."""
 dev = """A native mod (docs/modding/src/how-to/native-mods.md). It needs a way to carry voice between players and an audio path in the \
 game before anything can be built."""
 links = ["docs/modding/src/how-to/native-mods.md"]
@@ -731,7 +731,7 @@ title = "MSAA, anisotropic filtering, exclusive fullscreen"
 status = "later"
 area = "rendering"
 plain = """More graphics options: multisample anti-aliasing, anisotropic filtering and an exclusive fullscreen mode. \
-Today Horizon has FXAA and borderless fullscreen."""
+Today ElyHorizon has FXAA and borderless fullscreen."""
 dev = """Not implemented (docs/graphics.md). Anisotropic filtering needs linear magnification in wgpu, which blurs \
 close blocks, so close-up sharpness has to be kept first; MSAA would sit beside FXAA, and SMAA or TAA are \
 asked for too; exclusive fullscreen where the backend supports it."""
@@ -743,7 +743,7 @@ title = "A complete video studio inside the game"
 status = "later"
 area = "extras"
 plain = """Record, replay and edit videos without leaving the game: record in a keypress, replay a session, cut and \
-finish the video. One of Horizon's original goals."""
+finish the video. One of ElyHorizon's original goals."""
 dev = """Three stages. Recording: capture gameplay in a keypress with an encoder thread and little frame-time cost. \
 Replay: a replay mode for recorded sessions. Editing: cuts, camera paths, titles and export. None of it \
 exists yet; the agent-control socket (docs/agent-control.md) already lets tools drive the game for scripted \
@@ -779,7 +779,7 @@ id = "lean-installs"
 title = "Lean installs that use less disk"
 status = "later"
 area = "launcher"
-plain = """Smaller installs: Horizon keeps one shared copy of the prepared game files and removes what only the \
+plain = """Smaller installs: ElyHorizon keeps one shared copy of the prepared game files and removes what only the \
 preparation needed."""
 dev = """A shared resource store keyed by the preparer's digest, no prepare intermediates left behind, the current \
 and the previous version kept, and an automatic clean-up. Not started."""
@@ -797,7 +797,7 @@ links = ["#4537"]
 
 [[item]]
 id = "linux-arm64"
-title = "Horizon on Linux ARM64"
+title = "ElyHorizon on Linux ARM64"
 status = "later"
 area = "platforms"
 plain = "Game and launcher builds for 64-bit ARM Linux computers."
@@ -808,10 +808,10 @@ links = ["#1709"]
 
 [[item]]
 id = "build-it-yourself"
-title = "The launcher builds Horizon on other systems"
+title = "The launcher builds ElyHorizon on other systems"
 status = "later"
 area = "platforms"
-plain = """On a system Horizon has no download for, such as FreeBSD, the launcher offers to build the game on your \
+plain = """On a system ElyHorizon has no download for, such as FreeBSD, the launcher offers to build the game on your \
 computer, as it already does for native mods."""
 dev = """Issue #4354: when no release asset matches the platform, the launcher fetches the tagged source and runs \
 the same pinned-toolchain `cargo build --locked` its native-mod builds use, with a warning about the time it \
@@ -820,10 +820,10 @@ links = ["#4354", "docs/native-mods.md"]
 
 [[item]]
 id = "windows-arm64"
-title = "Horizon on Windows ARM64"
+title = "ElyHorizon on Windows ARM64"
 status = "later"
 area = "platforms"
-plain = """A native Horizon for Windows on ARM computers, such as Snapdragon laptops."""
+plain = """A native ElyHorizon for Windows on ARM computers, such as Snapdragon laptops."""
 dev = """Releases are x64 for Windows and Linux and arm64 for macOS. Needs an aarch64-pc-windows-msvc build in the release workflow and a machine to test on."""
 links = ["docs/release-flow.md"]
 
@@ -833,7 +833,7 @@ title = "OpenGL for old computers"
 status = "shipped"
 shipped_in = "v0.2.63"
 area = "platforms"
-plain = """Horizon now starts on old PCs whose graphics card has no Vulkan or DirectX 12 driver: it switches to OpenGL \
+plain = """ElyHorizon now starts on old PCs whose graphics card has no Vulkan or DirectX 12 driver: it switches to OpenGL \
 by itself, and Options > Graphics can pick OpenGL by hand."""
 dev = """wgpu's GL backend (WGL on Windows, EGL on Linux) as the last fallback after Vulkan and DirectX 12 (#1917), \
 sprite arrays and CPU sprite animation for drivers without compute (#1920), no indirect draws below GL 4.3 \
@@ -846,21 +846,21 @@ title = "Android, iOS and the browser"
 status = "later"
 area = "platforms"
 ongoing = true
-plain = """Versions of Horizon for Android, iOS and web browsers. Nothing official yet; contributors have started the \
+plain = """Versions of ElyHorizon for Android, iOS and web browsers. Nothing official yet; contributors have started the \
 first pieces."""
 dev = """No official build. Android was first closed as not planned, with touch controls, a mobile interface, \
 packaging and loading the player's own assets all missing; the roadmap now includes it, iOS and a \
 build for the browser as long-term goals. First pieces from contributors: `horizon-dualsense` \
 compiling on iOS (#1813) and helper-thread limits on Android (#1751). Preparing without Java (#1750) matters \
-here too. Horizon ships none of Mojang's files on any platform."""
+here too. ElyHorizon ships none of Mojang's files on any platform."""
 links = ["#1813", "#1751", "#9134", "#8069", "#4153"]
 
 [[item]]
 id = "video-series"
-title = "A video series about Horizon"
+title = "A video series about ElyHorizon"
 status = "later"
 area = "community"
-plain = """A series of videos about how Horizon is made and what is new, with each upload announced on Discord."""
+plain = """A series of videos about how ElyHorizon is made and what is new, with each upload announced on Discord."""
 dev = """Kira already shows new uploads in a read-only Discord channel (done). The series follows each stage of the \
 project: a script, edits, titles and a thumbnail per video."""
 
@@ -891,7 +891,7 @@ links = ["#1496", "#1609", "#1608", "#1704", "#1758"]
 
 [[item]]
 id = "intel-mac"
-title = "Horizon on Intel Macs"
+title = "ElyHorizon on Intel Macs"
 status = "later"
 area = "platforms"
 plain = "Builds of the game and the launcher for Macs with an Intel processor."
@@ -919,11 +919,11 @@ id = "convert-to-rust"
 title = "A Convert to Rust button for what isn't rewritten yet"
 status = "later"
 area = "modpacks"
-plain = """When a mod, shader pack or modpack hasn't been rewritten for Horizon, one button converts what can be \
+plain = """When a mod, shader pack or modpack hasn't been rewritten for ElyHorizon, one button converts what can be \
 converted, so you don't have to wait for the rewrite."""
 dev = """Generalise the mod browser's Port step (`horizon-port-pack`: the data, assets, worldgen and block and item \
 definitions of Java mods, .mrpack and CurseForge zips) to every kind of content: code mods as native \
-mods (see 'Mods with code') and shader packs, converting an Iris/OptiFine pack into Horizon's format. \
+mods (see 'Mods with code') and shader packs, converting an Iris/OptiFine pack into ElyHorizon's format. \
 The browser says what works before the install. Java code itself does not run (docs/modpacks.md, \
 docs/mod-browser.md)."""
 links = ["docs/modpacks.md", "docs/mod-browser.md"]
@@ -933,7 +933,7 @@ id = "code-mods"
 title = "Mods with code: machines, magic, mobs"
 status = "later"
 area = "modpacks"
-plain = """Making mods that add machines, magic and mobs work in Horizon, in steps, starting with machines. They are \
+plain = """Making mods that add machines, magic and mobs work in ElyHorizon, in steps, starting with machines. They are \
 most of what a big modpack is made of."""
 dev = """333 of the 496 mods in a big pack (ATM10) contain code. Issue #1854 ranks the gaps (ticking block \
 entities, networking, rendering, menus, inventories) that unlock them in tiers, with machines first as the \
@@ -949,7 +949,7 @@ area = "modpacks"
 plain = """Search and install data packs from the launcher's mod browser, for the world you choose, as you do mods and \
 resource packs."""
 dev = """A Datapacks tab beside Mods and Resource packs: install into a chosen world's datapacks folder, with the \
-same checks and 'works in Horizon' notes as the other kinds (docs/mod-browser.md)."""
+same checks and 'works in ElyHorizon' notes as the other kinds (docs/mod-browser.md)."""
 links = ["docs/mod-browser.md"]
 
 [[item]]
@@ -957,7 +957,7 @@ id = "prepare-without-java"
 title = "Prepare a version without Java"
 status = "later"
 area = "servers"
-plain = """Set up Horizon, a server first, without Java on your computer: published tables are combined with your own \
+plain = """Set up ElyHorizon, a server first, without Java on your computer: published tables are combined with your own \
 copy of the game."""
 dev = """Today `horizon-prepare` runs Mojang's exporters with Java. Issue #1750 proposes publishing the computed \
 version tables once from CI and assembling the rest locally from the player's own jar and assets, provided \
@@ -983,7 +983,7 @@ id = "docker-image"
 title = "An official Docker image for servers"
 status = "later"
 area = "servers"
-plain = """An official image to run a Horizon dedicated server in Docker with one command, your own copy of the game \
+plain = """An official image to run a ElyHorizon dedicated server in Docker with one command, your own copy of the game \
 files mounted in."""
 dev = """The repository has the Dockerfile (`packaging/server/Dockerfile`: a multi-stage build on Debian \
 bookworm-slim, user `horizon`, volume `/data`, port 25565, game files mounted read-only, `HORIZON_EULA` and \
@@ -1010,20 +1010,20 @@ id = "audio-device"
 title = "Choose the audio output device"
 status = "later"
 area = "gameplay"
-plain = "Pick the speakers or headphones Horizon plays through, in Music & Sounds."
+plain = "Pick the speakers or headphones ElyHorizon plays through, in Music & Sounds."
 dev = """An output device list in Music & Sounds, falling back to the system default. #1035 started it: a player on \
 an older Windows computer had no sound at all, and a device choice is how such cases are found and fixed."""
 links = ["#1035"]
 
 [[item]]
 id = "shader-pack-examples"
-title = "Well-known shader looks, rewritten for Horizon"
+title = "Well-known shader looks, rewritten for ElyHorizon"
 status = "later"
 area = "rendering"
-plain = """Popular shader packs rewritten in Horizon's format, so good packs exist from the start. Only packs whose \
+plain = """Popular shader packs rewritten in ElyHorizon's format, so good packs exist from the start. Only packs whose \
 licence is open source and compatible with ours are rewritten, never anything else."""
 dev = """The first candidates are Photon, Chocapic13 and MakeUp Ultra Fast, each only after its licence is read and \
-recorded: a pack is rewritten only if it is open source and compatible with Horizon's licence, and the \
+recorded: a pack is rewritten only if it is open source and compatible with ElyHorizon's licence, and the \
 rewrite is written from the shader format's documentation and the look on screen, not from anyone's code. \
 Today only the Golden Hour example exists (`crates/horizon-shader-api/packs/golden_hour`)."""
 links = ["docs/shaders.md", "crates/horizon-shader-api/packs/golden_hour"]
@@ -1033,7 +1033,7 @@ id = "beta-label"
 title = "A visible beta label"
 status = "later"
 area = "launcher"
-plain = """A clear 'beta' label in the launcher and the game, so nobody is surprised that Horizon is still being built."""
+plain = """A clear 'beta' label in the launcher and the game, so nobody is surprised that ElyHorizon is still being built."""
 dev = """Show Beta in the launcher's header and about page, on the game's title screen and on the website, beside the \
 version number (docs/versioning.md)."""
 links = ["docs/versioning.md"]
@@ -1056,10 +1056,10 @@ title = "A versioned agent-control protocol"
 status = "later"
 area = "ai"
 plain = """A stable, documented way for AI agents and scripts to drive the game and the launcher, with versions and an \
-event stream so tools keep working as Horizon changes."""
+event stream so tools keep working as ElyHorizon changes."""
 dev = """`hello` answers with the API version, the release and the features; `horizon-ctl --api`; MCP serverInfo; \
 reply schemas generated into the reference; a `test.` namespace for hooks; transcript compatibility tests; \
-`subscribe` as a stream of events on one connection; Horizon option files by key and saved-server commands. \
+`subscribe` as a stream of events on one connection; ElyHorizon option files by key and saved-server commands. \
 Agent control itself (`horizon-ctl`, both MCP servers, the No AI switch) is done: docs/agent-control.md, \
 docs/api/agent-control.md."""
 links = ["docs/agent-control.md", "docs/api/agent-control.md", "docs/api/stability.md"]
@@ -1069,20 +1069,20 @@ id = "own-agents-porting"
 title = "Port mods with your own AI agent"
 status = "later"
 area = "ai"
-plain = """You can port a mod to Horizon with your own AI agent on your own computer. Horizon documents how and gives \
+plain = """You can port a mod to ElyHorizon with your own AI agent on your own computer. ElyHorizon documents how and gives \
 you the tools, but provides no hosted agents."""
 dev = """A player runs their own agent locally with `horizon-ctl` and the MCP servers (docs/agent-control.md), `cargo \
-horizon-mod`, `horizon-port-pack` and the parity harnesses as the check. Horizon writes the guide \
+horizon-mod`, `horizon-port-pack` and the parity harnesses as the check. ElyHorizon writes the guide \
 (playhorizon.dev/docs/agents, docs/modpacks.md) and runs no agents, accounts or keys for players. The No AI \
 switch turns all of it off."""
 links = ["https://playhorizon.dev/docs/agents", "docs/modpacks.md", "docs/agent-control.md"]
 
 [[item]]
 id = "x-account"
-title = "Horizon on X (coming soon)"
+title = "ElyHorizon on X (coming soon)"
 status = "later"
 area = "community"
-plain = "Coming soon: an official Horizon account on X, used to announce releases and the weekly summary."
+plain = "Coming soon: an official ElyHorizon account on X, used to announce releases and the weekly summary."
 dev = """Kira already posts the roadmap items marked `announce = true` when they ship, and the weekly summary, as \
 soon as the account's credentials exist (roadmap/README.md, 'The journal'). Waiting for the account itself."""
 links = ["roadmap/README.md"]
@@ -1106,7 +1106,7 @@ id = "signed-installers"
 title = "Signed updates everywhere, installers included"
 status = "later"
 area = "project"
-plain = """Every download Horizon makes is checked against the project's signature, including the first install with \
+plain = """Every download ElyHorizon makes is checked against the project's signature, including the first install with \
 install.sh and install.ps1."""
 dev = """Releases carry signed checksums, and the launcher and `horizon-server update` refuse anything unsigned \
 (#1011, #1014). Left: the first install through `install.sh` and `install.ps1` still trusts only the \
@@ -1119,7 +1119,7 @@ id = "cli-server-install"
 title = "A server you install with one command"
 status = "later"
 area = "servers"
-plain = """Install and run a Horizon dedicated server from a terminal with a single command, no launcher needed, for \
+plain = """Install and run a ElyHorizon dedicated server from a terminal with a single command, no launcher needed, for \
 VPSes and headless machines."""
 dev = """A player's idea (#suggestions). `horizon-server` already runs headless; left: an install script \
 (Linux/macOS shell, Windows PowerShell) that fetches the signed release, checks it, asks for or points at the \
@@ -1131,7 +1131,7 @@ id = "server-panels"
 title = "Ready-made setups for hosting panels"
 status = "later"
 area = "servers"
-plain = """Install a Horizon server from the panels hosts use, such as Pterodactyl and AMP, the usual way for each panel."""
+plain = """Install a ElyHorizon server from the panels hosts use, such as Pterodactyl and AMP, the usual way for each panel."""
 dev = """Asked in the suggestion queue for Pterodactyl eggs and AMP templates. Builds on the one-command install ('A server you install with one command') and horizon-server's server.toml (docs/hosting.md)."""
 links = ["docs/hosting.md"]
 
@@ -1142,9 +1142,9 @@ id = "benchmark-your-pc"
 title = "Benchmark your computer"
 status = "help-wanted"
 area = "performance"
-plain = """Run Horizon's built-in benchmark and share the report: every new computer makes the performance work \
+plain = """Run ElyHorizon's built-in benchmark and share the report: every new computer makes the performance work \
 more accurate. No coding needed."""
-dev = """`horizon-launcher play --arg=--benchmark --arg=standard` writes a JSON report; `horizon-launcher data \
+dev = """`elyhorizon-launcher play --arg=--benchmark --arg=standard` writes a JSON report; `elyhorizon-launcher data \
 benchmark <report>` shows what would be sent and uploads it (playhorizon.dev/docs/performance). Results from three \
 installs with the same hardware appear on the Benchmarks page. Example: #1711."""
 links = ["https://playhorizon.dev/docs/performance"]
@@ -1158,7 +1158,7 @@ title = "Server resource packs"
 status = "shipped"
 shipped_in = "v0.2.48"
 area = "servers"
-plain = """Servers can send you their resource pack: Horizon asks, downloads it and applies it, like vanilla."""
+plain = """Servers can send you their resource pack: ElyHorizon asks, downloads it and applies it, like vanilla."""
 dev = """The dedicated server offers server.properties' pack (#1562); the client's pack manager, downloads, prompt \
 and Server Resource Packs setting (#1569, #1570)."""
 links = ["#1562", "#1569", "#1570"]
@@ -1215,7 +1215,7 @@ status = "shipped"
 shipped_in = "launcher@0.2.0"
 area = "modpacks"
 plain = """Search Modrinth for mods, modpacks and resource packs from the launcher; it says before installing what \
-works in Horizon."""
+works in ElyHorizon."""
 dev = """The Mods page (#1154), Java mods checked before install (#1242), project pages, filters and galleries \
 (#1243), modpacks ported in the same step (#1246). docs/mod-browser.md."""
 links = ["#1154", "#1242", "#1243", "#1246", "docs/mod-browser.md"]
@@ -1226,7 +1226,7 @@ title = "A blocky, Minecraft-like launcher"
 status = "shipped"
 shipped_in = "launcher@0.2.0"
 area = "launcher"
-plain = """The launcher got a new blocky look in Horizon's purple, in dark and light."""
+plain = """The launcher got a new blocky look in ElyHorizon's purple, in dark and light."""
 dev = """The Blocks look (#1269), from `horizon-theme` (docs/design-system.md)."""
 links = ["#1269", "docs/design-system.md"]
 
@@ -1237,7 +1237,7 @@ status = "shipped"
 shipped_in = "v2026.10.22"
 area = "extras"
 plain = """An optional extra: torches you hold, drop or set on fire light up what is around them."""
-dev = """Held, dropped and burning light sources (#1162), in Horizon Extras, off by default."""
+dev = """Held, dropped and burning light sources (#1162), in ElyHorizon Extras, off by default."""
 links = ["#1162"]
 
 [[item]]
@@ -1246,7 +1246,7 @@ title = "Host a server from the launcher"
 status = "shipped"
 shipped_in = "launcher-v0.15.0"
 area = "servers"
-plain = """The launcher's Servers page creates, starts, backs up and updates a Horizon server with buttons, and \
+plain = """The launcher's Servers page creates, starts, backs up and updates a ElyHorizon server with buttons, and \
 invites friends."""
 dev = """The launcher's Servers page (#1026) over `horizon-server` (docs/hosting.md)."""
 links = ["#1026", "docs/hosting.md"]
@@ -1256,9 +1256,9 @@ id = "launcher-look-menus"
 title = "Game menus in the launcher's style"
 status = "later"
 area = "extras"
-plain = """An optional look for the game's own menus and options that matches the Horizon launcher. Off by default: \
+plain = """An optional look for the game's own menus and options that matches the ElyHorizon launcher. Off by default: \
 the vanilla menus stay as they are."""
-dev = """A player's idea (#suggestions). A built-in resource pack or a Horizon setting that restyles the title, \
+dev = """A player's idea (#suggestions). A built-in resource pack or a ElyHorizon setting that restyles the title, \
 pause and options screens with the launcher's design tokens (crates/horizon-theme), following \
 docs/design-system.md; off by default because it changes the vanilla look."""
 links = ["docs/design-system.md"]
@@ -1268,7 +1268,7 @@ id = "linux-packages"
 title = "A Nix flake"
 status = "later"
 area = "platforms"
-plain = """Install Horizon on NixOS through a Nix flake."""
+plain = """Install ElyHorizon on NixOS through a Nix flake."""
 dev = """A player's idea (#suggestions). The launcher's AppImage ships with each launcher release \
 (packaging/linux/appimage.sh): one file with the libraries GPUI needs, which replaces itself when it \
 updates. A flake.nix packaging the release binaries with their runtime libraries (Vulkan loader, \

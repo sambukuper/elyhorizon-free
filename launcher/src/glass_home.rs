@@ -38,7 +38,7 @@ pub(super) enum HomeMenu {
 }
 
 impl Launcher {
-    /// The head: what Home shows above its tabs. `tag`: the Horizon version it plays (empty for a
+    /// The head: what Home shows above its tabs. `tag`: the ElyHorizon version it plays (empty for a
     /// Java instance); `prepared`: whether that version's files are ready.
     pub(super) fn glass_home_head(
         &mut self,
@@ -134,7 +134,7 @@ impl Launcher {
             ))
     }
 
-    /// The edition switch over the rail, in the top bar where Horizon's mark was: Horizon's mark
+    /// The edition switch over the rail, in the top bar where ElyHorizon's mark was: ElyHorizon's mark
     /// and the grass block on a segmented control whose lit pill slides to the selected
     /// instance's edition. An instance's edition is chosen when it is made, so the other side
     /// goes to an instance of that edition ([`Self::switch_edition`]).
@@ -164,7 +164,7 @@ impl Launcher {
             .border_color(white(ui::edge::REST))
             .child(ui::pill_origin(&origin));
         for (i, (label, mark)) in [
-            ("Horizon: your Horizon instances", horizon),
+            ("Horizon: your ElyHorizon instances", horizon),
             ("Java Edition: your Java instances", grass),
         ]
         .into_iter()
@@ -216,7 +216,7 @@ impl Launcher {
     }
 
     /// An edition tab's click: the instance of that edition (`java`) played last, or, with none,
-    /// the New instance dialog on Vanilla or Horizon.
+    /// the New instance dialog on Vanilla or ElyHorizon.
     pub(super) fn switch_edition(&mut self, java: bool, cx: &mut Context<Self>) {
         let pick = edition_pick(&self.instances.list, java).cloned();
         match pick {
@@ -226,7 +226,7 @@ impl Launcher {
                 let kind = if java {
                     new_instance::NewKind::Vanilla
                 } else {
-                    new_instance::NewKind::Horizon
+                    new_instance::NewKind::ElyHorizon
                 };
                 self.pick_kind(kind, cx);
             }
@@ -923,7 +923,7 @@ impl Launcher {
     }
 
     /// The folder button and its ⋯ (`FolderGroup`), which shows under the pointer or while its
-    /// menu is open: the instance's folder, its screenshots, and (Horizon) the Minecraft folder.
+    /// menu is open: the instance's folder, its screenshots, and (ElyHorizon) the Minecraft folder.
     fn folder_group(&self, horizon: bool, cx: &mut Context<Self>) -> Option<Div> {
         let t = self.theme;
         let instance = self.selected_instance()?;
@@ -1280,7 +1280,7 @@ enum PlayItem {
 
 /// The command that plays instance `id` without the window, as its desktop shortcut runs it.
 fn launch_command(id: &str) -> String {
-    format!("horizon-launcher play --instance {id}")
+    format!("elyhorizon-launcher play --instance {id}")
 }
 
 fn play_busy_caption(label: &str, progress: Option<f32>) -> String {

@@ -134,7 +134,7 @@ fn open(
         WindowOptions {
             window_bounds: Some(WindowBounds::Windowed(bounds)),
             is_resizable: false,
-            app_id: Some("horizon-launcher".into()),
+            app_id: Some("elyhorizon-launcher".into()),
             ..Default::default()
         },
         |window, cx| {
@@ -169,7 +169,7 @@ impl Render for MoveWindow {
             .flex()
             .flex_col()
             .gap(px(12.))
-            .child(text(night::TITLE, c(n.ink)).child(tr("Moving Horizon's data").to_string()))
+            .child(text(night::TITLE, c(n.ink)).child(tr("Moving ElyHorizon's data").to_string()))
             .children(self.target.as_ref().map(|target| {
                 text(theme::MICRO, c(n.muted))
                     .font_family(theme::MONO)

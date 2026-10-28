@@ -523,7 +523,7 @@ impl Launcher {
                             self.api_notice.replace(None);
                             if let Some((crashed, api)) = switched {
                                 let line = format!(
-                                    "Horizon launcher: the {crashed} renderer crashed while starting in {}, so graphicsApi was switched from auto to {api}",
+                                    "ElyHorizon launcher: the {crashed} renderer crashed while starting in {}, so graphicsApi was switched from auto to {api}",
                                     home.display()
                                 );
                                 // Windows only, as the record and the notice are.
@@ -536,7 +536,7 @@ impl Launcher {
                                     );
                                 }
                                 self.client_error = Some(trf(
-                                    "Horizon's {crashed} renderer crashed while starting on this \
+                                    "ElyHorizon's {crashed} renderer crashed while starting on this \
                                      graphics card, so the game now uses {api}. Press Play to \
                                      start it again. Video Settings > Graphics API switches back.",
                                     &[("crashed", crashed), ("api", api)],

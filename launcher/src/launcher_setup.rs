@@ -349,7 +349,7 @@ impl Launcher {
         // (`new-instance-horizon`, `new-instance-vanilla`: on those).
         let kind = match std::env::var("HORIZON_LAUNCHER_PAGE").as_deref() {
             Ok("new-instance") => Some(new_instance::NewKind::Modded),
-            Ok("new-instance-horizon") => Some(new_instance::NewKind::Horizon),
+            Ok("new-instance-horizon") => Some(new_instance::NewKind::ElyHorizon),
             Ok("new-instance-vanilla") => Some(new_instance::NewKind::Vanilla),
             _ => None,
         };
@@ -508,7 +508,7 @@ impl Launcher {
     pub(crate) fn launcher_ready_note(&self, version: &str) -> String {
         if horizon_launcher::update_handoff::installs_on_close() {
             trf(
-                "Launcher {version} installs when you close Horizon",
+                "Launcher {version} installs when you close ElyHorizon",
                 &[("version", version)],
             )
         } else {
@@ -607,7 +607,7 @@ impl Launcher {
         self.hand_over_launcher_update(true, cx);
     }
 
-    /// Installs the Horizon version the last check found, keeping the player's choice of
+    /// Installs the ElyHorizon version the last check found, keeping the player's choice of
     /// version unless they were on the newest one.
     pub(crate) fn install_update(&mut self) {
         let Some(release) = self.updates.horizon.clone() else {

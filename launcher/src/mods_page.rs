@@ -1,9 +1,9 @@
 //! The Mods page: its tabs are the kinds (mods, modpacks, resource packs, shader packs, data
-//! packs). Search Horizon's own registry for what was made for Horizon, or Modrinth for
+//! packs). Search ElyHorizon's own registry for what was made for ElyHorizon, or Modrinth for
 //! resource packs, shader packs and data packs (a Java instance's supported files
 //! always come from Modrinth, for its version), see where each comes
-//! from and how well it runs (a Java mod's jar is checked first; a Horizon mod says whether it is
-//! signed and what it may do), install it with its checksum checked, turn Horizon mods on and
+//! from and how well it runs (a Java mod's jar is checked first; a ElyHorizon mod says whether it is
+//! signed and what it may do), install it with its checksum checked, turn ElyHorizon mods on and
 //! off, and update or remove what was installed (`horizon_launcher::browser`). Imported modpacks
 //! are listed on its Modpacks tab.
 use super::line_edit::{self, Key, LineEdit};
@@ -32,7 +32,7 @@ const CHECKING: usize = 2;
 const PAGE: usize = 20;
 const DEFAULT_SCAN_PAGES: usize = 3;
 const SOURCES: [(SourceId, &str); 2] = [
-    (SourceId::Horizon, "Horizon"),
+    (SourceId::ElyHorizon, "ElyHorizon"),
     (SourceId::Modrinth, "Modrinth"),
 ];
 
@@ -54,7 +54,7 @@ pub(super) enum Event {
     Updates(u64, HashMap<(SourceId, String), UpdateOffer>),
     /// A Java mod's check: its jar read, or why it couldn't be.
     Checked((SourceId, String), Result<Box<Check>, String>),
-    /// What a Horizon registry project says before install: signed or not, what it may do.
+    /// What an ElyHorizon registry project says before install: signed or not, what it may do.
     About(HashMap<String, Vec<String>>),
     /// Registry files taken down that the launcher turned off.
     TakenDown(Vec<String>),
@@ -174,7 +174,7 @@ pub(super) struct Mods {
     /// The registry native mods' versions the player picked on their Versions tab, by id
     /// (`horizon::chosen`), read with `installed`.
     pub(super) chosen: std::collections::BTreeMap<String, String>,
-    /// The Horizon the selected instance played when its updates were last looked for.
+    /// The ElyHorizon the selected instance played when its updates were last looked for.
     pub(super) checked_for: Option<String>,
     loaded: bool,
     /// Whether the page searched for the instance as it is (its version and loader).
@@ -222,7 +222,7 @@ pub(super) struct Mods {
     tracked_native: std::cell::RefCell<Option<(String, bool)>>,
     /// Java mods' checks, by source and project.
     pub(super) checks: HashMap<(SourceId, String), Checking>,
-    /// Horizon registry projects' trust and capabilities, by id ([`horizon::trust_and_capabilities`]).
+    /// ElyHorizon registry projects' trust and capabilities, by id ([`horizon::trust_and_capabilities`]).
     pub(super) about: HashMap<String, Vec<String>>,
     /// The project page, filters and images.
     pub(super) browse: super::mods_project::Browse,
@@ -362,7 +362,7 @@ impl Mods {
                 Some(p.kind)
             }
             InstallRequest::Palette(p)
-                if p.kind == PackKind::Mod && p.source == SourceId::Horizon =>
+                if p.kind == PackKind::Mod && p.source == SourceId::ElyHorizon =>
             {
                 Some(p.kind)
             }
@@ -376,7 +376,7 @@ impl Mods {
     }
 
     fn new_query(&self) -> Query {
-        let everything = self.everything && self.source() != SourceId::Horizon;
+        let everything = self.everything && self.source() != SourceId::ElyHorizon;
         match self.java_for(self.kind) {
             Some(target) => Query {
                 offset: 0,
@@ -500,7 +500,7 @@ impl Mods {
     pub(super) fn checking(&self, p: &Project) -> bool {
         self.java_for(p.kind).is_none()
             && p.kind == PackKind::Mod
-            && p.source != SourceId::Horizon
+            && p.source != SourceId::ElyHorizon
             && matches!(
                 self.checks.get(&(p.source, p.id.clone())),
                 None | Some(Checking::Running)
@@ -537,7 +537,7 @@ impl Mods {
             return Support::Works;
         }
         let metadata = p.support();
-        if p.kind != PackKind::Mod || p.source == SourceId::Horizon || !metadata.installable() {
+        if p.kind != PackKind::Mod || p.source == SourceId::ElyHorizon || !metadata.installable() {
             return metadata;
         }
         match self.checks.get(&(p.source, p.id.clone())) {
@@ -554,7 +554,7 @@ impl Mods {
     }
 }
 
-/// The indices of `results` to list: with Show everything off, what doesn't run in Horizon
+/// The indices of `results` to list: with Show everything off, what doesn't run in ElyHorizon
 /// stays out. A Modrinth mod's verdict comes from its jar check after the search, so the search
 /// alone can't leave these out; `results` keeps every row, as paging counts on it.
 fn shown(
@@ -857,7 +857,7 @@ impl Launcher {
                 .ok_or_else(|| trf("{source} isn't set up.", &[("source", source.label())]))
                 .and_then(|s| s.search_page(&query));
             let about: HashMap<String, Vec<String>> = match (&result, source) {
-                (Ok(page), SourceId::Horizon) => {
+                (Ok(page), SourceId::ElyHorizon) => {
                     let instance = horizon_launcher::instances::selected();
                     page.projects
                         .iter()
@@ -883,7 +883,7 @@ impl Launcher {
             .mods
             .installed
             .iter()
-            .any(|e| e.source == SourceId::Horizon)
+            .any(|e| e.source == SourceId::ElyHorizon)
         {
             return;
         }
@@ -900,7 +900,7 @@ impl Launcher {
         });
     }
 
-    /// At start: recover interrupted updates, then update every Horizon instance's registry
+    /// At start: recover interrupted updates, then update every ElyHorizon instance's registry
     /// content when enabled ([`auto_update`]), reading the selected instance's list again after.
     pub(super) fn mods_auto_update(&mut self) {
         let enabled = self.settings.auto_updates_mods();
@@ -921,7 +921,7 @@ impl Launcher {
         });
     }
 
-    /// Turns a Horizon mod the browser installed on or off, as the game's Options > Mods does;
+    /// Turns a ElyHorizon mod the browser installed on or off, as the game's Options > Mods does;
     /// in a Java instance, renames its file.
     pub(super) fn mods_switch(&mut self, e: &installed::Entry) {
         let home = self.mods.home();
@@ -977,7 +977,7 @@ impl Launcher {
         }
         let todo: Vec<Project> = found
             .into_iter()
-            .filter(|p| p.kind == PackKind::Mod && p.source != SourceId::Horizon)
+            .filter(|p| p.kind == PackKind::Mod && p.source != SourceId::ElyHorizon)
             .filter(|p| p.support().installable())
             .filter(|p| !m.checks.contains_key(&(p.source, p.id.clone())))
             .collect();
@@ -1038,7 +1038,7 @@ impl Launcher {
         std::thread::spawn(move || {
             let mut found = HashMap::new();
             for e in entries {
-                // A Horizon row whose file is missing offers Remove, not an update. (A Java
+                // A ElyHorizon row whose file is missing offers Remove, not an update. (A Java
                 // instance's jar turned off is renamed: its recorded file isn't there.)
                 if java.is_none() && installed::file_missing(&home, &e) {
                     continue;
@@ -1065,7 +1065,7 @@ impl Launcher {
     }
 
     /// What Update all updates and what its button counts: each installed pack a newer version
-    /// was found for, but not a Horizon mod whose file is gone now (its row offers Remove).
+    /// was found for, but not a ElyHorizon mod whose file is gone now (its row offers Remove).
     pub(super) fn mods_updatable(&self) -> Vec<&installed::Entry> {
         let home = self.mods.home();
         let mut todo: Vec<_> = self
@@ -1102,7 +1102,7 @@ impl Launcher {
         let java = self.mods.java.clone();
         let instance = self
             .selected_instance()
-            .map_or_else(|| tr("Horizon").to_owned(), |i| i.name.clone());
+            .map_or_else(|| tr("ElyHorizon").to_owned(), |i| i.name.clone());
         std::thread::spawn(move || {
             let count = todo.len();
             let (mut done, mut failed) = (Vec::new(), Vec::new());
@@ -1259,7 +1259,7 @@ impl Launcher {
             }
         }
         // The first native mod: the trust notice, before anything is installed.
-        let first_native = source == SourceId::Horizon
+        let first_native = source == SourceId::ElyHorizon
             && self.settings.native_mods_allowed_at.is_none()
             && horizon::is_native_mod(id);
         if first_native {
@@ -1288,7 +1288,7 @@ impl Launcher {
         let java = self.mods.java.clone();
         let instance = self
             .selected_instance()
-            .map_or_else(|| "Horizon".to_string(), |i| i.name.clone());
+            .map_or_else(|| "ElyHorizon".to_string(), |i| i.name.clone());
         let world = self.mods.selected_world().cloned();
         std::thread::spawn(move || {
             let last = std::cell::Cell::new(-1);
@@ -1342,7 +1342,7 @@ impl Launcher {
                         ));
                     }
                     modpack = p.kind == PackKind::Modpack;
-                    if modpack && p.source == SourceId::Horizon {
+                    if modpack && p.source == SourceId::ElyHorizon {
                         let pack = horizon::pack::install(&p.id, &progress)?;
                         if let Some(url) = &p.icon {
                             horizon_launcher::instances::adopt_icon(
@@ -1411,7 +1411,7 @@ impl Launcher {
                             &[("mods", &mods), ("instance", &instance)],
                         ));
                     }
-                    if p.source == SourceId::Horizon && p.kind == PackKind::Mod {
+                    if p.source == SourceId::ElyHorizon && p.kind == PackKind::Mod {
                         return Ok(trf(
                             "Installed {mods} into horizon-mods and turned it on, checksum \
                              checked (Options > Mods in the game).",
@@ -1529,7 +1529,7 @@ impl Launcher {
         let home = instance.map(|i| i.home.clone());
         let java = instance.and_then(|i| i.java.as_ref()).map(|j| j.target());
         let target_changed = self.mods.set_target(id, home, java);
-        // The instance moved to another Horizon (picked, or an update it follows): the versions
+        // The instance moved to another ElyHorizon (picked, or an update it follows): the versions
         // that fit change, so look for updates again.
         let plays = self
             .selected_instance()
@@ -1646,7 +1646,7 @@ impl Launcher {
         removed
     }
 
-    /// The palette's search (`glass_palette`): up to four of Horizon's registry mods for `text`,
+    /// The palette's search (`glass_palette`): up to four of ElyHorizon's registry mods for `text`,
     /// answered as [`Event::Palette`]. None for a Java instance, which takes Modrinth's files.
     pub(super) fn palette_mods(&mut self, text: &str, search: u64) {
         self.mods_load();
@@ -1659,7 +1659,7 @@ impl Launcher {
             ..Query::new(text, PackKind::Mod)
         };
         std::thread::spawn(move || {
-            let found = browser::source(SourceId::Horizon)
+            let found = browser::source(SourceId::ElyHorizon)
                 .ok_or_else(|| "not set up".to_string())
                 .and_then(|s| s.search(&query))
                 .unwrap_or_default();
@@ -1683,7 +1683,7 @@ impl Launcher {
         }
         let header = page_header(
             "Mods",
-            tr("Browse the Horizon Registry and find resource, shader and data packs on Modrinth."),
+            tr("Browse the ElyHorizon Registry and find resource, shader and data packs on Modrinth."),
             &t,
         );
         let this = cx.entity().downgrade();
@@ -1697,9 +1697,9 @@ impl Launcher {
                 });
             }
         });
-        // The registry lists only what was made for Horizon: no "everything", and of the filters
+        // The registry lists only what was made for ElyHorizon: no "everything", and of the filters
         // only its categories.
-        let registry = self.mods.source() == SourceId::Horizon;
+        let registry = self.mods.source() == SourceId::ElyHorizon;
         let filters = self.mods_filters(cx);
         // The registry's sort sits below the GitHub row, above the list it orders.
         let registry_sort = registry.then(|| self.mods_sort_bar(cx));
@@ -1745,7 +1745,7 @@ impl Launcher {
                 .child(section_title("Browse modpacks", "search", &t));
         }
         body = body.child(controls);
-        // Native mods from a GitHub link: Horizon instances, on the Mods tab.
+        // Native mods from a GitHub link: ElyHorizon instances, on the Mods tab.
         if self.mods.kind == PackKind::Mod && self.mods.java.is_none() {
             body = body.child(self.github_panel(cx));
         }
@@ -2033,7 +2033,7 @@ impl Launcher {
                 .mods
                 .chosen
                 .get(&e.project)
-                .filter(|_| e.source == SourceId::Horizon)
+                .filter(|_| e.source == SourceId::ElyHorizon)
             {
                 let mut recommended = button(
                     SharedString::from(format!("mods-recommended-{}", e.project)),
@@ -2048,7 +2048,7 @@ impl Launcher {
                     recommended =
                         recommended.on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                             this.mods_install(InstallRequest::Installed(
-                                SourceId::Horizon,
+                                SourceId::ElyHorizon,
                                 id.clone(),
                             ));
                             cx.notify();
@@ -2080,7 +2080,7 @@ impl Launcher {
             let on = match &self.mods.java {
                 _ if e.kind != PackKind::Mod => None,
                 Some(_) => Some(java_instance::is_on(&self.mods.home(), e)),
-                None if e.source == SourceId::Horizon => Some(
+                None if e.source == SourceId::ElyHorizon => Some(
                     horizon::mod_id(e).is_some_and(|id| java::is_enabled(&self.mods.home(), id)),
                 ),
                 None => None,
@@ -2269,7 +2269,7 @@ impl Launcher {
             } else if m.searching || !m.searched {
                 tr("Searching…")
             } else if !m.results.is_empty() {
-                tr("Nothing found that runs in Horizon. Show everything lists the rest.")
+                tr("Nothing found that runs in ElyHorizon. Show everything lists the rest.")
             } else if let Some(target) = m.java_for(m.kind) {
                 return centered(
                     &trf(
@@ -2278,12 +2278,12 @@ impl Launcher {
                     ),
                     &t,
                 );
-            } else if m.source() == SourceId::Horizon {
-                tr("Nothing in Horizon's registry matches yet.")
+            } else if m.source() == SourceId::ElyHorizon {
+                tr("Nothing in ElyHorizon's registry matches yet.")
             } else if m.everything || !m.can_show_everything() {
                 tr("Nothing found.")
             } else {
-                tr("Nothing found that runs in Horizon. Show everything lists the rest.")
+                tr("Nothing found that runs in ElyHorizon. Show everything lists the rest.")
             };
             let out = div().flex().flex_col().child(centered(line, &t));
             return self.mods_more(out, cx);
@@ -2367,7 +2367,7 @@ impl Launcher {
                 .child(div().truncate().child(p.summary.clone()))
                 .child(by.join(" · "))
                 .children(
-                    (p.source == SourceId::Horizon)
+                    (p.source == SourceId::ElyHorizon)
                         .then(|| stars(&p.id, &t))
                         .flatten(),
                 )
@@ -2379,7 +2379,7 @@ impl Launcher {
                 .children(
                     m.about
                         .get(&p.id)
-                        .filter(|_| p.source == SourceId::Horizon)
+                        .filter(|_| p.source == SourceId::ElyHorizon)
                         .map(|lines| div().text_color(t.ink_soft).child(lines.join(" · "))),
                 );
             let open = p.clone();
@@ -2446,7 +2446,7 @@ pub(super) struct AutoTarget {
     pub(super) instance: instances::Instance,
 }
 
-/// Updates the registry projects of `targets`: Horizon's own instances only, never a modpack's
+/// Updates the registry projects of `targets`: ElyHorizon's own instances only, never a modpack's
 /// profile, whose pack pins its mods. Returns what happened for the page's notice.
 /// `progress` hears the project each update is downloading.
 pub(super) fn auto_update(
@@ -2475,7 +2475,7 @@ pub(super) fn auto_update(
 fn source_for(kind: PackKind) -> SourceId {
     match kind {
         PackKind::ResourcePack | PackKind::DataPack => SourceId::Modrinth,
-        PackKind::Mod | PackKind::Modpack | PackKind::Shader => SourceId::Horizon,
+        PackKind::Mod | PackKind::Modpack | PackKind::Shader => SourceId::ElyHorizon,
     }
 }
 
@@ -2490,7 +2490,7 @@ fn switches(kind: PackKind, java: bool) -> bool {
 fn browse_source(kind: PackKind, picked: SourceId, java: Option<&Target>) -> SourceId {
     match java {
         Some(target) if target.takes(kind) => SourceId::Modrinth,
-        Some(_) => SourceId::Horizon,
+        Some(_) => SourceId::ElyHorizon,
         None if switches(kind, false) => picked,
         None => source_for(kind),
     }
@@ -2499,8 +2499,8 @@ fn browse_source(kind: PackKind, picked: SourceId, java: Option<&Target>) -> Sou
 fn can_install_in(kind: PackKind, source: SourceId, java: Option<&Target>) -> bool {
     match (java, kind) {
         (Some(_), PackKind::Shader) => false,
-        (Some(_), PackKind::Mod | PackKind::ResourcePack) => source != SourceId::Horizon,
-        (Some(_), PackKind::Modpack | PackKind::DataPack) => source == SourceId::Horizon,
+        (Some(_), PackKind::Mod | PackKind::ResourcePack) => source != SourceId::ElyHorizon,
+        (Some(_), PackKind::Modpack | PackKind::DataPack) => source == SourceId::ElyHorizon,
         (None, _) => true,
     }
 }
@@ -2668,7 +2668,7 @@ mod tests {
         cx.update(|cx| {
             let mut mods = Mods::new(cx);
             mods.set_kind(PackKind::ResourcePack);
-            let registry_mod = Box::new(project(PackKind::Mod, SourceId::Horizon));
+            let registry_mod = Box::new(project(PackKind::Mod, SourceId::ElyHorizon));
             let browse = InstallRequest::Browse(registry_mod.clone());
             let palette = InstallRequest::Palette(registry_mod);
             assert_eq!(mods.source(), SourceId::Modrinth);
@@ -2737,17 +2737,17 @@ mod tests {
             for (kind, default, switch, everything, java_source) in [
                 (
                     PackKind::Mod,
-                    SourceId::Horizon,
+                    SourceId::ElyHorizon,
                     false,
                     false,
                     SourceId::Modrinth,
                 ),
                 (
                     PackKind::Modpack,
-                    SourceId::Horizon,
+                    SourceId::ElyHorizon,
                     false,
                     false,
-                    SourceId::Horizon,
+                    SourceId::ElyHorizon,
                 ),
                 (
                     PackKind::ResourcePack,
@@ -2758,22 +2758,22 @@ mod tests {
                 ),
                 (
                     PackKind::Shader,
-                    SourceId::Horizon,
+                    SourceId::ElyHorizon,
                     true,
                     false,
-                    SourceId::Horizon,
+                    SourceId::ElyHorizon,
                 ),
                 (
                     PackKind::DataPack,
                     SourceId::Modrinth,
                     true,
                     true,
-                    SourceId::Horizon,
+                    SourceId::ElyHorizon,
                 ),
             ] {
                 assert_eq!(source_for(kind), default);
                 mods.kind = kind;
-                for picked in [SourceId::Horizon, SourceId::Modrinth] {
+                for picked in [SourceId::ElyHorizon, SourceId::Modrinth] {
                     mods.source = picked;
                     mods.java = None;
                     assert_eq!(mods.source(), if switch { picked } else { default });

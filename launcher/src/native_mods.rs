@@ -795,10 +795,10 @@ fn ask_github(repo: &str, revision: &str) -> Result<String, String> {
         .ok_or_else(|| format!("GitHub doesn't know {repo} commit {revision}."))
 }
 
-/// How [`build`] starts its error when mods pin another Horizon revision.
-pub const MISMATCH: &str = "Made for other Horizon versions: ";
+/// How [`build`] starts its error when mods pin another ElyHorizon revision.
+pub const MISMATCH: &str = "Made for other ElyHorizon versions: ";
 
-/// Each pinned mod whose Horizon revision isn't `revision`, as `id → pin`, and the build's.
+/// Each pinned mod whose ElyHorizon revision isn't `revision`, as `id → pin`, and the build's.
 fn mismatch(mods: &[Bundle], revision: &str) -> Option<String> {
     let list: Vec<String> = mods
         .iter()
@@ -823,7 +823,7 @@ fn mismatch_error(list: &str) -> String {
     format!("{MISMATCH}{list}; rebuild against this game.")
 }
 
-/// The build id (the Horizon commit) `version` (an installed release or Nightly) was built from:
+/// The build id (the ElyHorizon commit) `version` (an installed release or Nightly) was built from:
 /// a developer install's checkout, else what the release's signed copy of its SDK's index names
 /// ([`sdk_cache::build_of`]).
 pub fn revision_of(version: &str) -> Result<String, String> {
@@ -843,7 +843,7 @@ pub fn revision_of(version: &str) -> Result<String, String> {
 pub struct About {
     /// The release or Nightly it started from.
     pub base: String,
-    /// The Horizon commit it compiled.
+    /// The ElyHorizon commit it compiled.
     pub horizon: String,
     /// What it compiles: the game or the headless engine a server runs.
     pub target: Target,
@@ -861,7 +861,7 @@ fn checked_about(version: &str) -> Result<Option<About>, String> {
         return Ok(None);
     }
     about_in(&backend::version_dir(version)).map(Some).ok_or_else(|| trf(
-        "Native build {version} has a missing or invalid native-mods.json record. Rebuild it from an installed Horizon version.",
+        "Native build {version} has a missing or invalid native-mods.json record. Rebuild it from an installed ElyHorizon version.",
         &[("version", version)],
     ))
 }
@@ -907,7 +907,7 @@ pub(crate) fn newest_installed(installed: &[String]) -> Option<&String> {
 }
 
 /// The installed version a build for an instance that plays `current` starts from: `current`
-/// itself, so a rebuild stays on the Horizon it plays (a native build's own revision, [`about`]).
+/// itself, so a rebuild stays on the ElyHorizon it plays (a native build's own revision, [`about`]).
 /// With `update`, or when it plays nothing installed, the newest installed release or Nightly.
 /// An imported build is no commit to build on: its game files' version is.
 pub fn base_for(current: Option<&str>, installed: &[String], update: bool) -> Option<String> {
@@ -918,7 +918,7 @@ pub fn base_for(current: Option<&str>, installed: &[String], update: bool) -> Op
     }
 }
 
-/// The newer Horizon a build with `update` would move native build `version` to: the newest
+/// The newer ElyHorizon a build with `update` would move native build `version` to: the newest
 /// installed release or Nightly, when it is newer than the one the build started from.
 pub fn update_for(version: &str, installed: &[String]) -> Option<String> {
     newer_than(&about(version)?.base, installed)
@@ -970,7 +970,7 @@ fn bundle_files(bundle: &Bundle) -> Result<Vec<(String, PathBuf)>, String> {
     package::files(bundle)
 }
 
-/// The installed version `bundles` built on Horizon `revision` with horizon-mixins `mixins`
+/// The installed version `bundles` built on ElyHorizon `revision` with horizon-mixins `mixins`
 /// become: `native-<7 digits of the revision>-<12 hex digits>`. The two targets' keys never mix:
 /// a server build salts its hash, so it is another version than the client build of the same
 /// mods.
@@ -1060,7 +1060,7 @@ pub enum Step {
         name: String,
         profile: Profile,
     },
-    /// The mods' own crates checked against Horizon's `Cargo.lock`.
+    /// The mods' own crates checked against ElyHorizon's `Cargo.lock`.
     Crates,
     /// The mod tools (the SDK's slices) of a build are fetched: bytes done of the whole.
     Tools {
@@ -1177,7 +1177,7 @@ impl Step {
             ),
             Self::Tool => tr("Building horizon-mixins (once)").into(),
             Self::Source(revision) => trf(
-                "Downloading Horizon's source at {revision}",
+                "Downloading ElyHorizon's source at {revision}",
                 &[("revision", &revision[..7])],
             ),
             Self::Mixins => tr("Applying the mixins").into(),
@@ -1508,7 +1508,7 @@ fn mod_id_from_file(file: &str) -> Option<&str> {
 
 /// A horizon-mixins diagnostic (`{"code", "message", "file"}`) in one line, led by the mod it
 /// names (`mod_id`, its `injection_id`, or extracted from its `file` path for `E_MODULE_CONFLICT`),
-/// so a player with several mods sees which one doesn't apply to the build's Horizon: their files'
+/// so a player with several mods sees which one doesn't apply to the build's ElyHorizon: their files'
 /// paths are deep in the launcher's folder.
 fn diagnostic(text: &str) -> Option<String> {
     let start = text.find('{')?;
@@ -2011,13 +2011,13 @@ fn guard_worlds(
 }
 
 /// The pipeline both targets build with ([`build`], [`build_server`]): `folder`'s mods on the
-/// Horizon revision they pin (else `base`'s, the installed version whose game files the build
+/// ElyHorizon revision they pin (else `base`'s, the installed version whose game files the build
 /// reuses: a native build's own revision when it is one, [`base_for`]), compiled as `target`
 /// (the game, or the headless engine) and installed as its own version,
 /// `native-<revision>-<key>` (the key hashes the revision, the mods' files, the tool's commit,
 /// the profile and the target). A build already made is used again. A mod pinned to another
-/// Horizon revision is refused: the error starts with [`MISMATCH`] and names the mismatched pins.
-/// Building never changes a mod's Horizon pin to match the installed game. Isolation leaves out
+/// ElyHorizon revision is refused: the error starts with [`MISMATCH`] and names the mismatched pins.
+/// Building never changes a mod's ElyHorizon pin to match the installed game. Isolation leaves out
 /// only a mod blamed by mixin or compiler diagnostics and its required dependents; servers refuse
 /// failures without leaving anything out.
 /// Nothing of the player's outside the launcher's data is touched: no instance is edited and
@@ -2582,7 +2582,7 @@ fn select_build_profile(
     }
 }
 
-/// Builds `folder`'s mods on the Horizon revision they pin (else `base`'s, the installed version
+/// Builds `folder`'s mods on the ElyHorizon revision they pin (else `base`'s, the installed version
 /// whose game files the build reuses: a native build's own revision when it is one, [`base_for`])
 /// and points `instance` at the build, the default one included. Returns the build's version; a
 /// build already made is used again. Mods pinning different revisions cannot build together:
@@ -2958,7 +2958,7 @@ pub(crate) fn copy_base(
 /// nor any `horizon-engine` the base shipped, which would run unmodded beside its own.
 fn carried_over(name: &std::ffi::OsStr, target: Target) -> bool {
     let mut own: Vec<String> = [
-        "Horizon.app",
+        "ElyHorizon.app",
         "native-mods.json",
         "native-data",
         horizon_platform::mod_package::mod_list::NATIVE_DIR,
@@ -3207,7 +3207,7 @@ mod tests {
             };
             backend::install_as(&release, tag, &sha256, None, |_| {}).unwrap();
             server.join().unwrap();
-            // `horizon-launcher prepare` writes the resources from the player's own Minecraft.
+            // `elyhorizon-launcher prepare` writes the resources from the player's own Minecraft.
             let resources = backend::resources(tag);
             fs::create_dir_all(&resources).unwrap();
             fs::write(resources.join("horizon-resources.json"), b"{}").unwrap();
@@ -4781,7 +4781,7 @@ mod tests {
         let log = fs::read_to_string(log_path()).unwrap();
         assert!(log.contains("is not prepared yet"), "{log}");
         // The command line's log names the command that prepares it (#18659).
-        assert!(log.contains("`horizon-launcher prepare --version"), "{log}");
+        assert!(log.contains("`elyhorizon-launcher prepare --version"), "{log}");
         assert!(!log.contains("Build again"), "{log}");
         assert!(!log.contains("the last build's output"), "{log}");
         // A failure after compiler output keeps those diagnostics and the final reason.
@@ -5523,7 +5523,7 @@ mod tests {
         fs::remove_dir_all(to).unwrap();
     }
 
-    /// levzzz5154's decision (2026-10-29): a rebuild stays on the Horizon the instance plays;
+    /// levzzz5154's decision (2026-10-29): a rebuild stays on the ElyHorizon the instance plays;
     /// only an update (`--update`, `base_for`'s `update`) moves it to a newer one.
     #[test]
     fn a_rebuild_stays_on_the_instances_horizon_until_an_update() {
@@ -5560,21 +5560,21 @@ mod tests {
 
     #[test]
     fn tool_errors_read_in_one_line() {
-        let err = "{\n  \"code\": \"E_REVISION\",\n  \"message\": \"requires exact Horizon revision a\",\n  \"file\": \"m.toml\"\n}";
+        let err = "{\n  \"code\": \"E_REVISION\",\n  \"message\": \"requires exact ElyHorizon revision a\",\n  \"file\": \"m.toml\"\n}";
         assert_eq!(
             diagnostic(err).as_deref(),
-            Some("E_REVISION: requires exact Horizon revision a (m.toml)")
+            Some("E_REVISION: requires exact ElyHorizon revision a (m.toml)")
         );
     }
 
     #[test]
     fn a_tool_error_starts_with_the_mod_that_does_not_apply() {
-        // horizon-mixins e8cd0aa on Horizon 998b1d8 with fast_items 0.1.0 and appleskin 1.0.0
+        // horizon-mixins e8cd0aa on ElyHorizon 998b1d8 with fast_items 0.1.0 and appleskin 1.0.0
         // (made for ba6344a), as a player's build was on 2026-11-04.
         let err = r#"{
   "code": "E_TARGET_NOT_FOUND",
   "message": "no source function 'horizon_client::game::titles::Game<'_>::draw_titles'",
-  "file": "/home/p/.local/share/horizon-launcher/native/mixins.incoming/appleskin/horizon-mixin.toml",
+  "file": "/home/p/.local/share/elyhorizon-launcher/native/mixins.incoming/appleskin/horizon-mixin.toml",
   "mod_id": "appleskin",
   "injection_id": "hud",
   "target": "horizon_client::game::titles::Game<'_>::draw_titles"
@@ -5598,7 +5598,7 @@ mod tests {
         let err = r#"{
   "code": "E_MODULE_CONFLICT",
   "message": "conflict in module horizon_physics",
-  "file": "/home/p/.local/share/horizon-launcher/native/mixins.incoming/horizon_physics/horizon-mixin.toml"
+  "file": "/home/p/.local/share/elyhorizon-launcher/native/mixins.incoming/horizon_physics/horizon-mixin.toml"
 }"#;
         let line = diagnostic(err).unwrap();
         assert!(
@@ -5612,7 +5612,7 @@ mod tests {
         let err_win = r#"{
   "code": "E_MODULE_CONFLICT",
   "message": "conflict in module biomecompass",
-  "file": "C:\\Users\\p\\AppData\\Local\\horizon-launcher\\native\\mixins.incoming\\biomecompass\\horizon-mixin.toml"
+  "file": "C:\\Users\\p\\AppData\\Local\\elyhorizon-launcher\\native\\mixins.incoming\\biomecompass\\horizon-mixin.toml"
 }"#;
         let line_win = diagnostic(err_win).unwrap();
         assert!(
@@ -5625,7 +5625,7 @@ mod tests {
         let err_mods = r#"{
   "code": "E_MODULE_CONFLICT",
   "message": "conflict in module worldedit",
-  "file": "/home/p/.local/share/horizon-launcher/native/mods.incoming/worldedit/horizon-mod.toml"
+  "file": "/home/p/.local/share/elyhorizon-launcher/native/mods.incoming/worldedit/horizon-mod.toml"
 }"#;
         let line_mods = diagnostic(err_mods).unwrap();
         assert!(

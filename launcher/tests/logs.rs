@@ -1,10 +1,10 @@
-//! `horizon-launcher logs`: the end of the game's latest.log, and its newest crash report.
+//! `elyhorizon-launcher logs`: the end of the game's latest.log, and its newest crash report.
 use std::path::Path;
 use std::process::Command;
 
 fn logs(root: &Path, args: &[&str]) -> (bool, String, String) {
     // Every folder in scratch: startup migrates the launcher's settings before `logs` runs.
-    let out = Command::new(env!("CARGO_BIN_EXE_horizon-launcher"))
+    let out = Command::new(env!("CARGO_BIN_EXE_elyhorizon-launcher"))
         .arg("logs")
         .args(args)
         .env("HORIZON_HOME", root.join("game"))

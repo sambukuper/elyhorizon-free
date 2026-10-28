@@ -3,8 +3,8 @@
 //! `proxy` in `settings.json`) wins; without it the usual `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY`
 //! and `NO_PROXY` variables apply, so a launcher started from a shell that has them needs nothing.
 //!
-//! What goes through it: Horizon's releases and the launcher's own update, Minecraft's files and
-//! Java from Mojang, Modrinth, CurseForge, Horizon's mod registry, pictures, Microsoft sign-in,
+//! What goes through it: ElyHorizon's releases and the launcher's own update, Minecraft's files and
+//! Java from Mojang, Modrinth, CurseForge, ElyHorizon's mod registry, pictures, Microsoft sign-in,
 //! Tailscale's API, the jars a modpack import downloads, and the crates and horizon-mixins a
 //! native build's Cargo downloads ([`for_programs`]). A local address never does, and the
 //! Servers page's calls to a game server's API (`servers.rs`) build their agent without it: they
@@ -143,7 +143,7 @@ mod tests {
         assert!(refuse("socks5://").is_some());
     }
 
-    /// The reason is shown under the field and printed by `horizon-launcher settings set`.
+    /// The reason is shown under the field and printed by `elyhorizon-launcher settings set`.
     #[test]
     fn a_refused_address_keeps_its_credentials_to_itself() {
         let why = refuse("socks3://user:secret@127.0.0.1:7891").unwrap();

@@ -187,7 +187,7 @@ impl GameTools {
             // handshake revision: older versions do not know the stateless one.
             "initialize",
             json!({ "protocolVersion": horizon_mcp::LEGACY, "capabilities": {},
-                    "clientInfo": { "name": "horizon-launcher", "version": backend::VERSION } }),
+                    "clientInfo": { "name": "elyhorizon-launcher", "version": backend::VERSION } }),
         )?;
         tools.send(&json!({ "jsonrpc": "2.0", "method": "notifications/initialized" }))?;
         let listed = tools.rpc("tools/list", json!({}))?;
@@ -284,7 +284,7 @@ fn explain_unreachable(mut result: Value) -> Value {
         });
     if unreachable {
         result["content"] = json!([{ "type": "text", "text": json!({
-            "error": "The game is not running under agent control. Start it with play, then game_wait_ready, or ask the player to turn on Agent Control in the game they started (Options > Horizon Settings > AI Agent).",
+            "error": "The game is not running under agent control. Start it with play, then game_wait_ready, or ask the player to turn on Agent Control in the game they started (Options > ElyHorizon Settings > AI Agent).",
             "kind": "state",
         }).to_string() }]);
     }

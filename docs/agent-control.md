@@ -3,12 +3,12 @@
 A player's own AI agent (Claude Code, Codex, Cursor, any MCP client) or a script can do
 everything a player does with the mouse and keyboard, in the launcher and in the game. This page
 covers developers: the surfaces, the full inventory, and the rules every new command follows.
-Players read [Control Horizon with your AI agent](https://playhorizon.dev/docs/agents)
+Players read [Control ElyHorizon with your AI agent](https://playhorizon.dev/docs/agents)
 (playhorizon.dev/docs/agents).
 
 The command lists are generated, so they can't drift:
 
-- [launcher-commands.md](launcher-commands.md): every `horizon-launcher` command, its arguments
+- [launcher-commands.md](launcher-commands.md): every `elyhorizon-launcher` command, its arguments
   and its MCP tool. It comes from the CLI's clap definition (`cli_tools::markdown`), and the
   launcher test `the_launcher_reference_is_up_to_date` fails when it is stale or a tool is missing.
 - [horizon-ctl-commands.md](horizon-ctl-commands.md): every `horizon-ctl` command, its MCP tool
@@ -19,17 +19,17 @@ The command lists are generated, so they can't drift:
 
 | Surface | Where | Transport |
 | --- | --- | --- |
-| Game control socket | `horizon-client --control` / `--control-socket PATH`, or Agent Control on in Horizon Settings > AI Agent (`crates/horizon-client/src/control.rs`; commands in `src/game/runtime/control.rs`, `agent.rs`, `ui_control.rs`, `saves_control.rs` and friends) | text line in, one JSON line out; Unix socket, or localhost TCP and a token where there is none |
+| Game control socket | `horizon-client --control` / `--control-socket PATH`, or Agent Control on in ElyHorizon Settings > AI Agent (`crates/horizon-client/src/control.rs`; commands in `src/game/runtime/control.rs`, `agent.rs`, `ui_control.rs`, `saves_control.rs` and friends) | text line in, one JSON line out; Unix socket, or localhost TCP and a token where there is none |
 | `horizon-ctl` | `crates/horizon-client/src/bin/horizon-ctl/` | CLI over the socket; one table of commands (`commands.rs`) gives the help, the argument checks, the MCP tools and the reference |
 | `horizon-ctl mcp` | same | MCP over stdio, one tool per command of the table |
-| Launcher CLI | `launcher/src/cli.rs` | `horizon-launcher <command> [--json]` |
-| Launcher MCP | `launcher/src/mcp.rs`, `cli_tools.rs`, `game_tools.rs` | `horizon-launcher mcp` (stdio): every CLI command as a tool, the session tools, and the game's tools as `game_*` |
-| Connecting | `launcher/src/agents.rs`, `agents_page.rs`; `src/game/runtime/agent_settings.rs` | `horizon-launcher agent-config`; Settings > AI in the launcher; Horizon Settings > AI Agent in the game |
+| Launcher CLI | `launcher/src/cli.rs` | `elyhorizon-launcher <command> [--json]` |
+| Launcher MCP | `launcher/src/mcp.rs`, `cli_tools.rs`, `game_tools.rs` | `elyhorizon-launcher mcp` (stdio): every CLI command as a tool, the session tools, and the game's tools as `game_*` |
+| Connecting | `launcher/src/agents.rs`, `agents_page.rs`; `src/game/runtime/agent_settings.rs` | `elyhorizon-launcher agent-config`; Settings > AI in the launcher; ElyHorizon Settings > AI Agent in the game |
 | No AI | `crates/horizon-core/src/no_ai.rs` | `noAi:true` in `<game home>/horizon-extras.txt`, read by every surface |
 
 ## One MCP server for everything
 
-An agent adds one server, `horizon-launcher mcp`. It holds:
+An agent adds one server, `elyhorizon-launcher mcp`. It holds:
 
 - **The launcher's CLI, generated.** `cli_tools.rs` walks the clap definition. Each command is a
   tool named after its words (`mods search` is `mods_search`). Its arguments are the command's,
@@ -49,7 +49,7 @@ An agent adds one server, `horizon-launcher mcp`. It holds:
   While no game answers on either, `game_*` calls say to call `play` or to turn Agent Control on.
 
 The default endpoint is worked out in the launcher's own process, so `$HORIZON_CONTROL`, and on
-Linux `$XDG_RUNTIME_DIR`, must be the same for `horizon-launcher mcp` as for the game.
+Linux `$XDG_RUNTIME_DIR`, must be the same for `elyhorizon-launcher mcp` as for the game.
 
 Why one server rather than two: the game's tools stay defined once, in horizon-ctl's table. The
 agent's client needs one entry and one approval, whichever way the game was started. The tools
@@ -86,8 +86,8 @@ A client that speaks both probes with `server/discover` first on stdio, then fal
 
 ## Inventory
 
-What an agent can reach, by page and screen. CLI is `horizon-launcher` for the launcher and `horizon-ctl` for the game. MCP is
-`horizon-launcher mcp` (the game's tools as `game_*`) and `horizon-ctl mcp`. **part** means only
+What an agent can reach, by page and screen. CLI is `elyhorizon-launcher` for the launcher and `horizon-ctl` for the game. MCP is
+`elyhorizon-launcher mcp` (the game's tools as `game_*`) and `horizon-ctl mcp`. **part** means only
 through a generic command (`ui` and `click` by widget, or a raw socket line that horizon-ctl
 passes on without checking it).
 
@@ -134,8 +134,8 @@ passes on without checking it).
 | Open to LAN | Pause > Open to LAN | yes | yes | `lan open\|close\|status` |
 | Play with Friends: host, stop, status | Pause | yes | yes | `friends host\|stop\|status` |
 | Vanilla options, every page | Options | yes | yes | `options-get`, `options-set` (all of options.txt, typed) |
-| Horizon Settings: Extras, PvP & HUD, AI Agent; the graphics screen (Video Settings); Controller (Controls) | Horizon Settings, Video Settings, Controls | yes | yes | `options horizon\|graphics\|extras\|agent...`, then `ui`/`click`/`set` |
-| Agent control on or off, status, connection details | Horizon Settings > AI Agent | yes | yes | `options horizon`, the page's widgets (`ai-agent`) |
+| ElyHorizon Settings: Extras, PvP & HUD, AI Agent; the graphics screen (Video Settings); Controller (Controls) | ElyHorizon Settings, Video Settings, Controls | yes | yes | `options horizon\|graphics\|extras\|agent...`, then `ui`/`click`/`set` |
+| Agent control on or off, status, connection details | ElyHorizon Settings > AI Agent | yes | yes | `options horizon`, the page's widgets (`ai-agent`) |
 | Key binds | Controls > Key Binds | yes | yes | `options-set key_key.jump key.keyboard.j` |
 | Resource packs | Options > Resource Packs | yes | yes | `options packs`, then `ui` rows and `click`; `options-set resourcePacks` |
 | Chat and commands | Chat | yes | yes | `chat`, `command`, `messages`, `chat-log` |
@@ -167,15 +167,15 @@ its working directory, which is that folder. `horizon_core::no_ai` reads and wri
   never on;
 - `REFUSAL` is the one line every surface prints.
 
-The switch is in three places: Settings > AI in the launcher, Horizon Settings in the game
-(`Item::NoAi`), and `horizon-launcher no-ai on|off`. When it is on:
+The switch is in three places: Settings > AI in the launcher, ElyHorizon Settings in the game
+(`Item::NoAi`), and `elyhorizon-launcher no-ai on|off`. When it is on:
 
 | Surface | What happens |
 | --- | --- |
-| Game | opens no control socket, even with `--control` (it logs the refusal); Horizon Settings hides AI Agent...; turning it on in a running game closes the socket at once |
+| Game | opens no control socket, even with `--control` (it logs the refusal); ElyHorizon Settings hides AI Agent...; turning it on in a running game closes the socket at once |
 | `horizon-ctl` | every command refuses: exit status 4, `{"error": REFUSAL, "kind": "denied"}` |
 | `horizon-ctl mcp` | refuses to start (exit 4, REFUSAL on stderr); a session already running refuses each call |
-| `horizon-launcher mcp` | refuses to start; a running session answers each `tools/call` with error -32000 and REFUSAL |
+| `elyhorizon-launcher mcp` | refuses to start; a running session answers each `tools/call` with error -32000 and REFUSAL |
 | Launcher CLI | `mcp` and `agent-config` are hidden from the help and refuse |
 | Launcher window | Settings > AI shows only the No AI switch, without Connect an AI agent |
 | Companion (#1068) | uses the same switch (see horizon-parity companion-notes.md) |
@@ -194,19 +194,19 @@ turn the switch off.
     `claude mcp add --scope user horizon -- <exe> mcp`, `codex mcp add horizon -- <exe> mcp`;
   - **Test the connection** (`agents::self_test`) starts `<exe> mcp`, lists its tools and says
     how many answered.
-  - `horizon-launcher agent-config [--client ID] [--json] [--test]` prints the same thing.
-- **Game, Horizon Settings > AI Agent:**
+  - `elyhorizon-launcher agent-config [--client ID] [--json] [--test]` prints the same thing.
+- **Game, ElyHorizon Settings > AI Agent:**
   - **Agent Control** (`agentControl` in horizon-extras.txt, off by default) opens the default
     endpoint (`$HORIZON_CONTROL`, else `horizon-control.sock` in the runtime directory, or
     `horizon-control.json` in the temporary directory on Windows) in a game the player started.
-    `horizon-launcher mcp` reaches it as it is, with no second server. Turning it off closes the
+    `elyhorizon-launcher mcp` reaches it as it is, with no second server. Turning it off closes the
     endpoint and stops its listener.
   - The page shows whether a client is connected (`Server::clients`), when the last command came,
     and the socket's name.
   - **Copy Connection Details** copies the socket path, a `horizon-ctl --socket ... state` line
     and an `mcpServers` config for this game's `horizon-ctl mcp`. That config points into the
     version's folder, so it stops working once the launcher removes that version; an agent that
-    already has `horizon-launcher mcp` does not need it.
+    already has `elyhorizon-launcher mcp` does not need it.
 - **The default:** a game an agent starts (`play` in MCP, `horizon-ctl launch`, `--control`) is
   under control. A game the player starts from the window is not, until they turn Agent Control
   on. An open socket lets any program of that user drive the game, so it opens only when an agent
@@ -279,7 +279,7 @@ turn the switch off.
   `openWorldHint`, and its description says "only when the player asks". In the game these are
   `connect`, `lan`, `friends`, `chat` and `command`; in the launcher, `servers create` and
   `share-log`. `play`'s `join` argument says the same. Bug and benchmark reports stay local;
-  there is no telemetry or data collection switch ([Horizon sends nothing](telemetry.md)).
+  there is no telemetry or data collection switch ([ElyHorizon sends nothing](telemetry.md)).
 - **No secrets.** No surface returns tokens, session files, keychain entries or invite secrets
   the player didn't ask to share:
   - accounts are names and UUIDs;
@@ -451,7 +451,7 @@ of the frame ([#8750](https://github.com/horizon-rust/horizon/issues/8750)).
   - the HUD: the hearts' jiggle and blink, chat fading, titles, the action bar, the held item's
     name, the locator bar and the tab list (a title shown while frozen fades in on the next
     `/tick step`);
-  - a shader pack's clock (Iris's `frameTimeCounter`, `frameCounter` and `frameTime`, a Horizon
+  - a shader pack's clock (Iris's `frameTimeCounter`, `frameCounter` and `frameTime`, a ElyHorizon
     pack's `time`, `frame_index` and `delta_time`, with smoothed values at their targets) and the
     randoms behind custom uniforms, cave mood (`playerMood`), obfuscated text and a clock or
     compass that spins;
@@ -482,7 +482,7 @@ of the frame ([#8750](https://github.com/horizon-rust/horizon/issues/8750)).
   using an item, riding, running out of air.
 - A shader pack's own buffers, kept from frame to frame, take `horizon-ctl screenshot-sequence
   FRAMES STEP_MS PATH`: the pack starts over (its buffers, images, shadow maps, smoothed values and
-  custom uniforms, or a Horizon pack's kept resources and eased values) and draws FRAMES frames on a set
+  custom uniforms, or a ElyHorizon pack's kept resources and eased values) and draws FRAMES frames on a set
   clock, frame n at n frames and (n - 1) × STEP_MS milliseconds (0 since the frame before on frame
   1, STEP_MS after; a decimal, `16.666667` for 60 fps). The last is written as `screenshot PATH`
   writes it (with its `-hdr.png` under HDR output), and the reply, once it is, names the pack and
@@ -514,14 +514,14 @@ of the frame ([#8750](https://github.com/horizon-rust/horizon/issues/8750)).
   - `setting`: Agent Control on opens the endpoint, the AI Agent page, Copy, and off closes it;
   - `repro`: origins in `state`/`input-log`, record-start/stop, the bundle's entries, and a
     replay ending near the recorded state.
-- **`tools/launcher_mcp_e2e.py`** drives `horizon-launcher mcp`: the generated tools, `play` and
+- **`tools/launcher_mcp_e2e.py`** drives `elyhorizon-launcher mcp`: the generated tools, `play` and
   the `game_*` tools, `confirm`, `agent-config` and `--test`, and No AI.
 
 ## Later
 
 These are tracked in FEATURES.md (LATER):
 
-- Horizon's own option files by key (`horizon-graphics.txt`, controller, extras) next to
+- ElyHorizon's own option files by key (`horizon-graphics.txt`, controller, extras) next to
   `options-get` and `options-set`.
 - Adding and removing saved servers by command.
 - `subscribe`: events as a stream on one connection.

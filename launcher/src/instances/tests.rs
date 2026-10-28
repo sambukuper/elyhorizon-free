@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 
 fn scratch(name: &str) -> PathBuf {
     let root = std::env::temp_dir().join(format!(
-        "horizon-launcher-instances-{name}-{}",
+        "elyhorizon-launcher-instances-{name}-{}",
         std::process::id()
     ));
     let _ = fs::remove_dir_all(&root);
@@ -136,7 +136,7 @@ fn existing_worlds_stay_where_they_are_and_every_folder_becomes_an_instance() {
     let all = list_in(&home, &data);
     let ids: Vec<&str> = all.iter().map(|i| i.id.as_str()).collect();
     assert_eq!(ids, [DEFAULT, "pack:cozy", "port:small-pack"]);
-    assert_eq!(all[0].name, "Horizon");
+    assert_eq!(all[0].name, "ElyHorizon");
     assert_eq!(all[0].home, home);
     assert_eq!(all[1].home, home.join("horizon-packs/cozy/home"));
     assert_eq!(all[2].name, "Small Pack");
@@ -378,7 +378,7 @@ fn use_version_pins_only_the_selected_horizon_instance_and_newest_clears_it() {
     assert_eq!(selected().resolve_version(None).unwrap(), NOV_22);
     assert!(backend::remove_version(NOV_22)
         .unwrap_err()
-        .contains("Horizon"));
+        .contains("ElyHorizon"));
     assert!(backend::version_dir(NOV_22)
         .join(backend::COMPLETE)
         .is_file());
@@ -405,7 +405,7 @@ fn use_version_pins_only_the_selected_horizon_instance_and_newest_clears_it() {
     use_version(NOV_21).unwrap();
     assert_eq!(selected().version, None);
 
-    // The window still shows Horizon while another launcher selected the Java instance.
+    // The window still shows ElyHorizon while another launcher selected the Java instance.
     use_version_for(DEFAULT, NOV_21).unwrap();
     assert_eq!(find(DEFAULT).unwrap().version.as_deref(), Some(NOV_21));
     assert_eq!(selected().id, "selected");
@@ -736,7 +736,7 @@ fn installation_edit_refuses_a_deleted_build_unless_a_download_is_ready() {
     put(&backend::version_dir(NOV_22).join(backend::COMPLETE), "");
     let instance = create_java("Switching", "26.3").unwrap();
     let save = |meta: &mut Meta| {
-        Plays::Horizon.apply_to(meta);
+        Plays::ElyHorizon.apply_to(meta);
         meta.version = Some(NOV_21.into());
     };
     assert!(backend::installed().contains(&NOV_21.into()));
@@ -790,7 +790,7 @@ fn play_time_reads_as_minutes_then_hours() {
 
 /// A Java instance: an empty folder of its own (the real game keeps its own options), its
 /// version in instances.json, kept by a copy, and refused by Play until the launcher starts
-/// the real game; Horizon instances' entries stay as they were.
+/// the real game; ElyHorizon instances' entries stay as they were.
 #[test]
 fn a_java_instance_plays_one_minecraft_version_in_its_own_folder() {
     let root = scratch("java");
@@ -802,9 +802,9 @@ fn a_java_instance_plays_one_minecraft_version_in_its_own_folder() {
     assert_eq!(java.java.as_ref().unwrap().minecraft, "1.21.4");
     let copy = create_in(&home, &data, "Second", Some(&java), None).unwrap();
     assert_eq!(copy.java, java.java);
-    let horizon = create_in(&home, &data, "Horizon two", None, None).unwrap();
+    let horizon = create_in(&home, &data, "ElyHorizon two", None, None).unwrap();
     assert_eq!(horizon.java, None);
-    // Home offers Horizon's updates to a Horizon instance only, never to a Java one (#18394).
+    // Home offers ElyHorizon's updates to a ElyHorizon instance only, never to a Java one (#18394).
     assert!(horizon.follows_horizon());
     assert!(!java.follows_horizon());
     let store = fs::read_to_string(data.join(FILE)).unwrap();
@@ -923,9 +923,9 @@ fn a_picture_is_kept_small_and_goes_to_the_trash() {
     fs::remove_dir_all(&root).unwrap();
 }
 
-/// Edit switches what an instance plays (Horizon, Vanilla, a loader, another Minecraft version):
+/// Edit switches what an instance plays (ElyHorizon, Vanilla, a loader, another Minecraft version):
 /// its folder, with its worlds, mods and options, stays byte for byte as it was, a Java
-/// instance's settings come back after a turn as Horizon, and what can't keep working is named
+/// instance's settings come back after a turn as ElyHorizon, and what can't keep working is named
 /// first. The game's home plays what it was made with.
 #[test]
 fn switching_what_an_instance_plays_keeps_its_worlds_mods_and_settings() {
@@ -971,14 +971,14 @@ fn switching_what_an_instance_plays_keeps_its_worlds_mods_and_settings() {
         }),
     };
 
-    // Horizon to Fabric: both kinds of Horizon mod stop loading; its world changes version.
+    // ElyHorizon to Fabric: both kinds of ElyHorizon mod stop loading; its world changes version.
     let now = find_in(&list_in(&home, &data), &made.id).unwrap();
     assert_eq!(
         unkept(&now, &fabric("1.21.1"), "26.3"),
         [
             Unkept::Mods {
                 count: 2,
-                made_for: "Horizon".into()
+                made_for: "ElyHorizon".into()
             },
             Unkept::Worlds {
                 count: 1,
@@ -1017,8 +1017,8 @@ fn switching_what_an_instance_plays_keeps_its_worlds_mods_and_settings() {
         }
     );
 
-    // A turn as Horizon, then Vanilla: the Java settings come back, nothing on disk moved.
-    switch::switch_in(&home, &data, &made.id, Plays::Horizon).unwrap();
+    // A turn as ElyHorizon, then Vanilla: the Java settings come back, nothing on disk moved.
+    switch::switch_in(&home, &data, &made.id, Plays::ElyHorizon).unwrap();
     let horizon = find_in(&list_in(&home, &data), &made.id).unwrap();
     assert_eq!(horizon.java, None);
     let vanilla = Plays::Java {
@@ -1045,7 +1045,7 @@ fn switching_what_an_instance_plays_keeps_its_worlds_mods_and_settings() {
 
     // The game's home can't switch, and is left as it was.
     let home_files = files(&home.join("saves"));
-    let refused = switch::switch_in(&home, &data, DEFAULT, Plays::Horizon).unwrap_err();
+    let refused = switch::switch_in(&home, &data, DEFAULT, Plays::ElyHorizon).unwrap_err();
     assert!(refused.contains("plays what it was made with"), "{refused}");
     assert_eq!(files(&home.join("saves")), home_files);
     fs::remove_dir_all(&root).unwrap();

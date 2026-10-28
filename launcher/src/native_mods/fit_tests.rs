@@ -282,7 +282,7 @@ fn every_message_names_the_mod_the_builds_and_the_worlds() {
         ],
     };
     let build = "nightly-2026-11-13 (afe471c)";
-    let expected = "Greeter doesn't fit this game.\nIt was made for another Horizon version and this instance runs \
+    let expected = "Greeter doesn't fit this game.\nIt was made for another ElyHorizon version and this instance runs \
          nightly-2026-11-13 (afe471c). Since then the game changed 2 things that Greeter uses: the hook \
          player_logged_in (changed); the method ServerHost::give_item (removed).\nThe game will be \
          built without Greeter, which stays installed. Ask its author for an update made for this game.";
@@ -294,7 +294,7 @@ fn every_message_names_the_mod_the_builds_and_the_worlds() {
     };
     assert_eq!(
         line("Greeter", &fits, build),
-        "Made for another Horizon version. Fits this game too."
+        "Made for another ElyHorizon version. Fits this game too."
     );
     assert!(fits.usable() && Verdict::MadeFor.usable() && !misfit(Age::Unknown).usable());
     assert_eq!(
@@ -315,7 +315,7 @@ fn mods_made_for_a_newer_build_tell_the_player_to_update_the_instance() {
     let build = "the Nov 13 update";
     let made_for = OTHER_BUILD.to_owned();
     let age = Age::Newer;
-    let directions = "Update this instance to another Horizon version to use it: instance settings, Installation, Game version.";
+    let directions = "Update this instance to another ElyHorizon version to use it: instance settings, Installation, Game version.";
     let misfit = Misfit {
         id: "hook:player_logged_in".into(),
         change: Change::Changed,
@@ -457,7 +457,7 @@ fn a_world_stop_keeps_the_instance_update_directions_without_forecasting_the_bui
     };
     assert_eq!(
         pending_actions,
-        "The build is stopped until you choose under Native mod build; Greeter stays on until then. Update this instance to another Horizon version to use it: instance settings, Installation, Game version."
+        "The build is stopped until you choose under Native mod build; Greeter stays on until then. Update this instance to another ElyHorizon version to use it: instance settings, Installation, Game version."
     );
 }
 

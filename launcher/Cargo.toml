@@ -1,11 +1,21 @@
 [package]
-name = "horizon-launcher"
-version = "0.2.0"
+name = "elyhorizon-launcher"
+version = "0.3.0"
 edition = "2021"
 license = "LGPL-3.0-or-later"
-description = "Downloads, prepares and starts Horizon builds"
+description = "Downloads, prepares and starts ElyHorizon builds"
 
 [workspace]
+
+# The library keeps the modules' own name, so every `horizon_launcher::…` path stays as it is.
+[lib]
+name = "horizon_launcher"
+path = "src/lib.rs"
+
+# The window, the command line and the MCP server.
+[[bin]]
+name = "elyhorizon-launcher"
+path = "src/main.rs"
 
 [dependencies]
 horizon-addresses = { path = "../crates/horizon-addresses" }
@@ -49,13 +59,13 @@ clap_complete = "4"
 horizon-server-launch = { path = "../crates/horizon-server-launch" }
 horizon-theme = { path = "../crates/horizon-theme" }
 # The sunset scene, painted skies, rain and frosted glass (`scenery/`).
-horizon-launcher-scenery = { path = "scenery" }
+elyhorizon-launcher-scenery = { path = "scenery" }
 # The engine, through the platform's public API (docs/layers.md): the pinned version, No AI, the preparer,
 # level.dat and servers.dat (the worlds and server lists of instances), and the official server's SRV record.
 horizon-platform = { path = "../crates/horizon-platform", features = ["prepare", "protocol", "world", "mod-build", "mod-index", "mod-prebuilt", "mod-runtime-process"] }
 horizon-cosmetics = { path = "../crates/horizon-cosmetics" }
 glam = "0.30"
-# `horizon-launcher mcp`: the Model Context Protocol, shared with horizon-ctl and horizon-server.
+# `elyhorizon-launcher mcp`: the Model Context Protocol, shared with horizon-ctl and horizon-server.
 horizon-mcp = { path = "../crates/horizon-mcp" }
 # Join a friend: invite codes (the game does the joining).
 horizon-friends = { path = "../crates/horizon-friends" }
@@ -134,5 +144,5 @@ strip = true
 
 # The scenery's pixel loops (blurring a sky, baking the frosted plates) are optimised in debug
 # builds too: unoptimised, one Blur step took 0.7-1 s and one Glass step 70 ms.
-[profile.dev.package.horizon-launcher-scenery]
+[profile.dev.package.elyhorizon-launcher-scenery]
 opt-level = 3

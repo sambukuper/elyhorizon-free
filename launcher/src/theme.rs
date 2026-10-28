@@ -1,6 +1,6 @@
-//! The launcher's view of Horizon's design tokens (`crates/horizon-theme`, described in
+//! The launcher's view of ElyHorizon's design tokens (`crates/horizon-theme`, described in
 //! `docs/design-system.md`): the night look (`horizon_theme::night`, a night sky or a dawn with
-//! Horizon's violet) in Bricolage Grotesque, with Geist Mono for paths and codes (all bundled, SIL
+//! ElyHorizon's violet) in Bricolage Grotesque, with Geist Mono for paths and codes (all bundled, SIL
 //! Open Font License). Screens not rebuilt yet draw the Blocks parts in the night's colours.
 use gpui::{rgb, Hsla, WindowAppearance};
 use horizon_launcher::backend::{Appearance, Settings};
@@ -145,7 +145,7 @@ pub fn pinned_dark(choice: Appearance) -> Option<bool> {
 }
 
 /// The look Settings ask for: the accent and launcher theme, at the player's Glass and Blur. A
-/// theme is one look: Horizon's own is the night (an old light appearance became Taiga when the
+/// theme is one look: ElyHorizon's own is the night (an old light appearance became Taiga when the
 /// settings were read).
 pub fn from_settings(settings: &Settings, system: WindowAppearance) -> Theme {
     let mut theme = Theme::for_appearance(Appearance::Dark, settings.accent, system);
@@ -175,7 +175,7 @@ impl Theme {
         let night = *night;
         let accent = self.accent_choice;
         if picked.look != themes::Look::Solid {
-            // The same glass pages as Horizon's own: only the skies, the plates and the accent
+            // The same glass pages as ElyHorizon's own: only the skies, the plates and the accent
             // change, so a theme never changes how a page is laid out or works.
             let mut themed = Self::from(accent.apply(night.blocks()), night, accent).glass(accent);
             if themed.dark && picked.look == themes::Look::Oled {
@@ -335,7 +335,7 @@ mod tests {
     use horizon_launcher::themes::Accent;
 
     /// Nord asks for the solid, square Blocks look: no glass, and its own polar-night palette
-    /// with the frost accent rather than Horizon's violet glass colours.
+    /// with the frost accent rather than ElyHorizon's violet glass colours.
     #[test]
     fn a_palette_theme_is_solid_and_square() {
         let settings = Settings {
@@ -352,7 +352,7 @@ mod tests {
         assert_eq!(theme.accent_choice.rgb(), 0x88c0d0);
     }
 
-    /// Every theme keeps Horizon's glass pages (so no page changes how it works) in its one
+    /// Every theme keeps ElyHorizon's glass pages (so no page changes how it works) in its one
     /// look: Hypr's plates frost its black night with an edge, the painted ones their own sky,
     /// Taiga a snowy blue hour.
     #[test]
@@ -419,7 +419,7 @@ mod tests {
         );
     }
 
-    /// The light look keeps Horizon's violet as it is and darkens only accents too pale for white.
+    /// The light look keeps ElyHorizon's violet as it is and darkens only accents too pale for white.
     #[test]
     fn the_light_accent_reads_on_white() {
         assert_eq!(super::readable_on_white(0x6b4bff), 0x6b4bff);

@@ -32,7 +32,7 @@ impl SheetTab {
     ];
 
     /// The sections `instance` has something to set in: the Launch section is for a Java instance
-    /// (Horizon's own edition runs without Java).
+    /// (ElyHorizon's own edition runs without Java).
     fn shown(instance: &Instance) -> impl Iterator<Item = SheetTab> + '_ {
         SheetTab::ALL
             .into_iter()
@@ -114,7 +114,7 @@ struct Draft {
     icon: Option<Icon>,
     /// A picture chosen, or the saved one removed.
     picture: bool,
-    /// Horizon's version and builds, for an instance that plays Horizon.
+    /// ElyHorizon's version and builds, for an instance that plays ElyHorizon.
     horizon: Option<(Option<String>, Channel)>,
     plays: Plays,
     /// A Java instance's arguments and window size.
@@ -205,7 +205,7 @@ impl Launcher {
                 Some(None) => saved.home.join(instances::PICTURE).is_file(),
                 None => false,
             },
-            horizon: (d.java.kind == NewKind::Horizon).then(|| (d.pin.clone(), d.channel)),
+            horizon: (d.java.kind == NewKind::ElyHorizon).then(|| (d.pin.clone(), d.channel)),
             plays: self.draft_plays(saved).unwrap_or_else(|| Plays::of(saved)),
             java: (
                 self.servers.value(Field::JavaArgs).trim().to_string(),
@@ -262,7 +262,7 @@ impl Launcher {
             cx.notify();
         });
         let what = match kind {
-            NewKind::Horizon => tr("Horizon"),
+            NewKind::ElyHorizon => tr("ElyHorizon"),
             NewKind::Vanilla => tr("Vanilla"),
             NewKind::Modded => tr("Modded"),
         };
@@ -432,7 +432,7 @@ impl Launcher {
             }
             SheetTab::Installation => {
                 pane = pane.children(self.switch_notice(&editing));
-                if kind == NewKind::Horizon {
+                if kind == NewKind::ElyHorizon {
                     pane = pane.child(self.horizon_versions(cx));
                 } else {
                     self.load_versions(cx);
@@ -866,7 +866,7 @@ impl Launcher {
         )
     }
 
-    /// General's danger zone: delete the instance (to the Trash), asked once more. Horizon's own
+    /// General's danger zone: delete the instance (to the Trash), asked once more. ElyHorizon's own
     /// instance, the game's home, has none.
     fn sheet_danger(&mut self, editing: &Instance, cx: &mut Context<Self>) -> Option<Div> {
         let delete = self.delete_button(editing, cx)?;
@@ -1000,7 +1000,7 @@ mod tests {
             icon: None,
             picture: false,
             horizon: Some((None, Channel::Stable)),
-            plays: Plays::Horizon,
+            plays: Plays::ElyHorizon,
             java: (String::new(), (String::new(), String::new())),
             hooks: None,
             switches: None,
