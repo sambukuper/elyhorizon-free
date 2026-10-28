@@ -482,10 +482,11 @@ pub(crate) fn segments<T: Copy + PartialEq + 'static>(
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum PlayPress {
     Play,
-    /// Not prepared, for an account that owns the game: prepare it (from the player's install,
-    /// else downloaded from Mojang for that account), then play, as the official launcher does.
+    /// Not prepared: prepare it from the player's own install (an owner can also have it
+    /// downloaded from Mojang), then play, as the official launcher does. No account is needed
+    /// to prepare from an install, so this is every player's next step, owner or not.
     PrepareThenPlay,
-    /// Not prepared and no owner (signing in comes first), or busy preparing or playing.
+    /// Busy preparing or playing: nothing to press.
     Nothing,
 }
 
@@ -540,18 +541,15 @@ pub(crate) fn play_press(prepared: bool, owner: Option<bool>, busy: bool) -> Pla
     match (prepared, owner) {
         _ if busy => PlayPress::Nothing,
         (true, _) => PlayPress::Play,
-        (false, Some(true)) => PlayPress::PrepareThenPlay,
-        (false, _) => PlayPress::Nothing,
+        (false, _) => PlayPress::PrepareThenPlay,
     }
 }
 
 /// What Play's button says for `press`, so its label is what a click does: "Prepare & play"
-/// when it prepares first, "Sign in to play" when no account here owns the game (it does
-/// nothing then), "Play" otherwise (dimmed while the keychain is still being read).
+/// when it prepares first, "Play" otherwise (dimmed while the keychain is still being read).
 pub(crate) fn play_label(press: PlayPress, owner: Option<bool>) -> &'static str {
     match (press, owner) {
         (PlayPress::PrepareThenPlay, _) => "Prepare & play",
-        (PlayPress::Nothing, Some(false)) => "Sign in to play",
         _ => "Play",
     }
 }

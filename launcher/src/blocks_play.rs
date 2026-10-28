@@ -118,8 +118,8 @@ impl Launcher {
         let left = self.download_left();
         let steps = self.preparing.then(|| self.steps(&version, left));
 
-        // Not prepared: an owner can have ElyHorizon download Minecraft from Mojang; without an
-        // owner there is nothing to play, so signing in comes first.
+        // Not prepared: anyone can prepare it from their own Minecraft install, and an account
+        // that owns the game adds ElyHorizon's own download of it from Mojang.
         let first = (!prepared && !self.preparing)
             .then_some(self.owner)
             .flatten();
@@ -195,12 +195,23 @@ impl Launcher {
                         cx.notify();
                     })),
                 ),
-            Some(false) => div().child(microsoft::sign_in_button("prepare-sign-in", &t).on_click(
-                cx.listener(|this, _: &ClickEvent, _, cx| {
-                    this.sign_in_to_play();
-                    cx.notify();
-                }),
-            )),
+            Some(false) => div()
+                .flex()
+                .gap(px(8.))
+                .child(
+                    button("prepare", "Prepare", Kind::Secondary, &t).on_click(cx.listener(
+                        |this, _: &ClickEvent, _, cx| {
+                            this.prepare(backend::MinecraftFrom::Install);
+                            cx.notify();
+                        },
+                    )),
+                )
+                .child(microsoft::sign_in_button("prepare-sign-in", &t).on_click(
+                    cx.listener(|this, _: &ClickEvent, _, cx| {
+                        this.sign_in_to_play();
+                        cx.notify();
+                    }),
+                )),
             None => div().child(prepare),
         };
         let owner = self.owner == Some(true);
