@@ -1834,6 +1834,7 @@ dependencies = [
  "horizon-core",
  "horizon-cosmetics",
  "horizon-dualsense",
+ "horizon-e4mc",
  "horizon-engine-slots",
  "horizon-friends",
  "horizon-game-discovery",
@@ -2120,6 +2121,21 @@ name = "horizon-engine-slots"
 version = "0.1.0"
 dependencies = [
  "horizon-mod-vocab",
+]
+
+[[package]]
+name = "horizon-e4mc"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "log",
+ "quinn",
+ "rustls",
+ "serde",
+ "serde_json",
+ "tokio",
+ "ureq",
+ "webpki-roots 0.26.11",
 ]
 
 [[package]]

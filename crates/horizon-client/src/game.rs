@@ -1766,6 +1766,10 @@ struct Game<'a> {
     /// The open world is shared behind an invite code (game/network/friends.rs).
     #[cfg(feature = "friends")]
     friends: Option<friends::Sharing>,
+    /// The open world is published through e4mc's public relay
+    /// (game/network/friends.rs, the e4mc port over horizon-e4mc).
+    #[cfg(feature = "friends")]
+    e4mc: Option<friends::E4mcSharing>,
     /// The Social Interactions screen and the players whose chat is hidden (game/network/social.rs).
     social: social::Social,
     world_options: Option<lan_screen::WorldOptions>,
@@ -4671,6 +4675,8 @@ impl Game<'_> {
             log.extend(held);
         }
         span("tick_friends", || self.tick_friends());
+        #[cfg(feature = "friends")]
+        self.tick_e4mc();
         if window {
             horizon_client::spans::time("tick_hand", || self.tick_hand());
         }
@@ -11365,6 +11371,7 @@ impl<'a> Game<'a> {
             game_tests: game_tests::GameTests::default(),
             #[cfg(feature = "friends")]
             friends: None,
+            e4mc: None,
             social: Default::default(),
             debug_keys: Default::default(),
             debug_charts: Default::default(),

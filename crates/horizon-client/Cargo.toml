@@ -55,6 +55,9 @@ horizon-shaders = { path = "../horizon-shaders" }
 horizon-shader-api = { path = "../horizon-shader-api" }
 # Play with Friends: invite codes and their tunnel; the `friends` feature.
 horizon-friends = { path = "../horizon-friends", optional = true }
+# e4mc publishing: the world public on e4mc's relay (docs/e4mc.md); pure
+# Rust, always linked, idle until the player publishes.
+horizon-e4mc = { path = "../horizon-e4mc" }
 # The narrator (GameNarrator): text-to-speech of chat, system messages and screens.
 horizon-narrator = { path = "../horizon-narrator" }
 # Horizon mods: sandboxed WebAssembly components, off unless installed and turned on (docs/modding/src/how-to/content-mods.md).

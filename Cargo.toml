@@ -56,6 +56,7 @@ members = [
     "crates/horizon-perf-share",
     "crates/horizon-friends",
     "crates/horizon-relay",
+    "crates/horizon-e4mc",
     "crates/horizon-mod-package",
     "crates/horizon-mod-wasm",
     "crates/horizon-mod-api-gen",
