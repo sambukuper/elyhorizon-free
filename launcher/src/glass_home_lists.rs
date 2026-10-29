@@ -403,7 +403,7 @@ impl Launcher {
         let join = if signed_out && !offline {
             join.tooltip(ui::tip(tr("Sign in to join")))
                 .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
-                    this.sign_in_to_play();
+                    this.sign_in_to_play(account::AccountProvider::Microsoft);
                     cx.notify();
                 }))
         } else if self.can_join_selected() && !offline {

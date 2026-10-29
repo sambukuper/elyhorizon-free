@@ -713,7 +713,7 @@ impl Launcher {
                     (None, PlayPress::Nothing) if owner == Some(false) => {
                         main.on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
                             this.picker.open = false;
-                            this.sign_in_to_play();
+                            this.sign_in_to_play(account::AccountProvider::Microsoft);
                             cx.notify();
                         }))
                     }

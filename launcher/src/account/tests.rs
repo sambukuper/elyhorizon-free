@@ -6,6 +6,7 @@ use std::net::TcpListener;
 use std::sync::Arc;
 
 const UUID: &str = "069a79f444e94726a5befca90e38aaf5";
+const SCOPE: &str = "XboxLive.signin offline_access";
 
 /// What the mock answers and what it was asked.
 #[derive(Default)]
@@ -204,6 +205,9 @@ fn serve(mock: Arc<Mutex<Mock>>) -> Endpoints {
         xbox_user: format!("{base}/xbl"),
         xsts: format!("{base}/xsts"),
         minecraft: format!("{base}/mc"),
+        ely_device_code: format!("{base}/ely/devicecode"),
+        ely_token: format!("{base}/ely/token"),
+        ely_profile: format!("{base}/ely/profile"),
     }
 }
 
@@ -238,6 +242,7 @@ fn the_whole_chain() {
                 "slim".into()
             )),
             cape: Some("http://textures.minecraft.net/texture/cape2".into()),
+            provider: AccountProvider::Microsoft,
         }
     );
     assert_eq!(secrets.minecraft_token, "mc-token");
@@ -316,6 +321,7 @@ fn notch() -> Account {
         name: "Notch".into(),
         skin: None,
         cape: None,
+        provider: AccountProvider::Microsoft,
     }
 }
 
@@ -327,6 +333,7 @@ fn secrets(token: &str, owns: bool) -> Secrets {
         minecraft_token: token.into(),
         minecraft_expires_at: now() + 7200,
         xuid: None,
+        provider: AccountProvider::Microsoft,
         owns,
     }
 }
@@ -338,6 +345,9 @@ fn offline() -> Endpoints {
         xbox_user: "http://127.0.0.1:9/xbl".into(),
         xsts: "http://127.0.0.1:9/xsts".into(),
         minecraft: "http://127.0.0.1:9/mc".into(),
+        ely_device_code: "http://127.0.0.1:9/ely/devicecode".into(),
+        ely_token: "http://127.0.0.1:9/ely/token".into(),
+        ely_profile: "http://127.0.0.1:9/ely/profile".into(),
     }
 }
 
@@ -413,6 +423,7 @@ fn splitscreen_gets_the_other_accounts_that_still_hold() {
         name: name.into(),
         skin: None,
         cape: None,
+        provider: AccountProvider::Microsoft,
     };
     let expired = Secrets {
         minecraft_expires_at: 0,
@@ -493,6 +504,7 @@ fn splitscreen_never_hands_over_an_account_sent_back_to_sign_in() {
         name: "Eve".into(),
         skin: None,
         cape: None,
+        provider: AccountProvider::Microsoft,
     };
     accounts.add(&store, eve, &refused).unwrap();
     accounts.selected = Some(UUID.into());
@@ -625,11 +637,11 @@ fn a_no_from_the_services_leaves_no_owner() {
     );
     assert_eq!(
         NoOwner::default().to_string(),
-        "Online play needs a Microsoft account that owns Minecraft: Java Edition."
+        "Online play needs an account that owns Minecraft: Java Edition."
     );
     assert_eq!(
         NoOwner::default().in_window(),
-        "Online play needs a Microsoft account that owns Minecraft: Java Edition. Open Settings and sign in under Account."
+        "Online play needs an account that owns Minecraft: Java Edition. Open Settings and sign in under Account."
     );
 }
 
@@ -671,6 +683,7 @@ fn any_owner_opens_the_gate_and_the_one_who_plays_brings_the_session() {
         name: "Alex".into(),
         skin: None,
         cape: None,
+        provider: AccountProvider::Microsoft,
     });
     accounts.selected = Some("other".into());
     let pass = launch(&ep, Some("test-client"), &store, &mut accounts).unwrap();
@@ -709,6 +722,7 @@ fn the_game_plays_only_as_an_account_that_owns_it() {
         name: "Alex".into(),
         skin: None,
         cape: None,
+        provider: AccountProvider::Microsoft,
     });
     accounts.play_as("other").unwrap();
     let refused = launch_for_game(&ep, Some("test-client"), &store, &mut accounts).unwrap_err();
@@ -812,6 +826,7 @@ fn accounts_keep_secrets_in_the_store_only() {
         name: "Notch".into(),
         skin: None,
         cape: None,
+        provider: AccountProvider::Microsoft,
     };
     let secrets = Secrets {
         refresh_token: "r".into(),
@@ -819,6 +834,7 @@ fn accounts_keep_secrets_in_the_store_only() {
         minecraft_token: "mc-secret".into(),
         minecraft_expires_at: 1,
         xuid: None,
+        provider: AccountProvider::Microsoft,
         owns: true,
     };
     accounts.add(&store, account.clone(), &secrets).unwrap();
@@ -1048,6 +1064,7 @@ fn has_owner_asks_the_selected_account_first() {
                 name: "Other".into(),
                 skin: None,
                 cape: None,
+                provider: AccountProvider::Microsoft,
             },
             &secrets("x-token", false),
         )
@@ -1117,6 +1134,7 @@ fn session_files_are_private_and_complete() {
         name: "Notch".into(),
         skin: None,
         cape: None,
+        provider: AccountProvider::Microsoft,
     };
     let secrets = Secrets {
         refresh_token: "r".into(),
@@ -1124,6 +1142,7 @@ fn session_files_are_private_and_complete() {
         minecraft_token: "mc-token".into(),
         minecraft_expires_at: 1,
         xuid: Some("25".into()),
+        provider: AccountProvider::Microsoft,
         owns: true,
     };
     let path = write_session_file(&dir, &account, &secrets).unwrap();
@@ -1171,6 +1190,7 @@ fn play_as_picks_a_signed_in_account() {
             name: "Ludo".into(),
             skin: None,
             cape: None,
+            provider: AccountProvider::Microsoft,
         }],
         ..Accounts::default()
     };
@@ -2439,6 +2459,7 @@ fn a_launch_as_another_account_leaves_the_selected_one() {
         name: "Alex".into(),
         skin: None,
         cape: None,
+        provider: AccountProvider::Microsoft,
     });
     // This launch plays as Alex: it is Alex who is told to sign in again (Notch owning the game
     // doesn't let Alex play), and Notch is still the one `account select` picked.
@@ -2484,6 +2505,7 @@ fn splitscreen_stops_renewing_other_accounts_once_out_of_time() {
         name: "Cal".into(),
         skin: None,
         cape: None,
+        provider: AccountProvider::Microsoft,
     };
     accounts.add(&store, cal, &expired).unwrap();
     accounts.selected = Some(UUID.into());
@@ -2557,6 +2579,7 @@ fn a_launch_saving_late_keeps_sign_ins_and_outs_made_meanwhile() {
         name: name.into(),
         skin: None,
         cape: None,
+        provider: AccountProvider::Microsoft,
     };
     let mut before = signed_in(&store, &secrets("mc-token", true));
     before.accounts.push(other("gone", "Leaving"));

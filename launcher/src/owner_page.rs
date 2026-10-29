@@ -17,12 +17,15 @@ impl Launcher {
 
     /// Opens the screen and starts the sign-in on it; a sign-in already under way (its code on
     /// screen, or Microsoft still answering) is shown as it is, not started over.
-    pub(crate) fn sign_in_to_play(&mut self) {
+    pub(crate) fn sign_in_to_play(&mut self, provider: account::AccountProvider) {
         self.owner_screen_open = true;
         let under_way = self.sign_in.is_some()
             && !matches!(self.sign_in_state, None | Some(SignInState::Done(_)));
         if !under_way {
-            self.start_sign_in();
+            match provider {
+                account::AccountProvider::Ely => self.start_sign_in_ely(),
+                account::AccountProvider::Microsoft => self.start_sign_in(),
+            }
         }
     }
 
@@ -39,14 +42,21 @@ impl Launcher {
     pub(crate) fn owner_screen(&mut self, cx: &mut Context<Self>) -> Stateful<Div> {
         let t = self.theme;
         let n = t.night;
-        let configured = account::client_id().is_some();
+        let configured = account::client_id().is_some() || account::ely_client_id().is_some();
         // The screenshot preview shows a code without asking Microsoft for one.
         let state = match &self.sign_in_state {
             _ if sign_in_preview() => Shown::Code("https://www.microsoft.com/link", "K7Q-4MXR"),
-            _ if !configured => Shown::Error(tr(account::NOT_CONFIGURED)),
-            Some(SignInState::Starting) => Shown::Starting("Asking Microsoft…"),
+            _ if !configured => Shown::Error(tr(account::NOT_CONFIGURED_ANY)),
+            Some(SignInState::Starting) => Shown::Starting(match self
+                .sign_in
+                .as_ref()
+                .map(|s| s.provider())
+            {
+                Some(account::AccountProvider::Ely) => "Asking Ely.by…",
+                _ => "Asking Microsoft…",
+            }),
             Some(SignInState::Working(phase)) => Shown::Starting(phase.label()),
-            Some(SignInState::Code(code)) => Shown::Code(&code.verification_uri, &code.user_code),
+            Some(SignInState::Code(code)) => Shown::Code(code.verification_uri(), code.user_code()),
             Some(SignInState::Done(Err(e))) => Shown::Error(e),
             Some(SignInState::Done(Ok(_))) | None => Shown::Idle,
         };
@@ -66,7 +76,7 @@ impl Launcher {
             .child(
                 shell::text(theme::night::CAPTION, shell::c(n.muted))
                     .font_weight(FontWeight::SEMIBOLD)
-                    .child(tr("Microsoft account").to_string()),
+                    .child(tr("Account").to_string()),
             )
             .child(
                 shell::text(theme::night::TITLE, shell::c(n.ink))
@@ -74,7 +84,7 @@ impl Launcher {
                     .child(tr("Sign in to play").to_string()),
             )
             .child(line(
-                "ElyHorizon needs a Microsoft account that owns Minecraft: Java Edition, like other launchers.",
+                "ElyHorizon needs an account that owns Minecraft: Java Edition, like other launchers: a Microsoft account, or an Ely.by account.",
                 n.ink_soft,
             ))
             .child(line(
@@ -207,10 +217,24 @@ impl Launcher {
             _ => Some(
                 microsoft::sign_in_button("owner-sign-in", &t).on_click(cx.listener(
                     |this, _: &ClickEvent, _, cx| {
-                        this.sign_in_to_play();
+                        this.sign_in_to_play(account::AccountProvider::Microsoft);
                         cx.notify();
                     },
                 )),
+            ),
+        };
+        // Ely.by is the second way in, offered whenever it is configured and no code is up.
+        let ely_main = match state {
+            Shown::Code(..) | Shown::Starting(_) => None,
+            Shown::Error(_) if !configured => None,
+            _ if account::ely_client_id().is_none() => None,
+            _ => Some(
+                shell::action("owner-sign-in-ely", shell::Action::Main, &t)
+                    .child(shell::label(tr("Sign in with Ely.by").to_string()))
+                    .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                        this.sign_in_to_play(account::AccountProvider::Ely);
+                        cx.notify();
+                    })),
             ),
         };
         let waiting = matches!(state, Shown::Code(..)).then(|| {
@@ -225,6 +249,7 @@ impl Launcher {
             .gap(px(10.))
             .mt(px(14.))
             .children(main)
+            .children(ely_main)
             .child(
                 shell::action("owner-later", shell::Action::Quiet, &t)
                     .child(shell::label(tr("Not now").to_string()))
@@ -468,7 +493,7 @@ impl Launcher {
                     &t,
                 )
                 .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
-                    this.sign_in_to_play();
+                    this.sign_in_to_play(account::AccountProvider::Microsoft);
                     cx.notify();
                 }))
                 .into_any_element(),

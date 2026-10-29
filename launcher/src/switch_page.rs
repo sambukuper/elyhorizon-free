@@ -1,12 +1,18 @@
 //! Who plays: the top bar's quick switch (a menu under the account chip) between the signed-in
-//! Microsoft accounts.
+//! accounts.
 use super::*;
 
 impl Launcher {
     /// The chip's two lines: the name that plays, and how.
     pub(super) fn who_plays(&self) -> (String, &'static str) {
         match self.accounts.selected() {
-            Some(a) => (a.name.clone(), tr("Microsoft account")),
+            Some(a) => (
+                a.name.clone(),
+                match a.provider {
+                    account::AccountProvider::Ely => tr("Ely.by account"),
+                    account::AccountProvider::Microsoft => tr("Microsoft account"),
+                },
+            ),
             None => (String::new(), tr("Sign in with Microsoft")),
         }
     }
@@ -26,7 +32,7 @@ impl Launcher {
         self.accounts
             .accounts
             .iter()
-            .map(|a| (a.uuid.clone(), a.name.clone(), tr("Microsoft")))
+            .map(|a| (a.uuid.clone(), a.name.clone(), tr(a.provider.label())))
             .collect()
     }
 

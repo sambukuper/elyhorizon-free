@@ -718,11 +718,14 @@ impl Launcher {
                 a.name.clone(),
                 Some(
                     div()
-                        .child(tr(if plays {
-                            "Microsoft account · plays"
-                        } else {
-                            "Microsoft account"
-                        }))
+                        .child(trf(
+                            if plays {
+                                "{provider} account · plays"
+                            } else {
+                                "{provider} account"
+                            },
+                            &[("provider", a.provider.label())],
+                        ))
                         .child(account_status_line(status, progress, &t))
                         .when(!busy, |row| {
                             row.when_some(status.filter(|s| s.message != s.label()), |row, s| {
@@ -745,14 +748,21 @@ impl Launcher {
         cx: &mut Context<Self>,
     ) -> (String, Div, Option<AnyElement>) {
         let t = self.theme;
-        let configured = account::client_id().is_some();
+        let configured = account::client_id().is_some() || account::ely_client_id().is_some();
         let busy = matches!(
             self.sign_in_state,
             Some(SignInState::Starting | SignInState::Code(_) | SignInState::Working(_))
         );
         let detail = match &self.sign_in_state {
-            _ if !configured => div().child(tr(account::NOT_CONFIGURED)),
-            Some(SignInState::Starting) => div().child(tr("Asking Microsoft…")),
+            _ if !configured => div().child(tr(account::NOT_CONFIGURED_ANY)),
+            Some(SignInState::Starting) => div().child(tr(match self
+                .sign_in
+                .as_ref()
+                .map(|s| s.provider())
+            {
+                Some(account::AccountProvider::Ely) => "Asking Ely.by…",
+                _ => "Asking Microsoft…",
+            })),
             Some(SignInState::Working(phase)) => div().child(tr(phase.label())),
             Some(SignInState::Code(code)) => div()
                 .flex()
@@ -760,19 +770,19 @@ impl Launcher {
                 .gap(px(6.))
                 .child(trf(
                     "Open {link} in your browser and enter this code:",
-                    &[("link", &code.verification_uri)],
+                    &[("link", code.verification_uri())],
                 ))
                 .child(
                     text(theme::HEADING)
                         .font_family(theme::MONO)
                         .text_color(t.ink)
-                        .child(code.user_code.clone()),
+                        .child(code.user_code().to_owned()),
                 )
                 .when(!microsoft::has_private_window(), |col| {
                     col.child(tr("Open this link in a private window to pick another account."))
                 })
                 .child({
-                    let uri = code.verification_uri.clone();
+                    let uri = code.verification_uri().to_owned();
                     div().flex().child(
                         button(
                             "sign-in-other",
@@ -817,7 +827,7 @@ impl Launcher {
         let action = if !configured {
             None
         } else if let Some(SignInState::Code(code)) = &self.sign_in_state {
-            let (uri, user_code) = (code.verification_uri.clone(), code.user_code.clone());
+            let (uri, user_code) = (code.verification_uri().to_owned(), code.user_code().to_owned());
             let (private_uri, link_uri) = (uri.clone(), uri.clone());
             // A private window picks the account; without one the link is for the player to carry over.
             let private = if microsoft::has_private_window() {
@@ -897,6 +907,16 @@ impl Launcher {
                     button("sign-in-cancel-target", "Cancel", Kind::Ghost, &t).on_click(
                         cx.listener(|this, _: &ClickEvent, _, cx| {
                             this.cancel_sign_in();
+                            cx.notify();
+                        }),
+                    ),
+                );
+            }
+            if !targeted && account::ely_client_id().is_some() {
+                actions = actions.child(
+                    button("sign-in-ely", "Sign in with Ely.by", Kind::Ghost, &t).on_click(
+                        cx.listener(|this, _: &ClickEvent, _, cx| {
+                            this.start_sign_in_ely();
                             cx.notify();
                         }),
                     ),

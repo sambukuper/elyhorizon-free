@@ -208,7 +208,7 @@ impl Launcher {
                 )
                 .child(microsoft::sign_in_button("prepare-sign-in", &t).on_click(
                     cx.listener(|this, _: &ClickEvent, _, cx| {
-                        this.sign_in_to_play();
+                        this.sign_in_to_play(account::AccountProvider::Microsoft);
                         cx.notify();
                     }),
                 )),
@@ -299,7 +299,7 @@ impl Launcher {
                     Some(
                         microsoft::sign_in_button("gate-sign-in", &t)
                             .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
-                                this.sign_in_to_play();
+                                this.sign_in_to_play(account::AccountProvider::Microsoft);
                                 cx.notify();
                             }))
                             .into_any_element(),
@@ -472,7 +472,7 @@ impl Launcher {
                             &t,
                         )
                         .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
-                            this.sign_in_to_play();
+                            this.sign_in_to_play(account::AccountProvider::Microsoft);
                             cx.notify();
                         })),
                     );

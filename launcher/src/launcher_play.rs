@@ -668,7 +668,20 @@ impl Launcher {
         }
     }
 
+    /// Starts an Ely.by sign-in (Settings' and the owner screen's second button).
+    pub(crate) fn start_sign_in_ely(&mut self) {
+        self.begin_sign_in_provider(None, account::AccountProvider::Ely);
+    }
+
     pub(crate) fn begin_sign_in(&mut self, target: Option<account::Account>) {
+        self.begin_sign_in_provider(target, account::AccountProvider::Microsoft);
+    }
+
+    fn begin_sign_in_provider(
+        &mut self,
+        target: Option<account::Account>,
+        provider: account::AccountProvider,
+    ) {
         self.cancel_sign_in();
         // The code page offers a private window: find the default browser meanwhile.
         std::thread::spawn(|| {
@@ -676,7 +689,7 @@ impl Launcher {
         });
         self.sign_in = Some(match &target {
             Some(account) => SignIn::start_for(account.clone()),
-            None => SignIn::start(),
+            None => SignIn::start_with_provider(provider),
         });
         self.sign_in_target = target;
         self.sign_in_state = Some(SignInState::Starting);

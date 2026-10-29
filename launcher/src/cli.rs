@@ -131,6 +131,9 @@ enum AccountCmd {
         #[arg(long = "for")]
         target: Option<String>,
     },
+    /// Sign in with an Ely.by account in your browser (device code). Online play needs one that
+    /// owns Minecraft: Java Edition; offline play needs no account
+    ElySignIn,
     /// Renew an account's session now, even when its access token is still fresh
     Refresh { who: String },
     /// Renew an account's session for a game already running: prints the read-once session file
@@ -875,7 +878,7 @@ enum Cmd {
     Notes { tag: Option<String> },
     /// Show the website, roadmap and documentation links
     Links,
-    /// Microsoft accounts: list them (the default), sign in, sign out, or pick the one that plays
+    /// Accounts (Microsoft or Ely.by): list them (the default), sign in, sign out, or pick the one that plays
     Account {
         #[command(subcommand)]
         action: Option<AccountCmd>,
@@ -1996,16 +1999,18 @@ fn account_command(action: AccountCmd, as_json: bool) -> Result<(), String> {
                     "accounts": accounts.accounts.iter().map(|a| serde_json::json!({
                         "name": a.name, "uuid": a.uuid,
                         "selected": accounts.selected.as_ref() == Some(&a.uuid),
+                        "provider": a.provider.label(),
                         "authentication": account::session::status(account::store(), &a.uuid),
                     })).collect::<Vec<_>>(),
                     "sign_in_configured": account::client_id().is_some(),
+                    "ely_sign_in_configured": account::ely_client_id().is_some(),
                     "owner": accounts.has_owner(account::store()),
                 }));
             } else if accounts.accounts.is_empty() {
                 println!(
-                    "No Microsoft account signed in: the game plays offline, as the name it made \
+                    "No account signed in: the game plays offline, as the name it made \
                      up. Online servers need one that owns Minecraft: Java Edition \
-                     (elyhorizon-launcher account sign-in)"
+                     (elyhorizon-launcher account sign-in or account ely-sign-in)"
                 );
             } else {
                 for a in &accounts.accounts {
@@ -2020,7 +2025,7 @@ fn account_command(action: AccountCmd, as_json: bool) -> Result<(), String> {
                         account::session::State::Retry => format!(": {}", status.message),
                         _ => String::new(),
                     };
-                    println!("{mark} {}  {}  {}{why}", a.name, a.uuid, status.label());
+                    println!("{mark} {}  {}  ({})  {}{why}", a.name, a.uuid, a.provider.label(), status.label());
                 }
                 if !accounts.has_owner(account::store()) {
                     println!(
@@ -2060,13 +2065,13 @@ fn account_command(action: AccountCmd, as_json: bool) -> Result<(), String> {
                         shown = true;
                         if as_json {
                             json(serde_json::json!({
-                                "link": code.verification_uri,
-                                "code": code.user_code,
+                                "link": code.verification_uri(),
+                                "code": code.user_code(),
                             }));
                         } else {
                             eprintln!(
                                 "To sign {} in again, open {} in a browser and enter the code {}",
-                                a.name, code.verification_uri, code.user_code
+                                a.name, code.verification_uri(), code.user_code()
                             );
                         }
                     }
@@ -2091,6 +2096,23 @@ fn account_command(action: AccountCmd, as_json: bool) -> Result<(), String> {
             );
             let ms = account::wait_for_sign_in(&ep, &client_id, &code, &|| false)?;
             let (signed_in, secrets) = account::finish_sign_in(&ep, ms)?;
+            accounts.add(account::store(), signed_in.clone(), &secrets)?;
+            accounts.save()?;
+            println!("Signed in as {}.", signed_in.name);
+            if let Some(said) = account::no_keychain() {
+                eprintln!("{said}");
+            }
+        }
+        AccountCmd::ElySignIn => {
+            let client_id = account::ely_client_id().ok_or(account::ELY_NOT_CONFIGURED)?;
+            let ep = account::Endpoints::live();
+            let code = account::ely_device_code(&ep, &client_id)?;
+            eprintln!(
+                "To sign in, open {} in a browser and enter the code {}",
+                code.verification_uri, code.user_code
+            );
+            let token = account::ely_wait_for_sign_in(&ep, &client_id, &code, &|| false)?;
+            let (signed_in, secrets) = account::finish_ely_sign_in(&ep, token)?;
             accounts.add(account::store(), signed_in.clone(), &secrets)?;
             accounts.save()?;
             println!("Signed in as {}.", signed_in.name);
