@@ -1710,12 +1710,27 @@ impl Game<'_> {
             server.call(move |g| g.apply_world_options(&b, &w));
             if w.lan != b.lan || (w.lan && w.port != b.port) {
                 let message = match (w.lan, self.lan_port()) {
-                    (true, Some(port)) => Text::translate(
-                        "menu.multiplayerOptions.publish.started.lan",
-                        &[Text::literal(port.to_string())],
-                    ),
+                    (true, Some(port)) => {
+                        if b.lan {
+                            // The port moved under the shares: restart them
+                            // on the new one.
+                            self.friends_lan_closed();
+                        }
+                        // The server did the publishing here, not lan_open,
+                        // so the e4mc port starts from here too.
+                        self.friends_auto_publish();
+                        Text::translate(
+                            "menu.multiplayerOptions.publish.started.lan",
+                            &[Text::literal(port.to_string())],
+                        )
+                    }
                     (true, None) => Text::translate("commands.publish.failed", &[]),
-                    (false, _) => Text::translate("menu.multiplayerOptions.publish.stopped", &[]),
+                    (false, _) => {
+                        // The server unpublished by itself; the shares go
+                        // with the LAN port.
+                        self.friends_lan_closed();
+                        Text::translate("menu.multiplayerOptions.publish.stopped", &[])
+                    }
                 };
                 self.send_publish_message(message);
             }

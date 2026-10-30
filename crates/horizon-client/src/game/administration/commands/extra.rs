@@ -951,10 +951,20 @@ impl Game<'_> {
 
     /// `PublishCommand.publish` with `IntegratedServer.publishServer`.
     pub(super) fn cmd_publish(&mut self, ctx: &Context) -> R<i32> {
-        horizon_gameplay::commands::publish::publish(self, ctx)
+        let done = horizon_gameplay::commands::publish::publish(self, ctx);
+        if done.is_ok() {
+            // Like Open to LAN's screens: the ports start with the world.
+            self.friends_auto_publish();
+        }
+        done
     }
     pub(super) fn cmd_unpublish(&mut self) -> R<i32> {
-        horizon_gameplay::commands::publish::unpublish(self)
+        let done = horizon_gameplay::commands::publish::unpublish(self);
+        if done.is_ok() {
+            // The shares go with the LAN port.
+            self.friends_lan_closed();
+        }
+        done
     }
 
     // ---- /debug, /jfr, /version -----------------------------------------
