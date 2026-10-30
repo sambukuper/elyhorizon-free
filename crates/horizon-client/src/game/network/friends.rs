@@ -77,7 +77,7 @@ impl Game<'_> {
         let opened_lan = self.lan_port().is_none();
         if opened_lan {
             // ShareToLanScreen's defaults, as the world options screen offers them.
-            self.lan_open(LanSettings {
+            self.lan_open_quiet(LanSettings {
                 port: horizon_client::lan::available_port(),
                 guest_commands: false,
                 force_game_mode: true,
@@ -146,6 +146,20 @@ impl Game<'_> {
         }
         if let Some(mut sharing) = self.e4mc.take() {
             sharing.inner.stop();
+        }
+    }
+
+    /// The world just opened to LAN: the original mod starts here, so the
+    /// port does too. Best effort: a problem becomes a chat line; the LAN
+    /// open itself stands.
+    pub(super) fn friends_auto_publish(&mut self) {
+        if self.e4mc.is_none() {
+            match self.e4mc_start() {
+                Ok(()) => self.system_message(Text::literal(
+                    "e4mc: the world is going public, its address lands here shortly.",
+                )),
+                Err(e) => self.system_message(Text::literal(format!("e4mc didn't start: {e}"))),
+            }
         }
     }
     }
@@ -342,7 +356,7 @@ impl Game<'_> {
         let opened_lan =
             self.lan_port().is_none() && self.friends.is_none();
         if self.lan_port().is_none() {
-            self.lan_open(LanSettings {
+            self.lan_open_quiet(LanSettings {
                 port: horizon_client::lan::available_port(),
                 guest_commands: false,
                 force_game_mode: true,
