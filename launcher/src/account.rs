@@ -656,16 +656,11 @@ fn owns_game(ep: &Endpoints, token: &str) -> Result<Option<bool>, String> {
 }
 
 /// Account provider type.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum AccountProvider {
+    #[default]
     Microsoft,
     Ely,
-}
-
-impl Default for AccountProvider {
-    fn default() -> Self {
-        AccountProvider::Microsoft
-    }
 }
 
 impl AccountProvider {
@@ -779,11 +774,10 @@ pub fn finish_sign_in_with_progress(
 ) -> Result<(Account, Secrets), String> {
     let mc = minecraft_login(ep, &ms.access, progress)?;
     progress(session::Phase::Ownership);
-    match owns_game(ep, &mc.token) {
-        Ok(Some(false)) => return Err(DOES_NOT_OWN.into()),
-        // Can't check, or the services are down: let the token through; ownership is decided
-        // later by check().
-        Ok(None) | Ok(Some(true)) | Err(_) => {}
+    // Can't check, or the services are down: let the token through; ownership is decided
+    // later by check().
+    if let Ok(Some(false)) = owns_game(ep, &mc.token) {
+        return Err(DOES_NOT_OWN.into());
     }
     progress(session::Phase::Profile);
     let account = profile(ep, &mc.token, AccountProvider::Microsoft)?.ok_or(NO_PROFILE)?;
