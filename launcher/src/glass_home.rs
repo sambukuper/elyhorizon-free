@@ -1122,9 +1122,9 @@ impl Launcher {
                         false,
                         false,
                         if wide {
-                            "Paste a friend's invite code"
+                            "Paste an invite code, or a server address such as name.e4mc.link."
                         } else {
-                            "Paste an invite code"
+                            "Paste an invite code or a server address"
                         },
                     )),
             )
@@ -1143,7 +1143,21 @@ impl Launcher {
                 cx.notify();
             }));
         let field = line_edit::mouse(field, cx, |this| &mut this.friend_code);
-        let valid = horizon_friends::invite::parse(self.friend_code.text()).is_some();
+        let parsed = horizon_friends::invite::parse_detailed(self.friend_code.text());
+        let address = backend::server_address(self.friend_code.text());
+        // Half-typed codes aren't mistakes yet; a code that looks whole but
+        // doesn't parse is, and Join stays dead unless the field says why.
+        let symbols = self
+            .friend_code
+            .text()
+            .chars()
+            .filter(|c| !c.is_whitespace() && *c != '-')
+            .count();
+        let refusal = match (&parsed, &address) {
+            (Err(error), None) if symbols >= 8 => Some(error.to_string()),
+            _ => None,
+        };
+        let valid = parsed.is_ok() || address.is_some();
         let can = valid && (tag.is_empty() || self.can_start(tag));
         let join = ui::quiet("join-friend", join_label, 40., &t);
         let join = if can {
@@ -1169,6 +1183,14 @@ impl Launcher {
                     .child(ui::icon("user-add-01", 19., white(ink::NOTE))),
             )
             .child(div().absolute().right(px(8.)).top(px(8.)).child(join))
+            .children(refusal.map(|refusal| {
+                div()
+                    .absolute()
+                    .left(px(16.))
+                    .top(px(TALL + 4.))
+                    .text_color(t.danger)
+                    .child(refusal)
+            }))
     }
 }
 

@@ -143,6 +143,7 @@
   "Online play needs an account that owns Minecraft: Java Edition": "Для игры онлайн нужен аккаунт, у которого есть Minecraft: Java Edition",
   "This build of the launcher has no Ely.by sign-in (HORIZON_ELY_CLIENT_ID), so it can't sign in with Ely.by: the game plays offline.": "В этой сборке лаунчера нет входа через Ely.by (HORIZON_ELY_CLIENT_ID): войти через Ely.by нельзя, игра идёт офлайн.",
   "This build of the launcher has no account sign-in (HORIZON_MSA_CLIENT_ID, HORIZON_ELY_CLIENT_ID), so it can't sign in: the game plays offline.": "В этой сборке лаунчера нет входа через аккаунт (HORIZON_MSA_CLIENT_ID, HORIZON_ELY_CLIENT_ID): войти нельзя, игра идёт офлайн.",
+  "Paste an invite code, or a server address such as name.e4mc.link.": "Вставьте код приглашения или адрес сервера, например name.e4mc.link.",
   "Cancel": "Отмена",
   "Cannot read or write jar cache {path}: {error}. Check the file and its permissions before retrying.": "Не удалось прочитать или записать кеш JAR {path}: {error}. Перед повторной попыткой проверьте файл и права доступа.",
   "Categories": "Категории",
