@@ -157,8 +157,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libasound2-dev libudev-dev
-      # The mods feature is the e4mc build install.sh makes: public multiplayer without Steam.
-      - run: cargo build --release --locked -p horizon-client --features mods
+      # e4mc is a plain dependency of horizon-client now (crates/horizon-e4mc); upstream removed the old mods feature.
+      - run: cargo build --release --locked -p horizon-client
       - name: The client starts
         run: target/release/horizon-client --help | grep -q -- '--resources'
       - name: Package

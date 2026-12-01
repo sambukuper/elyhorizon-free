@@ -1,5 +1,5 @@
 [package]
-name = "horizon-launcher-scenery"
+name = "elyhorizon-launcher-scenery"
 version = "0.1.0"
 edition = "2021"
 license = "AGPL-3.0-only"
