@@ -222,9 +222,9 @@ fn layout(
                 y,
                 w: 150.0,
                 label: if e4mc.copied {
-                    "Copied"
+                    tr("horizon.friends.copied", "Copied")
                 } else {
-                    "Copy Address"
+                    tr("horizon.friends.copy_address", "Copy Address")
                 },
                 action: Action::E4mcCopy,
                 active: e4mc.domain.is_some(),
@@ -233,7 +233,7 @@ fn layout(
                 x: cx + 4.0,
                 y,
                 w: 150.0,
-                label: "Stop Publishing",
+                label: tr("horizon.friends.stop_publishing", "Stop Publishing"),
                 action: Action::E4mcStop,
                 active: true,
             });
@@ -252,7 +252,7 @@ fn layout(
                 x: cx - 100.0,
                 y,
                 w: 200.0,
-                label: "Publish to Anyone",
+                label: tr("horizon.friends.publish_anyone", "Publish to Anyone"),
                 action: Action::E4mcPublish,
                 active: view.shown,
             });
