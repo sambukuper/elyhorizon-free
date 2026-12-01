@@ -59,7 +59,6 @@ pub struct E4mcView {
     pub copied: bool,
 }
 
-}
 
 /// A button's action.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
