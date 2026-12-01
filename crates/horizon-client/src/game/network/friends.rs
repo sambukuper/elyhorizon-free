@@ -162,7 +162,6 @@ impl Game<'_> {
             }
         }
     }
-    }
 
     /// New codes and sessions, once a tick and while the pause menu is drawn.
     pub(super) fn tick_friends(&mut self) {
