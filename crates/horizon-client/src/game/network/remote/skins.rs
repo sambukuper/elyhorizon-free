@@ -185,6 +185,7 @@ impl Game<'_> {
     pub(super) fn update_remote_skins_body(&mut self) {
         let local = self.remote.as_ref().map(|r| r.profile);
         self.poll_own_profile();
+        let ely = self.auth().is_some_and(|s| s.is_ely());
         let Some(r) = self.remote.as_mut() else {
             return;
         };
@@ -215,6 +216,44 @@ impl Game<'_> {
             } else if own.skin.is_some() || own.cape.is_some() {
                 entries.retain(|(u, _)| *u != local);
                 entries.push((local, own));
+            }
+        }
+        // An Ely.by account's server may not know its players' skins (an
+        // offline-mode server, or one without an Ely.by skin plugin sends no
+        // `textures`): resolve each named player's profile through Ely.by, so
+        // two Ely.by players on it see each other's skins. Players the server
+        // did give textures for keep them.
+        if ely {
+            use horizon_client::skins::{NameOrId, Resolve};
+            let missing: Vec<(u128, String)> = self
+                .remote
+                .as_ref()
+                .map(|r| {
+                    r.players
+                        .iter()
+                        .filter(|(uuid, _)| {
+                            **uuid != local
+                                && !entries.iter().any(|(u, t)| u == *uuid && t.skin.is_some())
+                        })
+                        .map(|(uuid, name)| (*uuid, name.clone()))
+                        .collect()
+                })
+                .unwrap_or_default();
+            for (uuid, name) in missing {
+                if let Resolve::Done(Some(profile)) =
+                    self.skin_profiles.borrow_mut().state_for_game(&NameOrId::Name(name))
+                    && let Some((value, signature)) = profile.textures()
+                {
+                    let textures = horizon_client::skins::unpack(
+                        &value,
+                        signature,
+                        &horizon_client::skins::TEXTURE_URIS,
+                    );
+                    if textures.skin.is_some() {
+                        entries.retain(|(u, _)| *u != uuid);
+                        entries.push((uuid, textures));
+                    }
+                }
             }
         }
         let mut resolved: Vec<(u128, String)> = Vec::new();

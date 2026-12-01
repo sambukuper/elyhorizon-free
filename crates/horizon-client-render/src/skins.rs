@@ -36,6 +36,33 @@ pub const TEXTURE_URIS: [&str; 2] = [
     "http://textures.minecraft.net/texture/{textureId}",
 ];
 
+/// The hosts textures may come from besides Minecraft's own: Ely.by's skin
+/// system, which an Ely.by profile's textures name
+/// (`http://ely.by/storage/skins/<hash>.png`). Its API metadata lists these
+/// as `skinDomains`, and authlib-injector lets a Java client load them too;
+/// an entry starting with `.` matches the domain and its subdomains.
+pub const SKIN_DOMAINS: [&str; 2] = ["ely.by", ".ely.by"];
+
+/// Whether `url`'s host is one of `domains` (a leading dot allows the bare
+/// domain and any subdomain of it).
+fn host_allowed(url: &str, domains: &[&str]) -> bool {
+    let Some((_, rest)) = url.split_once("://") else {
+        return false;
+    };
+    let authority = rest.split(['/', '?', '#']).next().unwrap_or("");
+    let host = authority
+        .rsplit_once('@')
+        .map_or(authority, |(_, h)| h)
+        .split(':')
+        .next()
+        .unwrap_or("")
+        .trim_end_matches('.');
+    domains.iter().any(|d| match d.strip_prefix('.') {
+        Some(suffix) => host == suffix || host.ends_with(&format!(".{suffix}")),
+        None => host == *d,
+    })
+}
+
 /// `MinecraftServicesDiscoveryService`'s valid texture URIs: the discovery
 /// document's `profiles` / `getTexture` `validUris`, which
 /// `MinecraftServicesSessionService.isAllowedTextureDomain` checks texture URLs
@@ -170,7 +197,8 @@ pub fn unpack(value: &str, signature: Signature, valid_uris: &[impl AsRef<str>])
         };
         let allowed = valid_uris
             .iter()
-            .any(|u| url.starts_with(&u.as_ref().replace("{textureId}", "")));
+            .any(|u| url.starts_with(&u.as_ref().replace("{textureId}", "")))
+            || host_allowed(url, &SKIN_DOMAINS);
         if !allowed {
             return empty;
         }
@@ -1969,6 +1997,30 @@ mod tests {
         assert!(t.slim);
         assert!(!unpack(wide, Signature::Signed, &TEXTURE_URIS).slim);
     }
+    #[test]
+    fn ely_by_skins_are_allowed() {
+        use super::{SKIN_DOMAINS, Signature, TEXTURE_URIS, host_allowed, unpack};
+        assert!(host_allowed(
+            "http://ely.by/storage/skins/abc.png",
+            &SKIN_DOMAINS
+        ));
+        // A leading dot allows subdomains too (Ely.by's `skinDomains`).
+        assert!(host_allowed(
+            "https://skinsystem.ely.by/textures/abc.png",
+            &SKIN_DOMAINS
+        ));
+        assert!(!host_allowed("http://evil.example/abc.png", &SKIN_DOMAINS));
+        assert!(!host_allowed("http://notely.by/abc.png", &SKIN_DOMAINS));
+        // Its textures payload keeps the skin, which Minecraft's own URIs reject.
+        let value = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly9lbHkuYnkvc3RvcmFnZS9za2lucy9hYmMucG5nIn19fQ==";
+        assert_eq!(
+            unpack(value, Signature::Signed, &TEXTURE_URIS)
+                .skin
+                .as_deref(),
+            Some("http://ely.by/storage/skins/abc.png")
+        );
+    }
+
     /// Authlib's `MinecraftServicesSessionService` rejects the whole profile in
     /// `unpackTextures` when any texture URL is outside the allowed origins.
     #[test]
