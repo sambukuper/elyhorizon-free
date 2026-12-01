@@ -3137,6 +3137,9 @@ pub const LAUNCHER_RENDER_ENV: [&str; 4] = [
 fn strip_launcher_render_env(cmd: &mut Command) {
     for key in LAUNCHER_RENDER_ENV {
         cmd.env_remove(key);
+    }
+}
+
 /// A client build of the player's own (a modded game from a fork of the project), kept beside the
 /// versions in `<data>/game-mod` so every version, new ones included, plays it: the client binary
 /// and whatever else sits next to it (the Steam API library). Applied before launch; the version's
