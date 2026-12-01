@@ -607,6 +607,7 @@
   "horizon.friends.copy_address": "Copy Address",
   "horizon.friends.stop_publishing": "Stop Publishing",
   "horizon.friends.publish_anyone": "Publish to Anyone",
+  "horizon.friends.guests_here": "Guests here now: %s",
   "horizon.osk.shift": "Shift",
   "horizon.osk.space": "Space",
   "horizon.osk.delete": "Delete",

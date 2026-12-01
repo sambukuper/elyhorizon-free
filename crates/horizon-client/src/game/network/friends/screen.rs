@@ -217,6 +217,14 @@ fn layout(
                 ),
                 None => add(&mut lines, "Reaching the relay...", WHITE, &mut y),
             }
+            if e4mc.guests > 0 {
+                let here = tr("horizon.friends.guests_here", "Guests here now: %s").replacen(
+                    "%s",
+                    &e4mc.guests.to_string(),
+                    1,
+                );
+                add(&mut lines, &here, grey(), &mut y);
+            }
             buttons.push(Button {
                 x: cx - 154.0,
                 y,
